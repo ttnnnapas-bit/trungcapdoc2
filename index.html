@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>发展汉语·中级阅读 (II) - 第1课 | Học đọc hiểu tiếng Trung tương tác</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans SC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --zh-size: 20pt;
+      --py-size: 14pt;
+      --vi-size: 14pt;
+      --py-color: #1d4ed8;
+      --vi-color: #334155;
+      --nw-color: #dc2626;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    /* Strict Typography Rules */
+    .zh-text {
+      font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+      font-size: var(--zh-size);
+      line-height: 1.65;
+      color: #0f172a;
+    }
+    .py-text {
+      font-size: var(--py-size);
+      color: var(--py-color);
+      font-style: italic;
+      line-height: 1.55;
+    }
+    .vi-text {
+      font-size: var(--vi-size);
+      color: var(--vi-color);
+      line-height: 1.6;
+    }
+    .nw {
+      color: var(--nw-color);
+      font-weight: 700;
+    }
+    /* Toggle off red highlight */
+    .no-highlight .nw {
+      color: inherit;
+      font-weight: inherit;
+    }
+    .hide-pinyin .py-text {
+      display: none !important;
+    }
+    .hide-vi .vi-text {
+      display: none !important;
+    }
+
+    /* Flashcard 3D Flip Effect */
+    .flashcard-container {
+      perspective: 1000px;
+      height: 290px;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flashcard-container.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+      overflow-y: auto;
+    }
+
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Matching Game States */
+    .match-card {
+      transition: all 0.2s ease;
+    }
+    .match-card.selected {
+      border-color: #2563eb !important;
+      background-color: #eff6ff !important;
+      transform: scale(1.02);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+    .match-card.matched {
+      border-color: #16a34a !important;
+      background-color: #f0fdf4 !important;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .match-card.wrong {
+      border-color: #dc2626 !important;
+      background-color: #fef2f2 !important;
+      animation: shake 0.3s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Mobile Header -->
+  <div class="lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
+    <div>
+      <div class="text-xs font-bold text-red-600 tracking-wider uppercase">发展汉语·中级阅读 (II)</div>
+      <div class="text-base font-bold text-slate-900">第1课 (Bài 1)</div>
+    </div>
+    <button id="mobileMenuBtn" class="p-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-80 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shadow-lg lg:shadow-none">
+    <div class="p-5 border-b border-slate-200 bg-gradient-to-br from-blue-900 to-blue-700 text-white">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-widest text-blue-200">Giáo trình Đọc hiểu</span>
+        <button id="closeSidebarBtn" class="lg:hidden text-white/80 hover:text-white p-1">✕</button>
+      </div>
+      <h1 class="text-xl font-bold mt-1 leading-tight">发展汉语 · 中级阅读 (II)</h1>
+      <p class="text-xs text-blue-100 mt-1">第1课 (Bài 1) • Nền tảng tự mở rộng</p>
+    </div>
+
+    <div class="p-4 flex-1 overflow-y-auto space-y-2" id="sidebarArticles">
+      <div class="text-xs font-bold text-slate-400 uppercase tracking-wider px-2 mb-2">Danh sách bài đọc - 第1课</div>
+      <!-- Dynamic article buttons injected here -->
+    </div>
+
+    <div class="p-4 border-t border-slate-200 bg-slate-50">
+      <button onclick="openAddArticleModal()" class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+        <span class="text-lg leading-none">+</span> Thêm bài đọc mới
+      </button>
+      <p class="text-[11px] text-slate-500 text-center mt-2">Lưu trực tiếp trên trình duyệt (localStorage)</p>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full">
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium"></div>
+
+    <!-- Article Header & View -->
+    <div id="articleContainer"></div>
+  </main>
+
+  <!-- Modal: Thêm bài đọc mới -->
+  <div id="addArticleModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h3 class="text-lg font-bold text-slate-900">Thêm bài đọc mới vào website</h3>
+        <button onclick="closeAddArticleModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+      </div>
+      <form id="addArticleForm" class="p-6 overflow-y-auto space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Tiêu đề bài đọc (ví dụ: 文章二：马罗的上海)</label>
+          <input type="text" id="newTitle" required placeholder="Nhập tiêu đề..." class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Phụ đề / Loại bài</label>
+          <input type="text" id="newSubtitle" placeholder="Ví dụ: 通读 · 约580字" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Đoạn văn tiếng Trung (mỗi đoạn 1 dòng)</label>
+          <textarea id="newZh" required rows="4" placeholder="Dán nội dung tiếng Trung vào đây..." class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Phiên âm Pinyin (tương ứng từng dòng)</label>
+          <textarea id="newPy" rows="3" placeholder="Dán Pinyin vào đây..." class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Bản dịch tiếng Việt (tương ứng từng dòng)</label>
+          <textarea id="newVi" rows="3" placeholder="Dán bản dịch tiếng Việt vào đây..." class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+        <div class="flex justify-end gap-3 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closeAddArticleModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-medium hover:bg-slate-50">Hủy</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700">Lưu bài đọc</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. DỮ LIỆU CHÍNH: BÀI 1 - 文章一：汉语拼音与周有光
+    // =========================================================
+    const READING_1_PARAGRAPHS = [
+      {
+        zh: `1949年，新中国——中华人民共和国<span class="nw">诞生</span>时，56个<span class="nw">民族</span>，有数十种<span class="nw">方言</span>，并且大多数人都是<span class="nw">文盲</span>。要建设这样一个国家，没有<span class="nw">统一</span>的、能<span class="nw">适应</span>现代化需要的<span class="nw">通用</span>语言是不可想象的。`,
+        py: `1949 nián, xīn Zhōngguó —— Zhōnghuá Rénmín Gònghéguó dànshēng shí, 56 gè mínzú, yǒu shùshí zhǒng fāngyán, bìngqiě dà duōshù rén dōu shì wénmáng. Yào jiànshè zhèyàng yí gè guójiā, méiyǒu tǒngyī de, néng shìyìng xiàndàihuà xūyào de tōngyòng yǔyán shì bù kě xiǎngxiàng de.`,
+        vi: `Năm 1949, khi nước Trung Quốc mới — Cộng hòa Nhân dân Trung Hoa ra đời, có 56 dân tộc, hàng chục loại phương ngữ, hơn nữa đa số mọi người đều mù chữ. Muốn xây dựng một đất nước như vậy, nếu không có một ngôn ngữ phổ thông thống nhất, có thể thích ứng với nhu cầu hiện đại hóa thì thật không thể tưởng tượng được.`
+      },
+      {
+        zh: `因此，国家很早就开始<span class="nw">重视</span>文字<span class="nw">改革</span>问题，并从全国<span class="nw">范围</span>内找了许多专家学者来<span class="nw">从事</span>这项工作。`,
+        py: `Yīncǐ, guójiā hěn zǎo jiù kāishǐ zhòngshì wénzì gǎigé wèntí, bìng cóng quánguó fànwéi nèi zhǎo le xǔduō zhuānjiā xuézhě lái cóngshì zhè xiàng gōngzuò.`,
+        vi: `Vì vậy, nhà nước từ rất sớm đã bắt đầu coi trọng vấn đề cải cách chữ viết, đồng thời tìm kiếm rất nhiều chuyên gia, học giả trong phạm vi toàn quốc để đảm nhận công việc này.`
+      },
+      {
+        zh: `1952年，毛泽东说，中国是一个大国，可以有自己的字母。他<span class="nw">指示</span>研究<span class="nw">制定</span>拼音方案。<span class="nw">精通</span>中、英、法、日四国语言的周有光，被请来负责这项工作。`,
+        py: `1952 nián, Máo Zédōng shuō, Zhōngguó shì yí gè dàguó, kěyǐ yǒu zìjǐ de zìmǔ. Tā zhǐshì yánjiū zhìdìng pīnyīn fāng'àn. Jīngtōng Zhōng, Yīng, Fǎ, Rì sì guó yǔyán de Zhōu Yǒuguāng, bèi qǐng lái fùzé zhè xiàng gōngzuò.`,
+        vi: `Năm 1952, Mao Trạch Đông nói rằng Trung Quốc là một nước lớn, có thể có bảng chữ cái của riêng mình. Ông chỉ thị nghiên cứu xây dựng phương án phiên âm Pinyin. Chu Hữu Quang, người thông thạo bốn ngôn ngữ Trung, Anh, Pháp, Nhật, đã được mời đến phụ trách công việc này.`
+      },
+      {
+        zh: `周有光1906年1月出生于江苏常州，早年读大学时，<span class="nw">主修</span>经济学，但因对语言学的爱好，他<span class="nw">选修</span>了语言学。`,
+        py: `Zhōu Yǒuguāng 1906 nián 1 yuè chūshēng yú Jiāngsū Chángzhōu, zǎonián dú dàxué shí, zhǔxiū jīngjìxué, dàn yīn duì yǔyánxué de àihào, tā xuǎnxiū le yǔyánxué.`,
+        vi: `Chu Hữu Quang sinh tháng 1 năm 1906 tại Thường Châu, Giang Tô. Thời trẻ khi học đại học, ông học chuyên ngành kinh tế học, nhưng vì yêu thích ngôn ngữ học nên ông đã học tự chọn môn ngôn ngữ học.`
+      },
+      {
+        zh: `1958年2月，全国人民代表大会通过了汉语拼音方案<span class="nw">决议</span>，同年秋季开始，《汉语拼音方案》作为小学生<span class="nw">必修</span>的课程进入全国小学的课堂。`,
+        py: `1958 nián 2 yuè, Quánguó Rénmín Dàibiǎo Dàhuì tōngguò le Hànyǔ Pīnyīn Fāng'àn juéyì, tóngnián qiūjì kāishǐ, «Hànyǔ Pīnyīn Fāng'àn» zuòwéi xiǎoxuéshēng bìxiū de kèchéng jìnrù quánguó xiǎoxué de kètáng.`,
+        vi: `Tháng 2 năm 1958, Đại hội Đại biểu Nhân dân Toàn quốc đã thông qua nghị quyết về Phương án Hán ngữ Pinyin. Bắt đầu từ mùa thu cùng năm, “Phương án Hán ngữ Pinyin” trở thành môn học bắt buộc của học sinh tiểu học và được đưa vào lớp học trên toàn quốc.`
+      },
+      {
+        zh: `如今，这位<span class="nw">长寿</span>的百岁老人<span class="nw">风趣</span>地说：“中国有句老话，叫做长命百岁。100岁是人的生命<span class="nw">极限</span>，超过<span class="nw">极限</span>是有的，但那是<span class="nw">例外</span>，我自己一不小心已身处<span class="nw">例外</span>了。上帝<span class="nw">糊涂</span>，把我忘了……不叫我回去！”周有光笑言自己“四世同球”，原来他的孙女和重外孙现居美国，他隔几天就用电子邮件跟他们联系。`,
+        py: `Rújīn, zhè wèi chángshòu de bǎisuì lǎorén fēngqù de shuō: “Zhōngguó yǒu jù lǎohuà, jiàozuò chángmìng bǎisuì. 100 suì shì rén de shēngmìng jíxiàn, chāoguò jíxiàn shì yǒu de, dàn nà shì lìwài, wǒ zìjǐ yì bù xiǎoxīn yǐ shēnchǔ lìwài le. Shàngdì hútu, bǎ wǒ wàng le…… bú jiào wǒ huíqù!” Zhōu Yǒuguāng xiàoyán zìjǐ “sìshì tóngqiú”, yuánlái tā de sūnnǚ hé chóngwàisūn xiànjū Měiguó, tā gé jǐ tiān jiù yòng diànzǐ yóujiàn gēn tāmen liánxì.`,
+        vi: `Ngày nay, cụ ông trăm tuổi trường thọ này nói một cách hóm hỉnh: “Trung Quốc có câu tục ngữ là sống lâu trăm tuổi. 100 tuổi là giới hạn tuổi thọ của con người, vượt quá giới hạn cũng có nhưng đó là ngoại lệ, bản thân tôi lơ đễnh một chút đã nằm trong ngoại lệ rồi. Thượng đế lẩm cẩm, quên mất tôi rồi... không gọi tôi về nữa!” Chu Hữu Quang cười nói gia đình mình “bốn đời cùng sống trên một quả địa cầu”, hóa ra cháu gái và chắt ngoại của ông hiện sống ở Mỹ, cứ cách vài ngày ông lại gửi email liên lạc với họ.`
+      },
+      {
+        zh: `他不仅头脑<span class="nw">清醒</span>，而且十分<span class="nw">新潮</span>：喝“星巴克”咖啡，看大片儿，一点儿也不<span class="nw">落后</span>于年轻人。他对自己的未来充满了信心。他说有的老人认为自己老了，活一天少一天了，而他却认为，“老不老，我不管，我是活一天多一天的。”“我的生活很简单，我的天空就是这半个书房。”讲着讲着，周有光便笑出声来，像个孩子一样。`,
+        py: `Tā bùjǐn tóunǎo qīngxǐng, érqiě shífēn xīncháo: hē “Xīngbākè” kāfēi, kàn dàpiānr, yìdiǎnr yě bú luòhòu yú niánqīngrén. Tā duì zìjǐ de wèilái chōngmǎn le xìnxīn. Tā shuō yǒude lǎorén rènwéi zìjǐ lǎo le, huó yì tiān shǎo yì tiān le, ér tā què rènwéi, “Lǎo bù lǎo, wǒ bù guǎn, wǒ shì huó yì tiān duō yì tiān de.” “Wǒ de shēnghuó hěn jiǎndān, wǒ de tiānkōng jiùshì zhè bàn gè shūfáng.” Jiǎng zhe jiǎng zhe, Zhōu Yǒuguāng biàn xiào chū shēng lái, xiàng gè háizi yíyàng.`,
+        vi: `Ông không những đầu óc tỉnh táo mà còn vô cùng hiện đại: uống cà phê Starbucks, xem phim bom tấn, chẳng thua kém gì giới trẻ. Ông tràn đầy niềm tin vào tương lai của mình. Ông nói có những người già cho rằng mình già rồi, sống ngày nào bớt ngày đó, còn ông lại nghĩ: “Già hay không tôi chẳng quan tâm, với tôi sống thêm ngày nào là lãi thêm ngày đó.” “Cuộc sống của tôi rất giản đơn, bầu trời của tôi chính là nửa phòng sách này.” Đang kể chuyện, Chu Hữu Quang bỗng bật cười thành tiếng như một đứa trẻ.`
+      }
+    ];
+
+    const VOCAB_LIST = [
+      { zh: '诞生', py: 'dànshēng', lvl: 6, icon: '🌅', bg: '#ede9fe', vi: 'Ra đời, đản sinh', exZh: '新中国<span class="nw">诞生</span>于1949年。', exPy: 'Xīn Zhōngguó dànshēng yú 1949 nián.', exVi: 'Nước Trung Quốc mới ra đời năm 1949.' },
+      { zh: '民族', py: 'mínzú', lvl: 4, icon: '👥', bg: '#fee2e2', vi: 'Dân tộc', exZh: '中国有56个<span class="nw">民族</span>。', exPy: 'Zhōngguó yǒu 56 gè mínzú.', exVi: 'Trung Quốc có 56 dân tộc.' },
+      { zh: '方言', py: 'fāngyán', lvl: 6, icon: '🗣️', bg: '#ede9fe', vi: 'Phương ngữ, tiếng địa phương', exZh: '中国有数十种<span class="nw">方言</span>。', exPy: 'Zhōngguó yǒu shùshí zhǒng fāngyán.', exVi: 'Trung Quốc có hàng chục loại phương ngữ.' },
+      { zh: '文盲', py: 'wénmáng', lvl: 6, icon: '📕', bg: '#ede9fe', vi: 'Người mù chữ', exZh: '过去大多数人都是<span class="nw">文盲</span>。', exPy: 'Guòqù dà duōshù rén dōu shì wénmáng.', exVi: 'Trước đây đa số mọi người đều mù chữ.' },
+      { zh: '统一', py: 'tǒngyī', lvl: 5, icon: '🤝', bg: '#dcfce7', vi: 'Thống nhất', exZh: '我们需要<span class="nw">统一</span>的语言。', exPy: 'Wǒmen xūyào tǒngyī de yǔyán.', exVi: 'Chúng ta cần ngôn ngữ thống nhất.' },
+      { zh: '适应', py: 'shìyìng', lvl: 4, icon: '🌱', bg: '#fee2e2', vi: 'Thích ứng, thích nghi', exZh: '他很快<span class="nw">适应</span>了新环境。', exPy: 'Tā hěn kuài shìyìng le xīn huánjìng.', exVi: 'Anh ấy rất nhanh thích nghi với môi trường mới.' },
+      { zh: '通用', py: 'tōngyòng', lvl: 6, icon: '🌐', bg: '#ede9fe', vi: 'Thông dụng, phổ thông', exZh: '汉语是中国的<span class="nw">通用</span>语言。', exPy: 'Hànyǔ shì Zhōngguó de tōngyòng yǔyán.', exVi: 'Tiếng Hán là ngôn ngữ phổ thông của Trung Quốc.' },
+      { zh: '重视', py: 'zhòngshì', lvl: 5, icon: '⭐', bg: '#dcfce7', vi: 'Coi trọng, chú trọng', exZh: '国家很<span class="nw">重视</span>文字改革。', exPy: 'Guójiā hěn zhòngshì wénzì gǎigé.', exVi: 'Nhà nước rất coi trọng cải cách chữ viết.' },
+      { zh: '改革', py: 'gǎigé', lvl: 5, icon: '🔄', bg: '#dcfce7', vi: 'Cải cách', exZh: '文字<span class="nw">改革</span>非常重要。', exPy: 'Wénzì gǎigé fēicháng zhòngyào.', exVi: 'Cải cách chữ viết vô cùng quan trọng.' },
+      { zh: '范围', py: 'fànwéi', lvl: 5, icon: '📐', bg: '#dcfce7', vi: 'Phạm vi', exZh: '从全国<span class="nw">范围</span>内找专家。', exPy: 'Cóng quánguó fànwéi nèi zhǎo zhuānjiā.', exVi: 'Tìm chuyên gia trong phạm vi toàn quốc.' },
+      { zh: '从事', py: 'cóngshì', lvl: 5, icon: '💼', bg: '#dcfce7', vi: 'Làm, đảm nhận (công việc)', exZh: '他<span class="nw">从事</span>语言研究工作。', exPy: 'Tā cóngshì yǔyán yánjiū gōngzuò.', exVi: 'Ông ấy làm công việc nghiên cứu ngôn ngữ.' },
+      { zh: '指示', py: 'zhǐshì', lvl: 6, icon: '👉', bg: '#ede9fe', vi: 'Chỉ thị', exZh: '他<span class="nw">指示</span>制定拼音方案。', exPy: 'Tā zhǐshì zhìdìng pīnyīn fāng\'àn.', exVi: 'Ông ấy chỉ thị xây dựng phương án Pinyin.' },
+      { zh: '制定', py: 'zhìdìng', lvl: 5, icon: '📋', bg: '#dcfce7', vi: 'Xây dựng, ban hành', exZh: '专家们<span class="nw">制定</span>了新方案。', exPy: 'Zhuānjiāmen zhìdìng le xīn fāng\'àn.', exVi: 'Các chuyên gia đã xây dựng phương án mới.' },
+      { zh: '精通', py: 'jīngtōng', lvl: 6, icon: '🎓', bg: '#ede9fe', vi: 'Thông thạo, tinh thông', exZh: '他<span class="nw">精通</span>四国语言。', exPy: 'Tā jīngtōng sì guó yǔyán.', exVi: 'Ông ấy thông thạo bốn ngôn ngữ.' },
+      { zh: '主修', py: 'zhǔxiū', lvl: 6, icon: '📚', bg: '#ede9fe', vi: 'Học chuyên ngành chính', exZh: '大学时他<span class="nw">主修</span>经济学。', exPy: 'Dàxué shí tā zhǔxiū jīngjìxué.', exVi: 'Khi học đại học ông học chuyên ngành kinh tế học.' },
+      { zh: '选修', py: 'xuǎnxiū', lvl: 6, icon: '✏️', bg: '#ede9fe', vi: 'Học tự chọn', exZh: '他<span class="nw">选修</span>了语言学。', exPy: 'Tā xuǎnxiū le yǔyánxué.', exVi: 'Ông ấy đã học tự chọn ngôn ngữ học.' },
+      { zh: '必修', py: 'bìxiū', lvl: 6, icon: '✅', bg: '#ede9fe', vi: 'Bắt buộc (môn học)', exZh: '拼音是小学生的<span class="nw">必修</span>课。', exPy: 'Pīnyīn shì xiǎoxuéshēng de bìxiū kè.', exVi: 'Pinyin là môn bắt buộc của học sinh tiểu học.' },
+      { zh: '决议', py: 'juéyì', lvl: 6, icon: '📜', bg: '#ede9fe', vi: 'Nghị quyết', exZh: '大会通过了这项<span class="nw">决议</span>。', exPy: 'Dàhuì tōngguò le zhè xiàng juéyì.', exVi: 'Đại hội đã thông qua nghị quyết này.' },
+      { zh: '长寿', py: 'chángshòu', lvl: 6, icon: '🎂', bg: '#ede9fe', vi: 'Trường thọ, sống lâu', exZh: '周有光非常<span class="nw">长寿</span>。', exPy: 'Zhōu Yǒuguāng fēicháng chángshòu.', exVi: 'Chu Hữu Quang rất trường thọ.' },
+      { zh: '风趣', py: 'fēngqù', lvl: 6, icon: '😄', bg: '#fef3c7', vi: 'Hóm hỉnh, hài hước', exZh: '这位老人说话很<span class="nw">风趣</span>。', exPy: 'Zhè wèi lǎorén shuōhuà hěn fēngqù.', exVi: 'Cụ ông này nói chuyện rất hóm hỉnh.' },
+      { zh: '极限', py: 'jíxiàn', lvl: 6, icon: '🏔️', bg: '#ede9fe', vi: 'Giới hạn, cực hạn', exZh: '100岁是生命<span class="nw">极限</span>。', exPy: '100 suì shì shēngmìng jíxiàn.', exVi: '100 tuổi là giới hạn của tuổi thọ.' },
+      { zh: '例外', py: 'lìwài', lvl: 6, icon: '✨', bg: '#ede9fe', vi: 'Ngoại lệ', exZh: '我自己已身处<span class="nw">例外</span>了。', exPy: 'Wǒ zìjǐ yǐ shēnchǔ lìwài le.', exVi: 'Bản thân tôi đã nằm trong ngoại lệ rồi.' },
+      { zh: '糊涂', py: 'hútu', lvl: 5, icon: '🤷', bg: '#dcfce7', vi: 'Hồ đồ, lẩm cẩm', exZh: '上帝<span class="nw">糊涂</span>，把我忘了！', exPy: 'Shàngdì hútu, bǎ wǒ wàng le!', exVi: 'Thượng đế lẩm cẩm, quên mất tôi rồi!' },
+      { zh: '清醒', py: 'qīngxǐng', lvl: 5, icon: '💡', bg: '#dcfce7', vi: 'Tỉnh táo, sáng suốt', exZh: '他头脑非常<span class="nw">清醒</span>。', exPy: 'Tā tóunǎo fēicháng qīngxǐng.', exVi: 'Đầu óc ông ấy rất tỉnh táo.' },
+      { zh: '新潮', py: 'xīncháo', lvl: 6, icon: '🕶️', bg: '#ede9fe', vi: 'Hiện đại, hợp thời trang', exZh: '百岁老人也十分<span class="nw">新潮</span>。', exPy: 'Bǎisuì lǎorén yě shífēn xīncháo.', exVi: 'Cụ ông trăm tuổi cũng vô cùng hiện đại.' },
+      { zh: '落后', py: 'luòhòu', lvl: 5, icon: '🐢', bg: '#dcfce7', vi: 'Lạc hậu, tụt hậu', exZh: '他一点儿也不<span class="nw">落后</span>。', exPy: 'Tā yìdiǎnr yě bú luòhòu.', exVi: 'Ông ấy chẳng hề tụt hậu chút nào.' }
+    ];
+
+    const GRAMMAR_LIST = [
+      {
+        title: '1. 没有……是不可想象的',
+        pyTitle: 'Méiyǒu... shì bù kě xiǎngxiàng de',
+        meaning: 'Không thể tưởng tượng được nếu không có... — Dùng để nhấn mạnh tầm quan trọng không thể thiếu của một yếu tố nào đó.',
+        exZh: '<span class="nw">没有</span>统一的通用语言<span class="nw">是不可想象的</span>。',
+        exPy: 'Méiyǒu tǒngyī de tōngyòng yǔyán shì bù kě xiǎngxiàng de.',
+        exVi: 'Không có ngôn ngữ phổ thông thống nhất là điều không thể tưởng tượng nổi.'
+      },
+      {
+        title: '2. 作为 + N',
+        pyTitle: 'Zuòwéi + Danh từ',
+        meaning: 'Với tư cách là..., làm... — Dùng để giới thiệu vai trò, thân phận hoặc chức năng của người/sự vật.',
+        exZh: '《汉语拼音方案》<span class="nw">作为</span>小学生必修的课程进入全国小学的课堂。',
+        exPy: '«Hànyǔ Pīnyīn Fāng\'àn» zuòwéi xiǎoxuéshēng bìxiū de kèchéng jìnrù quánguó xiǎoxué de kètáng.',
+        exVi: '“Phương án Hán ngữ Pinyin” với tư cách là môn học bắt buộc của học sinh tiểu học đã bước vào lớp học toàn quốc.'
+      },
+      {
+        title: '3. 不仅……，而且……',
+        pyTitle: 'Bùjǐn..., érqiě...',
+        meaning: 'Không những..., mà còn... — Liên từ biểu thị quan hệ tăng tiến giữa hai vế câu.',
+        exZh: '他<span class="nw">不仅</span>头脑清醒，<span class="nw">而且</span>十分新潮。',
+        exPy: 'Tā bùjǐn tóunǎo qīngxǐng, érqiě shífēn xīncháo.',
+        exVi: 'Ông không những đầu óc tỉnh táo mà còn vô cùng hiện đại, bắt kịp xu hướng.'
+      },
+      {
+        title: '4. V + 着 + V + 着，便……',
+        pyTitle: 'V + zhe + V + zhe, biàn...',
+        meaning: 'Đang làm gì đó bỗng nhiên... — Diễn tả khi đang thực hiện một hành động kéo dài thì xuất hiện một hành động/trạng thái khác.',
+        exZh: '<span class="nw">讲着讲着</span>，周有光<span class="nw">便</span>笑出声来，像个孩子一样。',
+        exPy: 'Jiǎng zhe jiǎng zhe, Zhōu Yǒuguāng biàn xiào chū shēng lái, xiàng gè háizi yíyàng.',
+        exVi: 'Đang kể chuyện, Chu Hữu Quang bỗng bật cười thành tiếng như một đứa trẻ.'
+      }
+    ];
+
+    // Preview articles for scalable navigation
+    const DEFAULT_ARTICLES = [
+      {
+        id: 'art1',
+        code: '文章一',
+        title: '汉语拼音与周有光',
+        subtitle: '细读 · 约610字 (Đầy đủ 5 mục)',
+        isFull: true
+      },
+      {
+        id: 'art2',
+        code: '文章二',
+        title: '马罗的上海',
+        subtitle: '通读 · 约580字 (Sắp cập nhật)',
+        isFull: false,
+        previewVi: 'Câu chuyện về Maro — chàng trai Ý 32 tuổi làm việc tại Thượng Hải, yêu thích cuộc sống về đêm, bia tươi ở Bến Thượng Hải và nét văn hóa AA chế cùng bạn gái.'
+      },
+      {
+        id: 'art3',
+        code: '文章三',
+        title: '厨师的高帽子',
+        subtitle: '通读 · 约450字 (Sắp cập nhật)',
+        isFull: false,
+        previewVi: 'Nguồn gốc thú vị về chiếc mũ trắng cao của người đầu bếp cách đây hơn 200 năm và ý nghĩa biểu thị cấp bậc nghề nghiệp ngày nay.'
+      },
+      {
+        id: 'art4',
+        code: '文章四',
+        title: '张朝阳谈微博',
+        subtitle: '略读 · 约460字 (Sắp cập nhật)',
+        isFull: false,
+        previewVi: 'Chia sẻ của người sáng lập Sohu về giá trị, tính mở, tốc độ lan truyền của Weibo và lý thuyết “Sáu độ phân cách”.'
+      },
+      {
+        id: 'art5',
+        code: '实用阅读',
+        title: '大学医院概况',
+        subtitle: '查读 · 约330字 (Sắp cập nhật)',
+        isFull: false,
+        previewVi: 'Thông tin thực tế về bệnh viện trường đại học: diện tích, các khoa khám chữa bệnh, dịch vụ cấp cứu 24h và lịch thanh toán bảo hiểm.'
+      }
+    ];
+
+    // =========================================================
+    // 2. STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================
+    let state = {
+      activeArticleId: 'art1',
+      activeTab: 'reading', // reading | vocab | grammar | games | exercises
+      showPinyin: true,
+      showVi: true,
+      highlightNw: true,
+      vocabFilter: 'all',
+      customArticles: JSON.parse(localStorage.getItem('dev_zh_custom_articles') || '[]'),
+      // Game 1 state
+      matchItems: [],
+      matchSelectedLeft: null,
+      matchSelectedRight: null,
+      matchScore: 0,
+      // Game 2 state
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: false,
+      quizQuestions: []
+    };
+
+    function getAllArticles() {
+      return [...DEFAULT_ARTICLES, ...state.customArticles];
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // =========================================================
+    // 3. RENDER SIDEBAR
+    // =========================================================
+    function renderSidebar() {
+      const container = document.getElementById('sidebarArticles');
+      const articles = getAllArticles();
+      container.innerHTML = `<div class="text-xs font-bold text-slate-400 uppercase tracking-wider px-2 mb-2">Danh sách bài đọc - 第1课</div>`;
+
+      articles.forEach(art => {
+        const isActive = state.activeArticleId === art.id;
+        const btn = document.createElement('button');
+        btn.className = `w-full text-left px-3 py-3 rounded-xl transition flex items-start gap-2.5 ${
+          isActive
+            ? 'bg-blue-50 border border-blue-200 text-blue-900 shadow-sm'
+            : 'hover:bg-slate-100 text-slate-700 border border-transparent'
+        }`;
+        btn.innerHTML = `
+          <span class="shrink-0 mt-0.5 text-[11px] font-bold px-2 py-0.5 rounded-md ${
+            isActive ? 'bg-blue-600 text-white' : art.isCustom ? 'bg-purple-100 text-purple-700' : 'bg-slate-200 text-slate-600'
+          }">${art.code}</span>
+          <div class="min-w-0">
+            <div class="font-bold text-sm truncate">${art.title}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5 truncate">${art.subtitle}</div>
+          </div>
+        `;
+        btn.onclick = () => {
+          state.activeArticleId = art.id;
+          renderSidebar();
+          renderMainContent();
+          // Close mobile drawer
+          document.getElementById('sidebar').classList.add('-translate-x-full');
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    // =========================================================
+    // 4. RENDER MAIN CONTENT
+    // =========================================================
+    function renderMainContent() {
+      const container = document.getElementById('articleContainer');
+      const article = getAllArticles().find(a => a.id === state.activeArticleId) || DEFAULT_ARTICLES[0];
+
+      if (!article.isFull && !article.isCustom) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm text-center max-w-2xl mx-auto mt-10">
+            <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-3xl mx-auto mb-4">📖</div>
+            <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold mb-2">${article.code}</span>
+            <h2 class="zh-text font-bold mb-2">${article.title}</h2>
+            <p class="vi-text text-slate-600 mb-6">${article.previewVi}</p>
+            <button onclick="openAddArticleModal('${article.code}：${article.title}')" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition shadow-sm">
+              + Thêm nội dung bài đọc này ngay
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (article.isCustom) {
+        const blocks = article.zhLines.map((zh, i) => `
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-2">
+            <p class="zh-text">${zh}</p>
+            ${article.pyLines[i] ? `<p class="py-text">${article.pyLines[i]}</p>` : ''}
+            ${article.viLines[i] ? `<p class="vi-text">${article.viLines[i]}</p>` : ''}
+          </div>
+        `).join('');
+
+        container.innerHTML = `
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-xs font-bold">${article.code} • Tự thêm</span>
+              <h2 class="zh-text font-bold mt-1">${article.title}</h2>
+              <p class="text-sm text-slate-500">${article.subtitle}</p>
+            </div>
+            <button onclick="deleteCustomArticle('${article.id}')" class="px-4 py-2 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-sm font-medium">Xóa bài đọc</button>
+          </div>
+          <div class="space-y-4 ${!state.showPinyin ? 'hide-pinyin' : ''} ${!state.showVi ? 'hide-vi' : ''}">
+            ${blocks}
+          </div>
+        `;
+        return;
+      }
+
+      // Full Article 1 View with 5 Interactive Tabs
+      const tabs = [
+        { id: 'reading', label: 'I. Bài đọc (课文阅读)' },
+        { id: 'vocab', label: 'II. Thẻ từ vựng (生词卡片)' },
+        { id: 'grammar', label: 'III. Ngữ pháp (重点语法)' },
+        { id: 'games', label: 'IV. Trò chơi (互动游戏)' },
+        { id: 'exercises', label: 'V. Bài tập (课后练习)' }
+      ];
+
+      container.innerHTML = `
+        <header class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-red-600 uppercase tracking-widest">发展汉语·中级阅读 (II) · 第1课 · 文章一</div>
+              <h2 class="zh-text font-bold mt-1">汉语拼音与周有光</h2>
+              <p class="py-text">Hànyǔ Pīnyīn yǔ Zhōu Yǒuguāng</p>
+              <p class="vi-text text-slate-600">Hán ngữ Pinyin và Chu Hữu Quang</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="toggleOption('showPinyin')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${state.showPinyin ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-300'}">
+                ${state.showPinyin ? '✓ Pinyin' : 'Pinyin (Ẩn)'}
+              </button>
+              <button onclick="toggleOption('showVi')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${state.showVi ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-300'}">
+                ${state.showVi ? '✓ Dịch nghĩa' : 'Dịch nghĩa (Ẩn)'}
+              </button>
+              <button onclick="toggleOption('highlightNw')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${state.highlightNw ? 'bg-red-600 text-white border-red-600' : 'bg-white text-slate-600 border-slate-300'}">
+                ${state.highlightNw ? '✓ Tô đỏ từ mới' : 'Tô đỏ từ mới (Tắt)'}
+              </button>
+            </div>
+          </div>
+
+          <!-- Navigation Tabs -->
+          <div class="flex gap-2 overflow-x-auto mt-5 pt-4 border-t border-slate-100 pb-1">
+            ${tabs.map(t => `
+              <button onclick="switchTab('${t.id}')" class="shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition ${
+                state.activeTab === t.id
+                  ? 'bg-slate-900 text-white shadow-sm'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }">${t.label}</button>
+            `).join('')}
+          </div>
+        </header>
+
+        <div id="tabBody" class="${!state.showPinyin ? 'hide-pinyin' : ''} ${!state.showVi ? 'hide-vi' : ''} ${!state.highlightNw ? 'no-highlight' : ''}"></div>
+      `;
+
+      renderActiveTab();
+    }
+
+    function toggleOption(key) {
+      state[key] = !state[key];
+      renderMainContent();
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      renderMainContent();
+    }
+
+    function renderActiveTab() {
+      const body = document.getElementById('tabBody');
+      if (!body) return;
+
+      if (state.activeTab === 'reading') renderReadingTab(body);
+      if (state.activeTab === 'vocab') renderVocabTab(body);
+      if (state.activeTab === 'grammar') renderGrammarTab(body);
+      if (state.activeTab === 'games') renderGamesTab(body);
+      if (state.activeTab === 'exercises') renderExercisesTab(body);
+    }
+
+    // ---- TAB 1: READING ----
+    function renderReadingTab(body) {
+      body.innerHTML = `
+        <div class="space-y-4">
+          ${READING_1_PARAGRAPHS.map((p, idx) => `
+            <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:border-blue-200 transition">
+              <div class="text-xs font-bold text-slate-400 mb-2">Đoạn ${idx + 1}</div>
+              <p class="zh-text mb-3">${p.zh}</p>
+              <p class="py-text mb-2">${p.py}</p>
+              <p class="vi-text border-t border-slate-100 pt-2">${p.vi}</p>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ---- TAB 2: VOCAB FLASHCARDS ----
+    function renderVocabTab(body) {
+      const filters = [
+        { id: 'all', label: `Tất cả (${VOCAB_LIST.length})` },
+        { id: 4, label: 'HSK 4' },
+        { id: 5, label: 'HSK 5' },
+        { id: 6, label: 'HSK 6' }
+      ];
+      const filtered = state.vocabFilter === 'all'
+        ? VOCAB_LIST
+        : VOCAB_LIST.filter(w => w.lvl === state.vocabFilter);
+
+      body.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex flex-wrap gap-2">
+            ${filters.map(f => `
+              <button onclick="setVocabFilter('${f.id}')" class="px-4 py-2 rounded-xl text-sm font-semibold transition ${
+                state.vocabFilter == f.id ? 'bg-red-600 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50'
+              }">${f.label}</button>
+            `).join('')}
+          </div>
+          <span class="text-xs font-medium text-slate-500">Nhấn vào từng thẻ để lật xem nghĩa & ví dụ</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${filtered.map(w => {
+            const badgeColor = w.lvl === 4 ? 'bg-red-600' : w.lvl === 5 ? 'bg-emerald-600' : 'bg-purple-600';
+            return `
+              <div class="flashcard-container" onclick="this.classList.toggle('flipped')">
+                <div class="flashcard-inner">
+                  <!-- Front -->
+                  <div class="flashcard-face bg-white border border-slate-200 shadow-sm hover:shadow-md">
+                    <span class="absolute top-3 right-3 text-[11px] font-bold text-white px-2.5 py-0.5 rounded-full ${badgeColor}">HSK ${w.lvl}</span>
+                    <div class="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl mb-4" style="background:${w.bg}">${w.icon}</div>
+                    <div class="zh-text nw">${w.zh}</div>
+                    <div class="text-xs text-slate-400 mt-3">Chạm để xem Pinyin & nghĩa</div>
+                  </div>
+                  <!-- Back -->
+                  <div class="flashcard-face flashcard-back bg-slate-50 border-2 border-blue-200 shadow-sm">
+                    <div class="py-text font-semibold mb-1">${w.py}</div>
+                    <div class="vi-text font-bold text-slate-900 mb-3">${w.vi}</div>
+                    <div class="w-full border-t border-slate-200 pt-3 space-y-1 text-left">
+                      <p class="zh-text">${w.exZh}</p>
+                      <p class="py-text">${w.exPy}</p>
+                      <p class="vi-text">${w.exVi}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function setVocabFilter(val) {
+      state.vocabFilter = val === 'all' ? 'all' : Number(val);
+      renderActiveTab();
+    }
+
+    // ---- TAB 3: GRAMMAR ----
+    function renderGrammarTab(body) {
+      body.innerHTML = `
+        <div class="space-y-5">
+          ${GRAMMAR_LIST.map(g => `
+            <div class="bg-white rounded-2xl border border-slate-200 border-l-8 border-l-red-600 p-6 shadow-sm">
+              <h3 class="zh-text font-bold text-red-600">${g.title}</h3>
+              <p class="py-text mb-2">${g.pyTitle}</p>
+              <p class="vi-text text-slate-700 mb-4"><strong>Ý nghĩa:</strong> ${g.meaning}</p>
+              <div class="bg-red-50/50 border border-red-100 rounded-xl p-4 space-y-1.5">
+                <p class="zh-text">${g.exZh}</p>
+                <p class="py-text">${g.exPy}</p>
+                <p class="vi-text">→ ${g.exVi}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ---- TAB 4: GAMES ----
+    function initGames() {
+      const sample = [...VOCAB_LIST].sort(() => 0.5 - Math.random()).slice(0, 6);
+      state.matchItems = {
+        left: [...sample].sort(() => 0.5 - Math.random()),
+        right: [...sample].sort(() => 0.5 - Math.random()),
+        matchedCount: 0,
+        total: sample.length
+      };
+      state.matchSelectedLeft = null;
+      state.matchSelectedRight = null;
+      state.matchScore = 0;
+
+      // Quiz
+      const quizPool = [...VOCAB_LIST].sort(() => 0.5 - Math.random()).slice(0, 8);
+      state.quizQuestions = quizPool.map(target => {
+        const distractors = VOCAB_LIST.filter(w => w.zh !== target.zh).sort(() => 0.5 - Math.random()).slice(0, 3);
+        return {
+          target,
+          options: [target, ...distractors].sort(() => 0.5 - Math.random())
+        };
+      });
+      state.quizIndex = 0;
+      state.quizScore = 0;
+      state.quizAnswered = false;
+    }
+
+    function renderGamesTab(body) {
+      if (!state.matchItems.left) initGames();
+      const q = state.quizQuestions[state.quizIndex];
+
+      body.innerHTML = `
+        <div class="space-y-8">
+          <!-- Game 1: Matching Game -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">🎮 Game 1: Ghép từ với hình ảnh & nghĩa</h3>
+                <p class="text-sm text-slate-500">Chọn 1 từ tiếng Trung ở cột trái rồi chọn đúng hình ảnh & nghĩa ở cột phải.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-sm">Điểm: ${state.matchScore} / ${state.matchItems.total}</span>
+                <button onclick="initGames(); renderActiveTab();" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800">Chơi lại</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-3" id="matchLeft">
+                ${state.matchItems.left.map(item => `
+                  <button data-zh="${item.zh}" onclick="selectMatchLeft(this, '${item.zh}')" class="match-card w-full p-4 rounded-xl border-2 border-slate-200 bg-white text-center hover:border-blue-300">
+                    <span class="zh-text nw">${item.zh}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="space-y-3" id="matchRight">
+                ${state.matchItems.right.map(item => `
+                  <button data-zh="${item.zh}" onclick="selectMatchRight(this, '${item.zh}')" class="match-card w-full p-3.5 rounded-xl border-2 border-slate-200 bg-white flex items-center gap-3 text-left hover:border-blue-300">
+                    <span class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background:${item.bg}">${item.icon}</span>
+                    <span class="vi-text font-medium">${item.vi}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Game 2: Speed Quiz -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">⚡ Game 2: Trắc nghiệm nhanh từ vựng</h3>
+                <p class="text-sm text-slate-500">Câu ${state.quizIndex + 1} / ${state.quizQuestions.length}</p>
+              </div>
+              <span class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 font-bold text-sm">Điểm: ${state.quizScore}</span>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl p-6 text-center mb-5 border border-slate-200">
+              <div class="w-20 h-20 rounded-2xl flex items-center justify-center text-5xl mx-auto mb-3 shadow-sm" style="background:${q.target.bg}">${q.target.icon}</div>
+              <p class="vi-text font-bold text-slate-900">${q.target.vi}</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="quizOptions">
+              ${q.options.map(opt => `
+                <button onclick="answerQuiz(this, '${opt.zh}', '${q.target.zh}')" class="p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-400 transition text-center">
+                  <span class="zh-text">${opt.zh}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div id="quizNextWrap" class="mt-4 text-center hidden">
+              <button onclick="nextQuiz()" class="px-6 py-2.5 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700">
+                ${state.quizIndex < state.quizQuestions.length - 1 ? 'Câu tiếp theo →' : 'Hoàn thành & Chơi lại'}
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function selectMatchLeft(btn, zh) {
+      document.querySelectorAll('#matchLeft .match-card').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.matchSelectedLeft = { btn, zh };
+      checkMatch();
+    }
+
+    function selectMatchRight(btn, zh) {
+      document.querySelectorAll('#matchRight .match-card').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.matchSelectedRight = { btn, zh };
+      checkMatch();
+    }
+
+    function checkMatch() {
+      if (!state.matchSelectedLeft || !state.matchSelectedRight) return;
+      const l = state.matchSelectedLeft;
+      const r = state.matchSelectedRight;
+      if (l.zh === r.zh) {
+        l.btn.classList.remove('selected'); r.btn.classList.remove('selected');
+        l.btn.classList.add('matched'); r.btn.classList.add('matched');
+        state.matchScore++;
+        showToast('Chính xác! 🎉');
+        if (state.matchScore === state.matchItems.total) {
+          setTimeout(() => showToast('Xuất sắc! Bạn đã hoàn thành tất cả các cặp từ!'), 500);
+        }
+      } else {
+        l.btn.classList.add('wrong'); r.btn.classList.add('wrong');
+        setTimeout(() => {
+          l.btn.classList.remove('wrong', 'selected');
+          r.btn.classList.remove('wrong', 'selected');
+        }, 450);
+      }
+      state.matchSelectedLeft = null;
+      state.matchSelectedRight = null;
+    }
+
+    function answerQuiz(btn, chosen, correct) {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+      const allBtns = document.querySelectorAll('#quizOptions button');
+      allBtns.forEach(b => b.disabled = true);
+
+      if (chosen === correct) {
+        btn.classList.add('border-green-600', 'bg-green-50');
+        state.quizScore++;
+        showToast('Đúng rồi! 👍');
+      } else {
+        btn.classList.add('border-red-600', 'bg-red-50');
+        allBtns.forEach(b => {
+          if (b.innerText.trim() === correct) {
+            b.classList.add('border-green-600', 'bg-green-50');
+          }
+        });
+      }
+      document.getElementById('quizNextWrap').classList.remove('hidden');
+    }
+
+    function nextQuiz() {
+      if (state.quizIndex < state.quizQuestions.length - 1) {
+        state.quizIndex++;
+        state.quizAnswered = false;
+      } else {
+        initGames();
+        showToast('Đã làm mới trò chơi!');
+      }
+      renderActiveTab();
+    }
+
+    // ---- TAB 5: EXERCISES ----
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function renderExercisesTab(body) {
+      body.innerHTML = `
+        <div class="space-y-6">
+          <!-- Exercise 1 -->
+          <section class="bg-white rounded-2xl border border-slate-200 border-l-4 border-l-red-600 p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="zh-text font-bold text-red-600">一、根据文章内容选择填空，完成概要重述</h3>
+              <button onclick="toggleAnswer('ansEx1')" class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Hiện/Ẩn đáp án & giải thích</button>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-4 mb-4 space-y-1">
+              <p class="zh-text">A. 新中国成立时 &nbsp; B. 精通四国语言 &nbsp; C. 1958年2月 &nbsp; D. 他选修了语言学 &nbsp; E. 从事这项工作</p>
+              <p class="py-text">A. Xīn Zhōngguó chénglì shí &nbsp; B. Jīngtōng sì guó yǔyán &nbsp; C. 1958 nián 2 yuè &nbsp; D. Tā xuǎnxiū le yǔyánxué &nbsp; E. Cóngshì zhè xiàng gōngzuò</p>
+              <p class="vi-text">A. Khi TQ mới thành lập &nbsp;|&nbsp; B. Thông thạo 4 thứ tiếng &nbsp;|&nbsp; C. Tháng 2/1958 &nbsp;|&nbsp; D. Ông học tự chọn ngôn ngữ học &nbsp;|&nbsp; E. Làm công việc này</p>
+            </div>
+            <div class="space-y-3">
+              <p class="zh-text">1949年，<input class="w-14 border-b-2 border-blue-500 text-center text-red-600 font-bold bg-blue-50/40 rounded" maxlength="1" placeholder="1">，没有统一的、能适应现代化需要的通用语言。对于文字改革问题，国家很重视，从全国找了许多专家学者来 <input class="w-14 border-b-2 border-blue-500 text-center text-red-600 font-bold bg-blue-50/40 rounded" maxlength="1" placeholder="2">。<input class="w-14 border-b-2 border-blue-500 text-center text-red-600 font-bold bg-blue-50/40 rounded" maxlength="1" placeholder="3"> 的周有光，被请来负责这项工作。周有光早年读大学时主修经济学，因对语言学的爱好，<input class="w-14 border-b-2 border-blue-500 text-center text-red-600 font-bold bg-blue-50/40 rounded" maxlength="1" placeholder="4">。<input class="w-14 border-b-2 border-blue-500 text-center text-red-600 font-bold bg-blue-50/40 rounded" maxlength="1" placeholder="5">，正式通过了汉语拼音方案决议。</p>
+            </div>
+            <div id="ansEx1" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 vi-text text-emerald-900">
+              <strong>Đáp án:</strong> 1-<strong>A</strong> &nbsp;|&nbsp; 2-<strong>E</strong> &nbsp;|&nbsp; 3-<strong>B</strong> &nbsp;|&nbsp; 4-<strong>D</strong> &nbsp;|&nbsp; 5-<strong>C</strong>
+            </div>
+          </section>
+
+          <!-- Exercise 2 -->
+          <section class="bg-white rounded-2xl border border-slate-200 border-l-4 border-l-red-600 p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="zh-text font-bold text-red-600">二、根据文章内容判断正误 (Đúng √ / Sai ×)</h3>
+              <button onclick="toggleAnswer('ansEx2')" class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Hiện/Ẩn đáp án & giải thích</button>
+            </div>
+            <ol class="space-y-4 list-decimal pl-6">
+              <li>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="zh-text">中国有56种方言。</span>
+                  <div class="flex gap-2">
+                    <label class="px-3 py-1 border rounded-lg cursor-pointer"><input type="radio" name="tf1"> √</label>
+                    <label class="px-3 py-1 border rounded-lg cursor-pointer"><input type="radio" name="tf1"> ×</label>
+                  </div>
+                </div>
+                <p class="py-text">Zhōngguó yǒu 56 zhǒng fāngyán.</p>
+                <p class="vi-text">Trung Quốc có 56 loại phương ngữ.</p>
+              </li>
+              <li>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="zh-text">上大学时周有光主修经济学。</span>
+                  <div class="flex gap-2">
+                    <label class="px-3 py-1 border rounded-lg cursor-pointer"><input type="radio" name="tf2"> √</label>
+                    <label class="px-3 py-1 border rounded-lg cursor-pointer"><input type="radio" name="tf2"> ×</label>
+                  </div>
+                </div>
+                <p class="py-text">Shàng dàxué shí Zhōu Yǒuguāng zhǔxiū jīngjìxué.</p>
+                <p class="vi-text">Khi học đại học, Chu Hữu Quang học chuyên ngành kinh tế học.</p>
+              </li>
+              <li>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="zh-text">《汉语拼音方案》是小学生的必修课程。</span>
+                  <div class="flex gap-2">
+                    <label class="px-3 py-1 border rounded-lg cursor-pointer"><input type="radio" name="tf3"> √</label>
+                    <label class="px-3 py-1 border rounded-lg cursor-pointer"><input type="radio" name="tf3"> ×</label>
+                  </div>
+                </div>
+                <p class="py-text">«Hànyǔ Pīnyīn Fāng'àn» shì xiǎoxuéshēng de bìxiū kèchéng.</p>
+                <p class="vi-text">“Phương án Hán ngữ Pinyin” là môn học bắt buộc của học sinh tiểu học.</p>
+              </li>
+              <li>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="zh-text">周有光年纪老，思想也很老。</span>
+                  <div class="flex gap-2">
+                    <label class="px-3 py-1 border rounded-lg cursor-pointer"><input type="radio" name="tf4"> √</label>
+                    <label class="px-3 py-1 border rounded-lg cursor-pointer"><input type="radio" name="tf4"> ×</label>
+                  </div>
+                </div>
+                <p class="py-text">Zhōu Yǒuguāng niánjì lǎo, sīxiǎng yě hěn lǎo.</p>
+                <p class="vi-text">Chu Hữu Quang tuổi cao, tư tưởng cũng rất cũ.</p>
+              </li>
+            </ol>
+            <div id="ansEx2" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 vi-text text-emerald-900 space-y-1">
+              <p><strong>1. ×</strong> (56 là số dân tộc, không phải phương ngữ)</p>
+              <p><strong>2. √</strong> (Đúng như trong đoạn 4)</p>
+              <p><strong>3. √</strong> (Đúng như trong đoạn 5)</p>
+              <p><strong>4. ×</strong> (Ông rất hiện đại, bắt kịp xu hướng: 十分新潮)</p>
+            </div>
+          </section>
+
+          <!-- Exercise 3 -->
+          <section class="bg-white rounded-2xl border border-slate-200 border-l-4 border-l-red-600 p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="zh-text font-bold text-red-600">三、根据文章内容选择正确答案</h3>
+              <button onclick="toggleAnswer('ansEx3')" class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Hiện/Ẩn đáp án & giải thích</button>
+            </div>
+            <ol class="space-y-5 list-decimal pl-6">
+              <li>
+                <p class="zh-text">周有光精通的外语中，不包括：</p>
+                <p class="py-text">Zhōu Yǒuguāng jīngtōng de wàiyǔ zhōng, bù bāokuò:</p>
+                <p class="vi-text">Trong các ngoại ngữ Chu Hữu Quang thông thạo, không bao gồm:</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2 zh-text">
+                  <label class="p-2 border rounded-lg cursor-pointer"><input type="radio" name="mc1"> A. 日文</label>
+                  <label class="p-2 border rounded-lg cursor-pointer"><input type="radio" name="mc1"> B. 英文</label>
+                  <label class="p-2 border rounded-lg cursor-pointer"><input type="radio" name="mc1"> C. 法文</label>
+                  <label class="p-2 border rounded-lg cursor-pointer"><input type="radio" name="mc1"> D. 中文</label>
+                </div>
+              </li>
+              <li>
+                <p class="zh-text">下面哪个词可以说明周有光的性格？</p>
+                <p class="py-text">Xiàmiàn nǎge cí kěyǐ shuōmíng Zhōu Yǒuguāng de xìnggé?</p>
+                <p class="vi-text">Từ nào dưới đây có thể nói lên tính cách của Chu Hữu Quang?</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2 zh-text">
+                  <label class="p-2 border rounded-lg cursor-pointer"><input type="radio" name="mc2"> A. 长寿</label>
+                  <label class="p-2 border rounded-lg cursor-pointer"><input type="radio" name="mc2"> B. 风趣</label>
+                  <label class="p-2 border rounded-lg cursor-pointer"><input type="radio" name="mc2"> C. 新潮</label>
+                  <label class="p-2 border rounded-lg cursor-pointer"><input type="radio" name="mc2"> D. 爱好</label>
+                </div>
+              </li>
+            </ol>
+            <div id="ansEx3" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 vi-text text-emerald-900 space-y-1">
+              <p><strong>1. D (中文)</strong> — Tiếng Trung là tiếng mẹ đẻ của ông, không phải ngoại ngữ.</p>
+              <p><strong>2. B (风趣)</strong> — Hóm hỉnh, hài hước miêu tả tính cách của ông.</p>
+            </div>
+          </section>
+
+          <!-- Exercise 4 -->
+          <section class="bg-white rounded-2xl border border-slate-200 border-l-4 border-l-red-600 p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="zh-text font-bold text-red-600">四、回答问题 (Trả lời câu hỏi)</h3>
+              <button onclick="toggleAnswer('ansEx4')" class="px-4 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Hiện/Ẩn đáp án gợi ý</button>
+            </div>
+            <ol class="space-y-4 list-decimal pl-6">
+              <li>
+                <p class="zh-text">“我自己一不小心已身处例外了”，这句话是什么意思？</p>
+                <p class="py-text">“Wǒ zìjǐ yì bù xiǎoxīn yǐ shēnchǔ lìwài le”, zhè jù huà shì shénme yìsi?</p>
+                <p class="vi-text">Câu “Bản thân tôi lơ đễnh một chút đã nằm trong ngoại lệ rồi” có nghĩa là gì?</p>
+                <textarea rows="2" placeholder="Gõ câu trả lời của bạn..." class="w-full mt-2 p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+              </li>
+              <li>
+                <p class="zh-text">“周有光笑言自己‘四世同球’”，请解释这句话的含义。</p>
+                <p class="py-text">“Zhōu Yǒuguāng xiàoyán zìjǐ ‘sìshì tóngqiú’”, qǐng jiěshì zhè jù huà de hányì.</p>
+                <p class="vi-text">Hãy giải thích ý nghĩa câu “Chu Hữu Quang cười nói mình ‘tứ thế đồng cầu’”.</p>
+                <textarea rows="2" placeholder="Gõ câu trả lời của bạn..." class="w-full mt-2 p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+              </li>
+            </ol>
+            <div id="ansEx4" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
+              <div>
+                <p class="zh-text"><strong class="nw">1. 答：</strong>周有光风趣地说自己已经超过100岁这个“生命极限”了，非常长寿。</p>
+                <p class="py-text">Zhōu Yǒuguāng fēngqù de shuō zìjǐ yǐjīng chāoguò 100 suì zhège “shēngmìng jíxiàn” le, fēicháng chángshòu.</p>
+                <p class="vi-text">Chu Hữu Quang nói đùa rằng mình đã vượt qua “giới hạn tuổi thọ” 100 tuổi rồi và rất trường thọ.</p>
+              </div>
+              <div>
+                <p class="zh-text"><strong class="nw">2. 答：</strong>意思是他家四代人虽然住在不同国家，但都共同生活在同一个地球上。</p>
+                <p class="py-text">Yìsi shì tā jiā sì dài rén suīrán zhù zài bùtóng guójiā, dàn dōu gòngtóng shēnghuó zài tóng yí gè dìqiú shàng.</p>
+                <p class="vi-text">Ý nói bốn thế hệ trong gia đình ông tuy sống ở các nước khác nhau nhưng đều cùng chung sống trên một Trái Đất.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 5. MODAL: THÊM BÀI ĐỌC MỚI
+    // =========================================================
+    function openAddArticleModal(prefillTitle = '') {
+      document.getElementById('newTitle').value = prefillTitle;
+      document.getElementById('addArticleModal').classList.remove('hidden');
+    }
+    function closeAddArticleModal() {
+      document.getElementById('addArticleModal').classList.add('hidden');
+    }
+
+    document.getElementById('addArticleForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('newTitle').value.trim();
+      const subtitle = document.getElementById('newSubtitle').value.trim() || 'Bài đọc tự thêm';
+      const zhLines = document.getElementById('newZh').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const pyLines = document.getElementById('newPy').value.split('\n').map(s => s.trim());
+      const viLines = document.getElementById('newVi').value.split('\n').map(s => s.trim());
+
+      const newArt = {
+        id: 'custom_' + Date.now(),
+        code: 'Tự thêm',
+        title,
+        subtitle,
+        isCustom: true,
+        zhLines,
+        pyLines,
+        viLines
+      };
+
+      state.customArticles.push(newArt);
+      localStorage.setItem('dev_zh_custom_articles', JSON.stringify(state.customArticles));
+      state.activeArticleId = newArt.id;
+      this.reset();
+      closeAddArticleModal();
+      renderSidebar();
+      renderMainContent();
+      showToast('Đã lưu bài đọc mới vào website!');
+    });
+
+    function deleteCustomArticle(id) {
+      state.customArticles = state.customArticles.filter(a => a.id !== id);
+      localStorage.setItem('dev_zh_custom_articles', JSON.stringify(state.customArticles));
+      state.activeArticleId = 'art1';
+      renderSidebar();
+      renderMainContent();
+      showToast('Đã xóa bài đọc.');
+    }
+
+    // Mobile Sidebar Toggles
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+    });
+    document.getElementById('closeSidebarBtn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+    });
+
+    // Init App
+    renderSidebar();
+    renderMainContent();
+  </script>
+</body>
+</html>

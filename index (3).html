@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>发展汉语·中级阅读 (II) | Học đọc hiểu tiếng Trung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --sidebar-w: 290px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Typography Rules */
+    .zh {
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-size: 20pt;
+      line-height: 1.7;
+      color: #0f172a;
+    }
+    .py {
+      font-size: 14pt;
+      line-height: 1.6;
+      color: var(--blue);
+      font-style: italic;
+    }
+    .vi {
+      font-size: 14pt;
+      line-height: 1.6;
+      color: #334155;
+    }
+    .nw {
+      color: var(--red);
+      font-weight: 700;
+    }
+    .gp-key {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: #ffffff;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+    .sidebar-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #b91c1c, #dc2626);
+      color: #fff;
+    }
+    .sidebar-header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .sidebar-header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    .sidebar-nav {
+      padding: 16px 12px;
+      flex: 1;
+      overflow-y: auto;
+    }
+    .nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      padding: 10px 10px 4px;
+    }
+    .lesson-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: all 0.15s;
+      color: #334155;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lesson-btn:hover { background: #f1f5f9; }
+    .lesson-btn.active {
+      background: var(--red-soft);
+      border-color: #fecaca;
+      color: var(--red);
+      font-weight: 600;
+    }
+    .lesson-btn.locked {
+      color: #94a3b8;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .badge-red { background: #fee2e2; color: var(--red); }
+    .badge-blue { background: #dbeafe; color: var(--blue); }
+    .badge-green { background: #dcfce7; color: var(--green); }
+
+    .add-lesson-btn {
+      margin: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px dashed #dc2626;
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .add-lesson-btn:hover { background: #fee2e2; }
+
+    /* Main */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 24px 32px 60px;
+      max-width: 1160px;
+      width: 100%;
+    }
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .menu-toggle {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .hero h2.zh {
+      font-size: 22pt;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: #e2e8f0;
+      padding: 6px;
+      border-radius: 12px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      color: #334155;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: #0f172a; }
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--red);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .para-card {
+      border-left: 4px solid var(--red);
+    }
+    .para-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--red);
+      background: var(--red-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .toggle-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .toggle-btn.on {
+      background: var(--blue-soft);
+      border-color: #93c5fd;
+      color: var(--blue);
+    }
+    .hide-py .py { display: none; }
+    .hide-vi .vi { display: none; }
+
+    /* Flashcards */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .vcard {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .vcard:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+    .vcard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .vcard-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--red-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+    .vcard .zh-word {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 20pt;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .vcard-ex {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      border-left: 3px solid #cbd5e1;
+      margin-top: 4px;
+    }
+
+    /* Grammar */
+    .gp-card {
+      border-left: 5px solid var(--red);
+    }
+    .gp-title {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 20pt;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+    .gp-ex {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    /* Games */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .match-btn {
+      padding: 14px 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .match-btn:hover { border-color: #93c5fd; background: #f8fafc; }
+    .match-btn.selected { border-color: var(--blue); background: var(--blue-soft); }
+    .match-btn.matched { border-color: var(--green); background: var(--green-soft); opacity: 0.75; cursor: default; }
+    .match-btn.wrong { border-color: var(--red); background: var(--red-soft); }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover { background: #f1f5f9; }
+    .quiz-opt.correct { background: var(--green-soft); border-color: var(--green); }
+    .quiz-opt.incorrect { background: var(--red-soft); border-color: var(--red); }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border: none;
+      background: var(--red);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-primary:hover { background: #b91c1c; }
+
+    .answer-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 16px;
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+    }
+    .answer-box.show { display: block; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h3 { margin-bottom: 14px; font-size: 18px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+
+    /* TTS Audio Controls */
+    .para-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .para-header .para-num {
+      margin-bottom: 0;
+    }
+    .tts-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #fecaca;
+      background: #fff;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tts-btn:hover {
+      background: var(--red-soft);
+    }
+    .tts-btn.playing {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .para-card.speaking {
+      background: #fffbeb;
+      border-left-color: #d97706;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.12);
+    }
+    .tts-speed {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+
+
+    /* Upgraded Games: Illustrated Cards, Memory Flip & Listening Quiz */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .mem-card {
+      height: 112px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .mem-card:hover { transform: translateY(-2px); }
+    .mem-card.flipped, .mem-card.matched {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: var(--blue);
+    }
+    .mem-card.matched {
+      background: var(--green-soft);
+      border-color: var(--green);
+      cursor: default;
+    }
+    .voice-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #15803d;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+      .main { margin-left: 0; padding: 16px; }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h1>发展汉语 · 中级阅读 (II)</h1>
+      <p>Hệ thống học đọc hiểu tương tác</p>
+    </div>
+    <div class="sidebar-nav" id="sidebarNav">
+      <div class="nav-label">第1课 · Bài 1</div>
+      <button class="lesson-btn active" data-lesson="b1-a1" onclick="loadLesson('b1-a1', this)">
+        <span>📖</span><span>文章一：汉语拼音与周有光</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn. Bạn có thể nhờ tôi bổ sung thêm vào index.html nhé!')">
+        <span>🔒</span><span>文章二：马罗的上海</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn.')">
+        <span>🔒</span><span>文章三：厨师的高帽子</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn.')">
+        <span>🔒</span><span>文章四：张朝阳谈微博</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn.')">
+        <span>🔒</span><span>实用阅读：大学医院概况</span>
+      </button>
+
+      <div class="nav-label" style="margin-top:10px;">第2课 · Bài 2</div>
+      <button class="lesson-btn" data-lesson="b2-a1" onclick="loadLesson('b2-a1', this)">
+        <span>📖</span><span>文章一：“子”为何只有一条腿</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn.')">
+        <span>🔒</span><span>文章二：野外生存</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn.')">
+        <span>🔒</span><span>文章三：石头的启示</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn.')">
+        <span>🔒</span><span>文章四：冬至——冬天的节日</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn.')">
+        <span>🔒</span><span>实用阅读：四合院和胡同</span>
+      </button>
+
+      
+      <div class="nav-label" style="margin-top:10px;">第3课 · Bài 3</div>
+      <button class="lesson-btn" data-lesson="b3-a1" onclick="loadLesson('b3-a1', this)">
+        <span>📖</span><span>文章一：羊和鸭</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn.')">
+        <span>🔒</span><span>文章二：漫谈《明朝那些事儿》</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn.')">
+        <span>🔒</span><span>文章三：“汉语桥”世界大学生中文比赛</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn.')">
+        <span>🔒</span><span>文章四：神奇的纳米领带</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn.')">
+        <span>🔒</span><span>实用阅读：水立方</span>
+      </button>
+
+      
+      <div class="nav-label" style="margin-top:10px;">第4课 · Bài 4</div>
+      <button class="lesson-btn" data-lesson="b4-a1" onclick="loadLesson('b4-a1', this)">
+        <span>📖</span><span>台湾老兵</span>
+      </button>
+      <div class="nav-label" style="margin-top:10px;">第5课 · Bài 5</div>
+      <button class="lesson-btn" data-lesson="b5-a1" onclick="loadLesson('b5-a1', this)">
+        <span>📖</span><span>阅读与思考</span>
+      </button>
+      <div class="nav-label" style="margin-top:10px;">第6课 · Bài 6</div>
+      <button class="lesson-btn" data-lesson="b6-a1" onclick="loadLesson('b6-a1', this)">
+        <span>📖</span><span>从大到小——中国人的思维方式</span>
+      </button>
+      <div class="nav-label" style="margin-top:10px;">第7课 · Bài 7</div>
+      <button class="lesson-btn" data-lesson="b7-a1" onclick="loadLesson('b7-a1', this)">
+        <span>📖</span><span>我的黄色书籍</span>
+      </button>
+      <div class="nav-label" style="margin-top:10px;">第8课 · Bài 8</div>
+      <button class="lesson-btn" data-lesson="b8-a1" onclick="loadLesson('b8-a1', this)">
+        <span>📖</span><span>读《我们家的猫》</span>
+      </button>
+      <div class="nav-label" style="margin-top:10px;">第9课 · Bài 9</div>
+      <button class="lesson-btn" data-lesson="b9-a1" onclick="loadLesson('b9-a1', this)">
+        <span>📖</span><span>秀水街“秀”给你看</span>
+      </button>
+      <div class="nav-label" style="margin-top:10px;">第10课 · Bài 10</div>
+      <button class="lesson-btn" data-lesson="b10-a1" onclick="loadLesson('b10-a1', this)">
+        <span>📖</span><span>美女与流行</span>
+      </button>
+      <div class="nav-label" style="margin-top:10px;">第11课 · Bài 11</div>
+      <button class="lesson-btn" data-lesson="b11-a1" onclick="loadLesson('b11-a1', this)">
+        <span>📖</span><span>“孔子的房子”</span>
+      </button>
+      <div class="nav-label" style="margin-top:10px;">第12课 · Bài 12</div>
+      <button class="lesson-btn" data-lesson="b12-a1" onclick="loadLesson('b12-a1', this)">
+        <span>📖</span><span>这个时代，读书到底有何用</span>
+      </button>
+      <div class="nav-label" style="margin-top:10px;">第13课 · Bài 13</div>
+      <button class="lesson-btn" data-lesson="b13-a1" onclick="loadLesson('b13-a1', this)">
+        <span>📖</span><span>82岁名模——刘占增</span>
+      </button>
+      <div class="nav-label" style="margin-top:10px;">第14课 · 复习(一)</div>
+      <button class="lesson-btn" data-lesson="b14-a1" onclick="loadLesson('b14-a1', this)">
+        <span>📖</span><span>“小姐”的本来面目</span>
+      </button>
+      <div class="nav-label" style="margin-top:10px;">第15课 · 复习(二)</div>
+      <button class="lesson-btn" data-lesson="b15-a1" onclick="loadLesson('b15-a1', this)">
+        <span>📖</span><span>梁思成的《拙匠随笔》</span>
+      </button>
+      <div id="customLessonsList"></div>
+    </div>
+    <button class="add-lesson-btn" onclick="openAddModal()">+ Thêm bài đọc mới</button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main" id="mainArea">
+    <div class="mobile-bar">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰ Danh sách bài</button>
+      <span style="font-weight:700; color:#dc2626;">发展汉语 II</span>
+    </div>
+
+    <div id="lessonContainer">
+      <!-- Hero -->
+      <div class="hero" id="heroBox"></div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="reading">📖 Bài đọc</button>
+        <button class="tab-btn" data-tab="vocab">🗂️ Thẻ từ vựng</button>
+        <button class="tab-btn" data-tab="grammar">📌 Ngữ pháp</button>
+        <button class="tab-btn" data-tab="games">🎮 Trò chơi</button>
+        <button class="tab-btn" data-tab="exercises">✍️ Bài tập &amp; Đáp án</button>
+      </div>
+
+      <!-- TAB 1: READING -->
+      <section class="tab-panel active" id="tab-reading">
+        <div class="toolbar">
+          <button class="toggle-btn on" id="btnPy" onclick="toggleLayer('py')">Hiện Pinyin</button>
+          <button class="toggle-btn on" id="btnVi" onclick="toggleLayer('vi')">Hiện dịch nghĩa</button>
+          <button class="tts-btn" id="btnReadAll" onclick="readAllParagraphs()">▶️ Đọc toàn bài</button>
+          <button class="tts-btn" id="btnStopAll" onclick="stopSpeech()" style="display:none;">⏹ Dừng</button>
+          <select id="ttsSpeed" class="tts-speed" title="Tốc độ đọc">
+            <option value="0.75">0.75x (Chậm)</option>
+            <option value="0.9" selected>0.9x (Vừa)</option>
+            <option value="1.0">1.0x (Chuẩn)</option>
+            <option value="1.2">1.2x (Nhanh)</option>
+          </select>
+          <select id="ttsVoiceSelect" class="tts-speed" title="Chọn giọng bản xứ phổ thông (普通话)">
+            <option value="">Giọng chuẩn zh-CN (tự chọn)</option>
+          </select>
+          <span class="voice-badge" id="voiceStatusBadge">🎙️ Chuẩn 普通话</span>
+          <span style="font-size:13px; color:#64748b;">Chú thích: <strong style="color:#dc2626;">Chữ đỏ</strong> = Từ mới HSK 4+ | <strong style="color:#1d4ed8; font-style:italic;">Xanh in nghiêng</strong> = Pinyin</span>
+        </div>
+        <div id="readingContent"></div>
+      </section>
+
+      <!-- TAB 2: VOCAB -->
+      <section class="tab-panel" id="tab-vocab">
+        <div class="toolbar" id="vocabFilterBar">
+          <button class="toggle-btn on" onclick="filterVocab('ALL', this)">Tất cả</button>
+          <button class="toggle-btn" onclick="filterVocab('HSK 4', this)">HSK 4</button>
+          <button class="toggle-btn" onclick="filterVocab('HSK 5', this)">HSK 5</button>
+          <button class="toggle-btn" onclick="filterVocab('HSK 6+', this)">HSK 6+</button>
+        </div>
+        <div class="vocab-grid" id="vocabGrid"></div>
+      </section>
+
+      <!-- TAB 3: GRAMMAR -->
+      <section class="tab-panel" id="tab-grammar">
+        <div id="grammarContent"></div>
+      </section>
+
+      <!-- TAB 4: GAMES -->
+      <section class="tab-panel" id="tab-games">
+        <div class="card">
+          <h3 style="font-size:18px; margin-bottom:6px;">🎯 Game 1: Nối nhanh Từ mới ↔ Thẻ tranh &amp; Nghĩa tiếng Việt</h3>
+          <p style="font-size:14px; color:#475569; margin-bottom:8px;">Chọn 1 thẻ chữ Hán (màu đỏ) rồi chọn 1 thẻ tranh minh họa & nghĩa tương ứng.</p>
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
+            <span id="matchScore" class="badge badge-green">Đúng: 0 / 6</span>
+            <button class="toggle-btn" onclick="initMatchGame()">🔄 Chơi lại</button>
+          </div>
+          <div class="game-grid" id="matchGrid"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:18px; margin-bottom:6px;">🃏 Game 2: Lật thẻ ghi nhớ (Memory Flip có tranh minh họa)</h3>
+          <p style="font-size:14px; color:#475569; margin-bottom:8px;">Lật 2 thẻ để tìm cặp trùng nhau giữa <strong>Chữ Hán</strong> và <strong>Tranh minh họa + Nghĩa tiếng Việt</strong>.</p>
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:10px;">
+            <span id="memScore" class="badge badge-blue">Cặp đúng: 0 / 6</span>
+            <button class="toggle-btn" onclick="initMemoryGame()">🔄 Chơi lại</button>
+          </div>
+          <div class="memory-grid" id="memoryGrid"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:18px; margin-bottom:6px;">🎧 Game 3: Nghe phát âm chuẩn → Chọn đúng từ &amp; tranh</h3>
+          <p style="font-size:14px; color:#475569; margin-bottom:8px;">Bấm nút nghe giọng bản xứ phổ thông (普通话), sau đó chọn đúng thẻ chữ Hán có tranh minh họa.</p>
+          <div id="listenQuizArea"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:18px; margin-bottom:6px;">🖼️ Game 4: Nhìn tranh minh họa → Hoàn thành câu trắc nghiệm</h3>
+          <div id="quickQuizArea"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: EXERCISES -->
+      <section class="tab-panel" id="tab-exercises">
+        <div class="toolbar">
+          <button class="btn-primary" onclick="toggleAllAnswers()">👁️ Hiện / Ẩn toàn bộ đáp án</button>
+        </div>
+        <div id="exercisesContent"></div>
+      </section>
+    </div>
+
+    <!-- Custom Lesson Viewer -->
+    <div id="customLessonContainer" style="display:none;"></div>
+  </main>
+
+  <!-- Add Lesson Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <h3>+ Thêm bài đọc mới (Lưu tạm trên trình duyệt này)</h3>
+      <p style="font-size:13px; color:#64748b; margin-bottom:12px;">Lưu ý: Dữ liệu thêm bằng nút này lưu trong bộ nhớ trình duyệt (<code>localStorage</code>) của riêng máy bạn. Để cả lớp cùng thấy trên link GitHub Pages, hãy cập nhật trực tiếp tệp <code>index.html</code> trên GitHub.</p>
+      <div class="field">
+        <label>Tên bài đọc (tiếng Trung)</label>
+        <input id="newTitleZh" placeholder="Ví dụ: 文章二：野外生存" />
+      </div>
+      <div class="field">
+        <label>Phiên âm Pinyin</label>
+        <input id="newTitlePy" placeholder="Wénzhāng èr: Yěwài shēngcún" />
+      </div>
+      <div class="field">
+        <label>Dịch tiêu đề</label>
+        <input id="newTitleVi" placeholder="Bài đọc 2: Sinh tồn nơi hoang dã" />
+      </div>
+      <div class="field">
+        <label>Nội dung tiếng Trung</label>
+        <textarea id="newBodyZh" rows="4" placeholder="Dán đoạn văn tiếng Trung vào đây..."></textarea>
+      </div>
+      <div class="field">
+        <label>Phiên âm Pinyin nội dung</label>
+        <textarea id="newBodyPy" rows="3" placeholder="Dán Pinyin..."></textarea>
+      </div>
+      <div class="field">
+        <label>Bản dịch tiếng Việt</label>
+        <textarea id="newBodyVi" rows="3" placeholder="Dán bản dịch..."></textarea>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+        <button class="toggle-btn" onclick="closeAddModal()">Hủy</button>
+        <button class="btn-primary" onclick="saveCustomLesson()">Lưu bài đọc</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const LESSONS = {
+    'b1-a1': {
+      badges: ['第1课 · 文章一', '细读 · Đọc kỹ (610字)', 'HSK 4–6'],
+      titleZh: '汉语拼音与周有光',
+      titlePy: 'Hànyǔ pīnyīn yǔ Zhōu Yǒuguāng',
+      titleVi: 'Bính âm Hán ngữ và Chu Hữu Quang (Nguồn: Nhân Dân Võng, tác giả Tôn Kiệt)',
+      paragraphs: [
+        {
+          num: 'Đoạn 1',
+          zh: '1949年，新中国——中华人民共和国<span class="nw">诞生</span>时，56个<span class="nw">民族</span>，有数十种<span class="nw">方言</span>，并且大多数人都是<span class="nw">文盲</span>。要建设这样一个国家，没有<span class="nw">统一</span>的、能<span class="nw">适应</span>现代化需要的<span class="nw">通用</span>语言是不可想象的。',
+          py: '1949 nián, xīn Zhōngguó —— Zhōnghuá Rénmín Gònghéguó dànshēng shí, 56 gè mínzú, yǒu shùshí zhǒng fāngyán, bìngqiě dàduōshù rén dōu shì wénmáng. Yào jiànshè zhèyàng yí gè guójiā, méiyǒu tǒngyī de, néng shìyìng xiàndàihuà xūyào de tōngyòng yǔyán shì bùkě xiǎngxiàng de.',
+          vi: 'Năm 1949, khi nước Trung Quốc mới — nước Cộng hòa Nhân dân Trung Hoa ra đời, với 56 dân tộc, có hàng chục loại phương ngữ, hơn nữa đa số người dân đều mù chữ. Muốn xây dựng một đất nước như vậy mà không có ngôn ngữ phổ thông thống nhất, đáp ứng được nhu cầu hiện đại hóa là điều không thể tưởng tượng nổi.'
+        },
+        {
+          num: 'Đoạn 2',
+          zh: '因此，国家很早就开始<span class="nw">重视</span>文字<span class="nw">改革</span>问题，并从全国范围内找了许多专家学者来<span class="nw">从事</span>这项工作。',
+          py: 'Yīncǐ, guójiā hěn zǎo jiù kāishǐ zhòngshì wénzì gǎigé wèntí, bìng cóng quánguó fànwéi nèi zhǎo le xǔduō zhuānjiā xuézhě lái cóngshì zhè xiàng gōngzuò.',
+          vi: 'Vì vậy, nhà nước từ rất sớm đã bắt đầu coi trọng vấn đề cải cách chữ viết, đồng thời tìm kiếm nhiều chuyên gia, học giả trên phạm vi toàn quốc để đảm nhận công việc này.'
+        },
+        {
+          num: 'Đoạn 3',
+          zh: '1952年，毛泽东说，中国是一个大国，可以有自己的字母。他<span class="nw">指示</span>研究<span class="nw">制定</span>拼音<span class="nw">方案</span>。<span class="nw">精通</span>中、英、法、日四国语言的周有光，被请来<span class="nw">负责</span>这项工作。',
+          py: '1952 nián, Máo Zédōng shuō, Zhōngguó shì yí gè dàguó, kěyǐ yǒu zìjǐ de zìmǔ. Tā zhǐshì yánjiū zhìdìng pīnyīn fāng\'àn. Jīngtōng Zhōng, Yīng, Fǎ, Rì sì guó yǔyán de Zhōu Yǒuguāng, bèi qǐng lái fùzé zhè xiàng gōngzuò.',
+          vi: 'Năm 1952, Mao Trạch Đông nói rằng Trung Quốc là một nước lớn, có thể có bảng chữ cái của riêng mình. Ông chỉ thị nghiên cứu và xây dựng phương án Bính âm. Chu Hữu Quang — người tinh thông bốn thứ tiếng Trung, Anh, Pháp, Nhật — đã được mời đến phụ trách công việc này.'
+        },
+        {
+          num: 'Đoạn 4',
+          zh: '周有光1906年1月出生于江苏常州，早年读大学时，<span class="nw">主修</span>经济学，但因对语言学的爱好，他<span class="nw">选修</span>了语言学。',
+          py: 'Zhōu Yǒuguāng 1906 nián 1 yuè chūshēng yú Jiāngsū Chángzhōu, zǎonián dú dàxué shí, zhǔxiū jīngjìxué, dàn yīn duì yǔyánxué de àihào, tā xuǎnxiū le yǔyánxué.',
+          vi: 'Chu Hữu Quang sinh tháng 1 năm 1906 tại Thường Châu, Giang Tô. Khi còn học đại học thời trẻ, ông học chuyên ngành chính là kinh tế học, nhưng vì yêu thích ngôn ngữ học nên ông đã học thêm môn tự chọn này.'
+        },
+        {
+          num: 'Đoạn 5',
+          zh: '1958年2月，全国人民代表大会通过了汉语拼音方案<span class="nw">决议</span>，同年秋季开始，《汉语拼音方案》作为小学生<span class="nw">必修</span>的课程进入全国小学的课堂。',
+          py: '1958 nián 2 yuè, Quánguó Rénmín Dàibiǎo Dàhuì tōngguò le Hànyǔ Pīnyīn Fāng\'àn juéyì, tóngnián qiūjì kāishǐ, “Hànyǔ Pīnyīn Fāng\'àn” zuòwéi xiǎoxuéshēng bìxiū de kèchéng jìnrù quánguó xiǎoxué de kètáng.',
+          vi: 'Tháng 2 năm 1958, Đại hội Đại biểu Nhân dân Toàn quốc đã thông qua nghị quyết về Phương án Bính âm Hán ngữ; bắt đầu từ mùa thu cùng năm, “Phương án Bính âm Hán ngữ” trở thành môn học bắt buộc của học sinh tiểu học và bước vào lớp học trên toàn quốc.'
+        },
+        {
+          num: 'Đoạn 6',
+          zh: '如今，这位<span class="nw">长寿</span>的百岁老人<span class="nw">风趣</span>地说：“中国有句老话，叫做长命百岁。100岁是人的生命<span class="nw">极限</span>，超过极限是有的，但那是<span class="nw">例外</span>，我自己一不小心已身处例外了。上帝<span class="nw">糊涂</span>，把我忘了……不叫我回去！”周有光笑言自己“四世同球”，原来他的孙女和重外孙现居美国，他隔几天就用电子邮件跟他们联系。',
+          py: 'Rújīn, zhè wèi chángshòu de bǎisuì lǎorén fēngqù de shuō: “Zhōngguó yǒu jù lǎohuà, jiàozuò chángmìng bǎisuì. 100 suì shì rén de shēngmìng jíxiàn, chāoguò jíxiàn shì yǒu de, dàn nà shì lìwài, wǒ zìjǐ yì bù xiǎoxīn yǐ shēnchǔ lìwài le. Shàngdì hútu, bǎ wǒ wàng le... bú jiào wǒ huíqù!” Zhōu Yǒuguāng xiàoyán zìjǐ “sì shì tóng qiú”, yuánlái tā de sūnnǚ hé chóngwàisūn xiàn jū Měiguó, tā gé jǐ tiān jiù yòng diànzǐ yóujiàn gēn tāmen liánxì.',
+          vi: 'Ngày nay, cụ ông trăm tuổi trường thọ này nói một cách hóm hỉnh: “Trung Quốc có câu cổ ngữ gọi là sống lâu trăm tuổi. 100 tuổi là giới hạn sinh mệnh của con người, vượt quá giới hạn cũng có, nhưng đó là ngoại lệ, bản thân tôi lỡ sơ ý một chút đã rơi vào ngoại lệ rồi. Thượng đế lẩm cẩm, quên mất tôi rồi... không gọi tôi về nữa!” Chu Hữu Quang còn cười đùa rằng mình là “tứ thế đồng cầu” (bốn thế hệ cùng sống trên một quả địa cầu), hóa ra cháu gái và chắt ngoại ông hiện sống ở Mỹ, cách vài ngày ông lại dùng email liên lạc với họ.'
+        },
+        {
+          num: 'Đoạn 7',
+          zh: '他不仅头脑<span class="nw">清醒</span>，而且十分<span class="nw">新潮</span>：喝“星巴克”咖啡，看大片儿，一点儿也不<span class="nw">落后</span>于年轻人。他对自己的未来充满了信心。他说有的老人认为自己老了，活一天少一天了，而他却认为，“老不老，我不管，我是活一天多一天的。”“我的生活很简单，我的天空就是这半个书房。”讲着讲着，周有光便笑出声来，像个孩子一样。',
+          py: 'Tā bùjǐn tóunǎo qīngxǐng, érqiě shífēn xīncháo: hē “Xīngbākè” kāfēi, kàn dàpiānr, yìdiǎnr yě bù luòhòu yú niánqīngrén. Tā duì zìjǐ de wèilái chōngmǎn le xìnxīn. Tā shuō yǒu de lǎorén rènwéi zìjǐ lǎo le, huó yì tiān shǎo yì tiān le, ér tā què rènwéi, “Lǎo bù lǎo, wǒ bù guǎn, wǒ shì huó yì tiān duō yì tiān de.” “Wǒ de shēnghuó hěn jiǎndān, wǒ de tiānkōng jiùshì zhè bàn gè shūfáng.” Jiǎngzhe jiǎngzhe, Zhōu Yǒuguāng biàn xiào chū shēng lái, xiàng gè háizi yíyàng.',
+          vi: 'Ông không chỉ có đầu óc minh mẫn mà còn vô cùng sành điệu: uống cà phê Starbucks, xem phim bom tấn, chẳng hề tụt hậu chút nào so với giới trẻ. Ông tràn đầy niềm tin vào tương lai của mình. Ông nói có những người già cho rằng mình già rồi, sống thêm một ngày là bớt đi một ngày, còn ông lại nghĩ: “Già hay không tôi chẳng bận tâm, tôi là sống thêm một ngày thì lời thêm một ngày.” “Cuộc sống của tôi rất giản dị, bầu trời của tôi chính là nửa căn phòng sách này.” Nói rồi, Chu Hữu Quang bật cười thành tiếng, hồn nhiên như một đứa trẻ.'
+        }
+      ],
+      vocabList: [
+        { w: '适应', py: 'shìyìng', vi: 'Thích ứng, phù hợp', lvl: 'HSK 4', icon: '🌱', exZh: '能<span class="nw">适应</span>现代化需要的语言。', exPy: 'Néng shìyìng xiàndàihuà xūyào de yǔyán.', exVi: 'Ngôn ngữ có thể thích ứng với nhu cầu hiện đại hóa.' },
+        { w: '负责', py: 'fùzé', vi: 'Phụ trách, chịu trách nhiệm', lvl: 'HSK 4', icon: '🧑‍💼', exZh: '周有光被请来<span class="nw">负责</span>这项工作。', exPy: 'Zhōu Yǒuguāng bèi qǐng lái fùzé zhè xiàng gōngzuò.', exVi: 'Chu Hữu Quang được mời đến phụ trách công việc này.' },
+        { w: '重视', py: 'zhòngshì', vi: 'Coi trọng, chú trọng', lvl: 'HSK 5', icon: '⭐', exZh: '国家很早就开始<span class="nw">重视</span>文字改革。', exPy: 'Guójiā hěn zǎo jiù kāishǐ zhòngshì wénzì gǎigé.', exVi: 'Nhà nước từ rất sớm đã coi trọng cải cách chữ viết.' },
+        { w: '改革', py: 'gǎigé', vi: 'Cải cách, đổi mới', lvl: 'HSK 5', icon: '🔄', exZh: '文字<span class="nw">改革</span>问题非常重要。', exPy: 'Wénzì gǎigé wèntí fēicháng zhòngyào.', exVi: 'Vấn đề cải cách chữ viết vô cùng quan trọng.' },
+        { w: '统一', py: 'tǒngyī', vi: 'Thống nhất', lvl: 'HSK 5', icon: '🤝', exZh: '没有<span class="nw">统一</span>的通用语言。', exPy: 'Méiyǒu tǒngyī de tōngyòng yǔyán.', exVi: 'Không có ngôn ngữ phổ thông thống nhất.' },
+        { w: '方案', py: 'fāng\'àn', vi: 'Phương án, kế hoạch', lvl: 'HSK 5', icon: '📋', exZh: '他指示研究制定拼音<span class="nw">方案</span>。', exPy: 'Tā zhǐshì yánjiū zhìdìng pīnyīn fāng\'àn.', exVi: 'Ông chỉ thị nghiên cứu xây dựng phương án Bính âm.' },
+        { w: '制定', py: 'zhìdìng', vi: 'Xây dựng, ban hành', lvl: 'HSK 5', icon: '✍️', exZh: '专家们<span class="nw">制定</span>了汉语拼音方案。', exPy: 'Zhuānjiāmen zhìdìng le Hànyǔ pīnyīn fāng\'àn.', exVi: 'Các chuyên gia đã xây dựng phương án Bính âm.' },
+        { w: '从事', py: 'cóngshì', vi: 'Làm (nghề/công việc), đảm nhận', lvl: 'HSK 5', icon: '💼', exZh: '专家学者来<span class="nw">从事</span>这项工作。', exPy: 'Zhuānjiā xuézhě lái cóngshì zhè xiàng gōngzuò.', exVi: 'Chuyên gia học giả đến đảm nhận công việc này.' },
+        { w: '糊涂', py: 'hútu', vi: 'Lẩm cẩm, mơ hồ, hồ đồ', lvl: 'HSK 5', icon: '😵‍💫', exZh: '上帝<span class="nw">糊涂</span>，把我忘了！', exPy: 'Shàngdì hútu, bǎ wǒ wàng le!', exVi: 'Thượng đế lẩm cẩm, quên mất tôi rồi!' },
+        { w: '落后', py: 'luòhòu', vi: 'Lạc hậu, tụt hậu', lvl: 'HSK 5', icon: '🐢', exZh: '一点儿也不<span class="nw">落后</span>于年轻人。', exPy: 'Yìdiǎnr yě bù luòhòu yú niánqīngrén.', exVi: 'Chẳng hề tụt hậu chút nào so với người trẻ.' },
+        { w: '清醒', py: 'qīngxǐng', vi: 'Tỉnh táo, minh mẫn', lvl: 'HSK 6+', icon: '💡', exZh: '他不仅头脑<span class="nw">清醒</span>，而且很新潮。', exPy: 'Tā bùjǐn tóunǎo qīngxǐng, érqiě hěn xīncháo.', exVi: 'Ông không chỉ minh mẫn mà còn rất sành điệu.' },
+        { w: '精通', py: 'jīngtōng', vi: 'Tinh thông, thành thạo', lvl: 'HSK 6+', icon: '🎓', exZh: '周有光<span class="nw">精通</span>四国语言。', exPy: 'Zhōu Yǒuguāng jīngtōng sì guó yǔyán.', exVi: 'Chu Hữu Quang tinh thông bốn thứ tiếng.' },
+        { w: '风趣', py: 'fēngqù', vi: 'Hóm hỉnh, hài hước', lvl: 'HSK 6+', icon: '😄', exZh: '百岁老人<span class="nw">风趣</span>地说……', exPy: 'Bǎisuì lǎorén fēngqù de shuō...', exVi: 'Cụ ông trăm tuổi nói một cách hóm hỉnh...' },
+        { w: '极限', py: 'jíxiàn', vi: 'Giới hạn cực độ', lvl: 'HSK 6+', icon: '🚀', exZh: '100岁是人的生命<span class="nw">极限</span>。', exPy: '100 suì shì rén de shēngmìng jíxiàn.', exVi: '100 tuổi là giới hạn sinh mệnh của con người.' },
+        { w: '例外', py: 'lìwài', vi: 'Ngoại lệ', lvl: 'HSK 6+', icon: '🌟', exZh: '我自己一不小心已身处<span class="nw">例外</span>了。', exPy: 'Wǒ zìjǐ yì bù xiǎoxīn yǐ shēnchǔ lìwài le.', exVi: 'Bản thân tôi lỡ sơ ý đã rơi vào ngoại lệ rồi.' },
+        { w: '方言', py: 'fāngyán', vi: 'Phương ngữ, tiếng địa phương', lvl: 'HSK 6+', icon: '🗣️', exZh: '中国有数十种<span class="nw">方言</span>。', exPy: 'Zhōngguó yǒu shùshí zhǒng fāngyán.', exVi: 'Trung Quốc có hàng chục loại phương ngữ.' },
+        { w: '文盲', py: 'wénmáng', vi: 'Người mù chữ', lvl: 'HSK 6+', icon: '📕', exZh: '1949年大多数人都是<span class="nw">文盲</span>。', exPy: '1949 nián dàduōshù rén dōu shì wénmáng.', exVi: 'Năm 1949 đa số người dân đều mù chữ.' },
+        { w: '诞生', py: 'dànshēng', vi: 'Ra đời, giáng sinh', lvl: 'HSK 6+', icon: '🎉', exZh: '中华人民共和国<span class="nw">诞生</span>时。', exPy: 'Zhōnghuá Rénmín Gònghéguó dànshēng shí.', exVi: 'Khi nước CHND Trung Hoa ra đời.' }
+      ],
+      grammarList: [
+        {
+          title: '1. 作为 + Danh từ (với tư cách là...)',
+          desc: 'Dùng để giới thiệu vai trò, thân phận hoặc chức năng của một người/sự vật.',
+          exZh: '《汉语拼音方案》<span class="gp-key">作为</span>小学生必修的课程进入全国小学的课堂。',
+          exPy: '“Hànyǔ Pīnyīn Fāng\'àn” zuòwéi xiǎoxuéshēng bìxiū de kèchéng jìnrù quánguó xiǎoxué de kètáng.',
+          exVi: '“Phương án Bính âm Hán ngữ” với tư cách là môn học bắt buộc của học sinh tiểu học đã bước vào lớp học trên toàn quốc.'
+        },
+        {
+          title: '2. 不仅……，而且…… (không những..., mà còn...)',
+          desc: 'Biểu thị quan hệ tăng tiến giữa hai vế câu.',
+          exZh: '他<span class="gp-key">不仅</span>头脑清醒，<span class="gp-key">而且</span>十分新潮。',
+          exPy: 'Tā bùjǐn tóunǎo qīngxǐng, érqiě shífēn xīncháo.',
+          exVi: 'Ông không những đầu óc minh mẫn, mà còn vô cùng sành điệu.'
+        },
+        {
+          title: '3. 一点儿也不…… (chút nào cũng không...)',
+          desc: 'Nhấn mạnh mức độ phủ định hoàn toàn.',
+          exZh: '喝咖啡，看大片儿，<span class="gp-key">一点儿也不</span>落后于年轻人。',
+          exPy: 'Hē kāfēi, kàn dàpiānr, yìdiǎnr yě bù luòhòu yú niánqīngrén.',
+          exVi: 'Uống cà phê, xem phim bom tấn, chẳng hề tụt hậu chút nào so với người trẻ.'
+        },
+        {
+          title: '4. Động từ + 着 + Động từ + 着，(就/便)…… (cứ đang... thì bỗng...)',
+          desc: 'Biểu thị trong lúc hành động thứ nhất đang tiếp diễn thì hành động thứ hai tự nhiên xảy ra.',
+          exZh: '<span class="gp-key">讲着讲着</span>，周有光便笑出声来，像个孩子一样。',
+          exPy: 'Jiǎngzhe jiǎngzhe, Zhōu Yǒuguāng biàn xiào chū shēng lái, xiàng gè háizi yíyàng.',
+          exVi: 'Đang nói chuyện, Chu Hữu Quang bỗng bật cười thành tiếng, giống như một đứa trẻ.'
+        }
+      ],
+      matchPairs: [
+        { id: '1', zh: '精通', icon: '🎓', vi: 'Tinh thông, thành thạo' },
+        { id: '2', zh: '风趣', icon: '😄', vi: 'Hóm hỉnh, hài hước' },
+        { id: '3', zh: '极限', icon: '🚀', vi: 'Giới hạn cực độ' },
+        { id: '4', zh: '例外', icon: '🌟', vi: 'Ngoại lệ' },
+        { id: '5', zh: '清醒', icon: '💡', vi: 'Tỉnh táo, minh mẫn' },
+        { id: '6', zh: '文盲', icon: '📕', vi: 'Người mù chữ' }
+      ],
+      quizQuestions: [
+        {
+          icon: '🎓',
+          qZh: '周有光 ___ 中、英、法、日四国语言。',
+          qPy: 'Zhōu Yǒuguāng ___ Zhōng, Yīng, Fǎ, Rì sì guó yǔyán.',
+          qVi: 'Chu Hữu Quang ___ bốn thứ tiếng Trung, Anh, Pháp, Nhật.',
+          opts: ['精通 (jīngtōng)', '糊涂 (hútu)', '落后 (luòhòu)', '文盲 (wénmáng)'],
+          ans: 0
+        },
+        {
+          icon: '😄',
+          qZh: '这位长寿的百岁老人 ___ 地说：“上帝把我忘了！”',
+          qPy: 'Zhè wèi chángshòu de bǎisuì lǎorén ___ de shuō: “Shàngdì bǎ wǒ wàng le!”',
+          qVi: 'Cụ ông trăm tuổi trường thọ này nói một cách ___: “Thượng đế quên tôi rồi!”',
+          opts: ['风趣 (fēngqù)', '必修 (bìxiū)', '极限 (jíxiàn)', '改革 (gǎigé)'],
+          ans: 0
+        },
+        {
+          icon: '💡',
+          qZh: '他不仅头脑 ___，而且十分新潮。',
+          qPy: 'Tā bùjǐn tóunǎo ___, érqiě shífēn xīncháo.',
+          qVi: 'Ông không những đầu óc ___, mà còn vô cùng sành điệu.',
+          opts: ['糊涂 (hútu)', '清醒 (qīngxǐng)', '例外 (lìwài)', '方言 (fāngyán)'],
+          ans: 1
+        }
+      ],
+      exercisesHtml: `
+        <div class="card">
+          <h3 style="color:#dc2626; margin-bottom:10px;">一、根据文章内容选择填空，完成概要重述。(Điền từ tóm tắt bài đọc)</h3>
+          <div class="py">Yī, gēnjù wénzhāng nèiróng xuǎnzé tiánkòng, wánchéng gàiyào chóngshù.</div>
+          <div style="background:#f8fafc; padding:12px; border-radius:10px; margin:12px 0; border:1px solid #e2e8f0;">
+            <div class="zh">A. 新中国成立时 &nbsp; B. 精通四国语言 &nbsp; C. 1958年2月 &nbsp; D. 他选修了语言学 &nbsp; E. 从事这项工作</div>
+            <div class="py">A. Xīn Zhōngguó chénglì shí &nbsp; B. Jīngtōng sì guó yǔyán &nbsp; C. 1958 nián 2 yuè &nbsp; D. Tā xuǎnxiū le yǔyánxué &nbsp; E. Cóngshì zhè xiàng gōngzuò</div>
+          </div>
+          <div class="zh">1949年，( 1 )，没有统一的、能适应现代化需要的通用语言。对于文字改革问题，国家很重视，从全国找了许多专家学者来 ( 2 )。( 3 ) 的周有光，被请来负责这项工作。周有光早年读大学时主修经济学，因对语言学的爱好，( 4 )。( 5 )，正式通过了汉语拼音方案决议。</div>
+          <div class="py" style="margin-top:6px;">1949 nián, ( 1 ), méiyǒu tǒngyī de, néng shìyìng xiàndàihuà xūyào de tōngyòng yǔyán. Duìyú wénzì gǎigé wèntí, guójiā hěn zhòngshì, cóng quánguó zhǎo le xǔduō zhuānjiā xuézhě lái ( 2 ). ( 3 ) de Zhōu Yǒuguāng, bèi qǐng lái fùzé zhè xiàng gōngzuò. Zhōu Yǒuguāng zǎonián dú dàxué shí zhǔxiū jīngjìxué, yīn duì yǔyánxué de àihào, ( 4 ). ( 5 ), zhèngshì tōngguò le Hànyǔ Pīnyīn Fāng'àn juéyì.</div>
+          <div class="vi" style="margin-top:6px;">Năm 1949, ( 1 ), chưa có ngôn ngữ phổ thông thống nhất đáp ứng nhu cầu hiện đại hóa. Nhà nước rất coi trọng vấn đề cải cách chữ viết, tìm nhiều chuyên gia học giả trên toàn quốc để ( 2 ). Chu Hữu Quang — người ( 3 ) — được mời đến phụ trách công việc này. Thời trẻ học đại học ông chuyên ngành kinh tế học, vì yêu thích ngôn ngữ học nên ( 4 ). Vào ( 5 ), nghị quyết phương án Bính âm Hán ngữ được chính thức thông qua.</div>
+          <button class="toggle-btn" style="margin-top:10px;" onclick="this.nextElementSibling.classList.toggle('show')">Hiện / Ẩn đáp án</button>
+          <div class="answer-box">
+            <div class="zh" style="color:#b45309; font-weight:700;">Đáp án: 1. A &nbsp;|&nbsp; 2. E &nbsp;|&nbsp; 3. B &nbsp;|&nbsp; 4. D &nbsp;|&nbsp; 5. C</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="color:#dc2626; margin-bottom:10px;">二、根据文章内容判断正误。(Đúng √ / Sai ×)</h3>
+          <div class="py" style="margin-bottom:10px;">Èr, gēnjù wénzhāng nèiróng pànduàn zhèngwù.</div>
+          ${[
+            ['1. 中国有56种方言。', 'Zhōngguó yǒu 56 zhǒng fāngyán.', 'Trung Quốc có 56 loại phương ngữ.', '× (Có 56 dân tộc, hàng chục phương ngữ)'],
+            ['2. 新中国成立时少数人是文盲。', 'Xīn Zhōngguó chénglì shí shǎoshù rén shì wénmáng.', 'Khi Trung Quốc mới thành lập, thiểu số người mù chữ.', '× (Đa số người dân là mù chữ)'],
+            ['3. 毛泽东制定了《汉语拼音方案》。', 'Máo Zédōng zhìdìng le “Hànyǔ Pīnyīn Fāng\'àn”.', 'Mao Trạch Đông đã xây dựng Phương án Bính âm.', '× (Ông chỉ thị nghiên cứu xây dựng)'],
+            ['4. 上大学时周有光主修经济学。', 'Shàng dàxué shí Zhōu Yǒuguāng zhǔxiū jīngjìxué.', 'Khi học đại học, Chu Hữu Quang chuyên ngành kinh tế học.', '√'],
+            ['5. 1958年通过了汉语拼音方案决议。', '1958 nián tōngguò le Hànyǔ Pīnyīn Fāng\'àn juéyì.', 'Năm 1958 thông qua nghị quyết Phương án Bính âm.', '√'],
+            ['6. 《汉语拼音方案》是小学生的必修课程。', '“Hànyǔ Pīnyīn Fāng\'àn” shì xiǎoxuéshēng de bìxiū kèchéng.', 'Phương án Bính âm là môn bắt buộc của học sinh tiểu học.', '√'],
+            ['7. 周有光已经100多岁了，所以身体很不好。', 'Zhōu Yǒuguāng yǐjīng 100 duō suì le, suǒyǐ shēntǐ hěn bù hǎo.', 'Chu Hữu Quang đã hơn 100 tuổi nên sức khỏe rất kém.', '× (Ông đầu óc minh mẫn, yêu đời)'],
+            ['8. 周有光年纪老，思想也很老。', 'Zhōu Yǒuguāng niánjì lǎo, sīxiǎng yě hěn lǎo.', 'Chu Hữu Quang tuổi già, tư tưởng cũng cổ hủ.', '× (Ông rất sành điệu, không tụt hậu so với giới trẻ)'],
+            ['9. 周有光认为自己剩下的时间不多了。', 'Zhōu Yǒuguāng rènwéi zìjǐ shèngxià de shíjiān bù duō le.', 'Chu Hữu Quang cho rằng thời gian còn lại không nhiều.', '× (Ông nghĩ sống thêm một ngày là lời thêm một ngày)']
+          ].map(item => `
+            <div style="padding:10px 0; border-bottom:1px dashed #e2e8f0;">
+              <div class="zh">${item[0]}</div>
+              <div class="py">${item[1]}</div>
+              <div class="vi">${item[2]}</div>
+              <div class="answer-box" style="margin-top:6px; padding:6px 10px;"><strong style="color:#b45309;">Đáp án: ${item[3]}</strong></div>
+            </div>
+          `).join('')}
+          <button class="toggle-btn" style="margin-top:10px;" onclick="this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))">Hiện / Ẩn đáp án phần 二</button>
+        </div>
+
+        <div class="card">
+          <h3 style="color:#dc2626; margin-bottom:10px;">三、根据文章内容选择正确答案。(Chọn đáp án đúng nhất)</h3>
+          <div class="py" style="margin-bottom:10px;">Sān, gēnjù wénzhāng nèiróng xuǎnzé zhèngquè dá\'àn.</div>
+          ${[
+            ['1. 中华人民共和国诞生时，需要统一的通用语言，是因为：', 'Zhōnghuá Rénmín Gònghéguó dànshēng shí, xūyào tǒngyī de tōngyòng yǔyán, shì yīnwèi:', 'Khi nước CHND Trung Hoa ra đời, cần ngôn ngữ thống nhất vì:', 'A. 中国那时没有完全统一 | B. 中国的民族太多 | C. 要适应现代化建设的需要 | D. 当时大多数人不认字', 'C'],
+            ['2. 毛泽东指示研究制定拼音方案，说明：', 'Máo Zédōng zhǐshì yánjiū zhìdìng pīnyīn fāng\'àn, shuōmíng:', 'Mao Trạch Đông chỉ thị xây dựng phương án Bính âm, cho thấy:', 'A. 国家重视文字改革工作 | B. 国家重视专家学者 | C. 国家重视语言研究工作 | D. 文字工作影响改革', 'A'],
+            ['3. 周有光精通的外语中，不包括：', 'Zhōu Yǒuguāng jīngtōng de wàiyǔ zhōng, bù bāokuò:', 'Trong các ngoại ngữ ông tinh thông, KHÔNG bao gồm:', 'A. 日文 | B. 英文 | C. 法文 | D. 中文', 'D'],
+            ['4. 《汉语拼音方案》作为小学生课程进入全国小学的课堂是在：', '“Hànyǔ Pīnyīn Fāng\'àn” zuòwéi xiǎoxuéshēng kèchéng jìnrù quánguó xiǎoxué de kètáng shì zài:', 'Phương án Bính âm vào lớp học tiểu học toàn quốc vào:', 'A. 1949年 | B. 1952年 | C. 1958年2月 | D. 1958年秋季', 'D'],
+            ['5. 下面哪个词可以说明周有光的性格？', 'Xiàmiàn nǎge cí kěyǐ shuōmíng Zhōu Yǒuguāng de xìnggé?', 'Từ nào dưới đây mô tả tính cách của Chu Hữu Quang?', 'A. 长寿 | B. 风趣 | C. 新潮 | D. 爱好', 'B']
+          ].map(item => `
+            <div style="padding:10px 0; border-bottom:1px dashed #e2e8f0;">
+              <div class="zh">${item[0]}</div>
+              <div class="py">${item[1]}</div>
+              <div class="vi">${item[2]}</div>
+              <div class="zh" style="margin-top:4px; color:#334155;">${item[3]}</div>
+              <div class="answer-box" style="margin-top:6px; padding:6px 10px;"><strong style="color:#b45309;">Đáp án: ${item[4]}</strong></div>
+            </div>
+          `).join('')}
+          <button class="toggle-btn" style="margin-top:10px;" onclick="this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))">Hiện / Ẩn đáp án phần 三</button>
+        </div>
+
+        <div class="card">
+          <h3 style="color:#dc2626; margin-bottom:10px;">四、回答问题。(Trả lời câu hỏi)</h3>
+          <div style="padding:10px 0; border-bottom:1px dashed #e2e8f0;">
+            <div class="zh">1. “我自己一不小心已身处例外了”，这句话是什么意思？</div>
+            <div class="py">“Wǒ zìjǐ yì bù xiǎoxīn yǐ shēnchǔ lìwài le”, zhè jù huà shì shénme yìsi?</div>
+            <div class="vi">Câu “Bản thân tôi lỡ sơ ý đã rơi vào ngoại lệ rồi” có nghĩa là gì?</div>
+            <div class="answer-box">
+              <div class="zh">意思是：周有光幽默地说自己已经超过100岁了，成了长寿的例外。</div>
+              <div class="py">Yìsi shì: Zhōu Yǒuguāng yōumò de shuō zìjǐ yǐjīng chāoguò 100 suì le, chéng le chángshòu de lìwài.</div>
+              <div class="vi">Ý nghĩa: Chu Hữu Quang nói đùa hài hước rằng ông đã sống vượt quá 100 tuổi, trở thành một ngoại lệ trường thọ.</div>
+            </div>
+          </div>
+          <div style="padding:10px 0;">
+            <div class="zh">2. “周有光笑言自己‘四世同球’”，请解释这句话的含义。</div>
+            <div class="py">“Zhōu Yǒuguāng xiàoyán zìjǐ ‘sì shì tóng qiú’”, qǐng jiěshì zhè jù huà de hányì.</div>
+            <div class="vi">Giải thích ý nghĩa câu “Chu Hữu Quang cười đùa mình ‘tứ thế đồng cầu’”.</div>
+            <div class="answer-box">
+              <div class="zh">意思是：他和孙女、重外孙等四代人虽然不在同一个地方，但都生活在同一个地球上，并且用电子邮件保持联系。</div>
+              <div class="py">Yìsi shì: Tā hé sūnnǚ, chóngwàisūn děng sì dài rén suīrán bú zài tóng yí gè dìfang, dàn dōu shēnghuó zài tóng yí gè dìqiú shàng, bìngqiě yòng diànzǐ yóujiàn bǎochí liánxì.</div>
+              <div class="vi">Ý nghĩa: Bốn thế hệ trong gia đình ông tuy không sống cùng một nơi (cháu gái và chắt ngoại sống ở Mỹ), nhưng đều sống trên cùng một quả địa cầu và giữ liên lạc qua email.</div>
+            </div>
+          </div>
+          <button class="toggle-btn" style="margin-top:10px;" onclick="this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))">Hiện / Ẩn đáp án phần 四</button>
+        </div>
+      `
+    },
+
+    'b2-a1': {
+      badges: ['第2课 · 文章一', '细读 · Đọc kỹ', 'HSK 4–6'],
+      titleZh: '“子”为何只有一条腿',
+      titlePy: '“Zǐ” wèihé zhǐ yǒu yì tiáo tuǐ',
+      titleVi: 'Vì sao chữ “子” (tử) chỉ có một chân? (Nguồn: bài viết của Giản Vệ Sơn)',
+      paragraphs: [
+        {
+          num: 'Đoạn 1',
+          zh: '希腊<span class="nw">神话</span>中有一个人面<span class="nw">狮</span>身的东西，名叫斯芬克斯（Sphinx）。他坐在城外的山上，要过路的人猜<span class="nw">谜语</span>，猜不出来，就要被他吃掉。谜语是：什么东西早晨四条腿，中午两条腿，晚上三条腿？',
+          py: 'Xīlà shénhuà zhōng yǒu yí gè rénmiàn shīshēn de dōngxi, míng jiào Sīfēnkèsī (Sphinx). Tā zuò zài chéngwài de shānshàng, yào guòlù de rén cāi míyǔ, cāi bu chūlái, jiù yào bèi tā chīdiào. Míyǔ shì: shénme dōngxi zǎochén sì tiáo tuǐ, zhōngwǔ liǎng tiáo tuǐ, wǎnshang sān tiáo tuǐ?',
+          vi: 'Trong thần thoại Hy Lạp có một sinh vật mặt người thân sư tử tên là Sphinx. Nó ngồi trên ngọn núi ngoài thành, bắt người qua đường đoán câu đố, không đoán ra sẽ bị nó ăn thịt. Câu đố là: Con gì buổi sáng đi bằng bốn chân, buổi trưa đi bằng hai chân, buổi tối đi bằng ba chân?'
+        },
+        {
+          num: 'Đoạn 2',
+          zh: '后来，终于有一个人<span class="nw">猜中</span>了这个谜语，这就是俄狄浦斯（Oedipus）。他说：这是人呀！在生命的早晨，人还是个孩子，用两手、两脚在地上走；在生命的中午，人长大了，用两只脚走路；到了老年，只能用<span class="nw">拐杖</span>帮助自己。四条腿，两条腿，三条腿，<span class="nw">生动</span>地说明了人的一生。',
+          py: 'Hòulái, zhōngyú yǒu yí gè rén cāizhòng le zhè ge míyǔ, zhè jiùshì Édípǔsī (Oedipus). Tā shuō: zhè shì rén ya! Zài shēngmìng de zǎochén, rén hái shì gè háizi, yòng liǎng shǒu, liǎng jiǎo zài dìshang zǒu; zài shēngmìng de zhōngwǔ, rén zhǎngdà le, yòng liǎng zhī jiǎo zǒulù; dào le lǎonián, zhǐ néng yòng guǎizhàng bāngzhù zìjǐ. Sì tiáo tuǐ, liǎng tiáo tuǐ, sān tiáo tuǐ, shēngdòng de shuōmíng le rén de yìshēng.',
+          vi: 'Sau đó, cuối cùng đã có một người đoán trúng câu đố này, đó chính là Oedipus. Ông nói: Đây là con người! Vào buổi sáng của cuộc đời, con người còn là đứa trẻ, dùng cả hai tay hai chân bò trên mặt đất; vào buổi trưa của cuộc đời, con người lớn lên, đi bằng hai chân; đến lúc tuổi già, chỉ còn cách chống gậy giúp mình đi lại. Bốn chân, hai chân, ba chân đã miêu tả sinh động một đời người.'
+        },
+        {
+          num: 'Đoạn 3',
+          zh: '在汉字中，表示孩子的“子”字最早写成古字形。这个字开始有多种写法，有的连头发都一根根地画了出来，但后来都写成一种写法——“子”。',
+          py: 'Zài Hànzì zhōng, biǎoshì háizi de “zǐ” zì zuìzǎo xiěchéng gǔ zìxíng. Zhè ge zì kāishǐ yǒu duō zhǒng xiěfǎ, yǒude lián tóufa dōu yì gēn gēn de huà le chūlái, dàn hòulái dōu xiěchéng yì zhǒng xiěfǎ —— “zǐ”.',
+          vi: 'Trong chữ Hán, chữ “子” biểu thị đứa trẻ sớm nhất được viết theo hình dạng cổ. Chữ này ban đầu có nhiều cách viết, có chữ thậm chí vẽ ra từng sợi tóc, nhưng về sau đều thống nhất viết thành một cách — “子”.'
+        },
+        {
+          num: 'Đoạn 4',
+          zh: '一眼看去，这就是<span class="nw">婴儿</span>的一幅画：大大的<span class="nw">脑袋</span>，<span class="nw">挥动</span>的<span class="nw">双臂</span>，下面是一条可爱的小腿。我们都知道，孩子和大人一样，有两条腿，可汉字的“子”怎么只有一条腿呢？',
+          py: 'Yì yǎn kàn qù, zhè jiùshì yīng\'ér de yì fú huà: dàdà de nǎodai, huīdòng de shuāngbì, xiàmiàn shì yì tiáo kě\'ài de xiǎotuǐ. Wǒmen dōu zhīdào, háizi hé dàrén yíyàng, yǒu liǎng tiáo tuǐ, kě Hànzì de “zǐ” zěnme zhǐ yǒu yì tiáo tuǐ ne?',
+          vi: 'Nhìn thoáng qua, đây chính là một bức vẽ về em bé: cái đầu to, đôi tay vung vẩy, phía dưới là một cái chân nhỏ đáng yêu. Chúng ta đều biết trẻ con cũng giống người lớn, có hai chân, vậy sao chữ “子” trong chữ Hán lại chỉ có một chân?'
+        },
+        {
+          num: 'Đoạn 5',
+          zh: '原来，这里有汉字的<span class="nw">智慧</span>。<span class="nw">婴儿</span>虽然和大人一样有两条腿，但并不能随便活动，其实和一条腿一样。再说，婴儿在<span class="nw">襁褓</span>之中，两条腿被包成了一条腿。所以，“子”字的这种写法，<span class="nw">巧妙</span>地<span class="nw">显示</span>出了婴儿的<span class="nw">特征</span>。',
+          py: 'Yuánlái, zhèlǐ yǒu Hànzì de zhìhuì. Yīng\'ér suīrán hé dàrén yíyàng yǒu liǎng tiáo tuǐ, dàn bìng bù néng suíbiàn huódòng, qíshí hé yì tiáo tuǐ yíyàng. Zàishuō, yīng\'ér zài qiǎngbǎo zhī zhōng, liǎng tiáo tuǐ bèi bāo chéng le yì tiáo tuǐ. Suǒyǐ, “zǐ” zì de zhè zhǒng xiěfǎ, qiǎomiào de xiǎnshì chū le yīng\'ér de tèzhēng.',
+          vi: 'Hóa ra, ở đây có sự thông tuệ của chữ Hán. Em bé tuy cũng giống người lớn có hai chân, nhưng không thể tự do cử động, thực ra chẳng khác gì một chân. Hơn nữa, em bé khi còn trong tã lót, hai chân thường được quấn chung lại thành một. Vì vậy, cách viết này của chữ “子” đã thể hiện rất khéo léo đặc điểm của trẻ sơ sinh.'
+        },
+        {
+          num: 'Đoạn 6',
+          zh: '西方的孩子四条腿，中国的孩子一条腿，从不同的方面看问题，这也是中西文化的<span class="nw">差别</span>。',
+          py: 'Xīfāng de háizi sì tiáo tuǐ, Zhōngguó de háizi yì tiáo tuǐ, cóng bùtóng de fāngmiàn kàn wèntí, zhè yě shì Zhōng-Xī wénhuà de chābié.',
+          vi: 'Trẻ em phương Tây có bốn chân, trẻ em Trung Quốc có một chân; nhìn nhận vấn đề từ các góc độ khác nhau, đây cũng chính là sự khác biệt giữa văn hóa Trung Hoa và phương Tây.'
+        }
+      ],
+      vocabList: [
+        { w: '差别', py: 'chābié', vi: 'Sự khác biệt', lvl: 'HSK 4', icon: '⚖️', exZh: '这也是中西文化的<span class="nw">差别</span>。', exPy: 'Zhè yě shì Zhōng-Xī wénhuà de chābié.', exVi: 'Đây cũng là sự khác biệt giữa văn hóa Trung – Tây.' },
+        { w: '显示', py: 'xiǎnshì', vi: 'Hiển thị, thể hiện rõ', lvl: 'HSK 4', icon: '📺', exZh: '<span class="nw">显示</span>出了婴儿的特征。', exPy: 'Xiǎnshì chū le yīng\'ér de tèzhēng.', exVi: 'Thể hiện rõ đặc điểm của em bé.' },
+        { w: '生动', py: 'shēngdòng', vi: 'Sinh động', lvl: 'HSK 5', icon: '🎨', exZh: '<span class="nw">生动</span>地说明了人的一生。', exPy: 'Shēngdòng de shuōmíng le rén de yìshēng.', exVi: 'Miêu tả sinh động một đời người.' },
+        { w: '智慧', py: 'zhìhuì', vi: 'Trí tuệ, sự thông tuệ', lvl: 'HSK 5', icon: '🧠', exZh: '这里有汉字的<span class="nw">智慧</span>。', exPy: 'Zhèlǐ yǒu Hànzì de zhìhuì.', exVi: 'Ở đây có trí tuệ của chữ Hán.' },
+        { w: '特征', py: 'tèzhēng', vi: 'Đặc trưng, đặc điểm', lvl: 'HSK 5', icon: '🔍', exZh: '巧妙地显示出婴儿的<span class="nw">特征</span>。', exPy: 'Qiǎomiào de xiǎnshì chū yīng\'ér de tèzhēng.', exVi: 'Thể hiện khéo léo đặc trưng của em bé.' },
+        { w: '神话', py: 'shénhuà', vi: 'Thần thoại', lvl: 'HSK 5', icon: '🏛️', exZh: '希腊<span class="nw">神话</span>中有一个怪物。', exPy: 'Xīlà shénhuà zhōng yǒu yí gè guàiwu.', exVi: 'Trong thần thoại Hy Lạp có một con quái vật.' },
+        { w: '谜语', py: 'míyǔ', vi: 'Câu đố', lvl: 'HSK 5', icon: '❓', exZh: '要过路的人猜<span class="nw">谜语</span>。', exPy: 'Yào guòlù de rén cāi míyǔ.', exVi: 'Bắt người qua đường đoán câu đố.' },
+        { w: '婴儿', py: 'yīng\'ér', vi: 'Em bé, trẻ sơ sinh', lvl: 'HSK 5', icon: '👶', exZh: '这就是<span class="nw">婴儿</span>的一幅画。', exPy: 'Zhè jiùshì yīng\'ér de yì fú huà.', exVi: 'Đây chính là một bức vẽ em bé.' },
+        { w: '脑袋', py: 'nǎodai', vi: 'Cái đầu', lvl: 'HSK 5', icon: '🙂', exZh: '大大的<span class="nw">脑袋</span>，挥动的双臂。', exPy: 'Dàdà de nǎodai, huīdòng de shuāngbì.', exVi: 'Cái đầu to, đôi tay vung vẩy.' },
+        { w: '巧妙', py: 'qiǎomiào', vi: 'Khéo léo, tài tình', lvl: 'HSK 6+', icon: '✨', exZh: '这种写法<span class="nw">巧妙</span>地显示出特征。', exPy: 'Zhè zhǒng xiěfǎ qiǎomiào de xiǎnshì chū tèzhēng.', exVi: 'Cách viết này thể hiện đặc điểm một cách khéo léo.' },
+        { w: '挥动', py: 'huīdòng', vi: 'Vung, vẫy, quơ', lvl: 'HSK 6+', icon: '👋', exZh: '<span class="nw">挥动</span>的双臂。', exPy: 'Huīdòng de shuāngbì.', exVi: 'Đôi tay đang vung vẩy.' },
+        { w: '拐杖', py: 'guǎizhàng', vi: 'Cây gậy chống', lvl: 'HSK 6+', icon: '🦯', exZh: '到了老年，只能用<span class="nw">拐杖</span>帮助自己。', exPy: 'Dào le lǎonián, zhǐ néng yòng guǎizhàng bāngzhù zìjǐ.', exVi: 'Đến tuổi già chỉ có thể chống gậy.' },
+        { w: '襁褓', py: 'qiǎngbǎo', vi: 'Tã lót, bọc quấn em bé', lvl: 'HSK 6+', icon: '🧺', exZh: '婴儿在<span class="nw">襁褓</span>之中。', exPy: 'Yīng\'ér zài qiǎngbǎo zhī zhōng.', exVi: 'Em bé ở trong tã lót.' },
+        { w: '狮', py: 'shī', vi: 'Sư tử', lvl: 'HSK 6+', icon: '🦁', exZh: '人面<span class="nw">狮</span>身的东西。', exPy: 'Rénmiàn shīshēn de dōngxi.', exVi: 'Sinh vật mặt người thân sư tử.' }
+      ],
+      grammarList: [
+        {
+          title: '1. 连……都…… (ngay cả... cũng...)',
+          desc: 'Dùng để nhấn mạnh một ví dụ cực đoan hoặc đáng ngạc nhiên.',
+          exZh: '有的<span class="gp-key">连</span>头发<span class="gp-key">都</span>一根根地画了出来。',
+          exPy: 'Yǒude lián tóufa dōu yì gēn gēn de huà le chūlái.',
+          exVi: 'Có chữ ngay cả tóc cũng được vẽ ra từng sợi một.'
+        },
+        {
+          title: '2. 虽然……，但…… (tuy..., nhưng...)',
+          desc: 'Biểu thị quan hệ chuyển ngoặt giữa hai vế câu.',
+          exZh: '婴儿<span class="gp-key">虽然</span>和大人一样有两条腿，<span class="gp-key">但</span>并不能随便活动。',
+          exPy: 'Yīng\'ér suīrán hé dàrén yíyàng yǒu liǎng tiáo tuǐ, dàn bìng bù néng suíbiàn huódòng.',
+          exVi: 'Em bé tuy cũng giống người lớn có hai chân, nhưng lại không thể tự do cử động.'
+        },
+        {
+          title: '3. 再说，…… (hơn nữa, vả lại...)',
+          desc: 'Dùng để bổ sung thêm lý do hoặc lập luận cho ý đã nêu trước đó.',
+          exZh: '<span class="gp-key">再说</span>，婴儿在襁褓之中，两条腿被包成了一条腿。',
+          exPy: 'Zàishuō, yīng\'ér zài qiǎngbǎo zhī zhōng, liǎng tiáo tuǐ bèi bāo chéng le yì tiáo tuǐ.',
+          exVi: 'Hơn nữa, em bé khi còn trong tã lót, hai chân bị quấn thành một.'
+        },
+        {
+          title: '4. Động từ + 出来 / 不出来 (đoán ra / không đoán ra)',
+          desc: 'Bổ ngữ xu hướng/khả năng biểu thị kết quả xuất hiện hay không.',
+          exZh: '猜<span class="gp-key">不出来</span>，就要被他吃掉。',
+          exPy: 'Cāi bu chūlái, jiù yào bèi tā chīdiào.',
+          exVi: 'Không đoán ra thì sẽ bị nó ăn thịt.'
+        }
+      ],
+      matchPairs: [
+        { id: '1', zh: '谜语', icon: '❓', vi: 'Câu đố' },
+        { id: '2', zh: '智慧', icon: '🧠', vi: 'Trí tuệ, thông tuệ' },
+        { id: '3', zh: '巧妙', icon: '✨', vi: 'Khéo léo, tài tình' },
+        { id: '4', zh: '婴儿', icon: '👶', vi: 'Em bé, trẻ sơ sinh' },
+        { id: '5', zh: '特征', icon: '🔍', vi: 'Đặc trưng, đặc điểm' },
+        { id: '6', zh: '拐杖', icon: '🦯', vi: 'Cây gậy chống' }
+      ],
+      quizQuestions: [
+        {
+          icon: '❓',
+          qZh: '斯芬克斯要过路的人猜 ___。',
+          qPy: 'Sīfēnkèsī yào guòlù de rén cāi ___.',
+          qVi: 'Sphinx bắt người qua đường đoán ___.',
+          opts: ['谜语 (míyǔ)', '拐杖 (guǎizhàng)', '婴儿 (yīng\'ér)', '差别 (chābié)'],
+          ans: 0
+        },
+        {
+          icon: '🧠',
+          qZh: '原来，这里有汉字的 ___。',
+          qPy: 'Yuánlái, zhèlǐ yǒu Hànzì de ___.',
+          qVi: 'Hóa ra ở đây có ___ của chữ Hán.',
+          opts: ['脑袋 (nǎodai)', '智慧 (zhìhuì)', '双臂 (shuāngbì)', '神话 (shénhuà)'],
+          ans: 1
+        },
+        {
+          icon: '✨',
+          qZh: '“子”字的写法 ___ 地显示出了婴儿的特征。',
+          qPy: '“Zǐ” zì de xiěfǎ ___ de xiǎnshì chū le yīng\'ér de tèzhēng.',
+          qVi: 'Cách viết chữ “子” đã thể hiện ___ đặc điểm của em bé.',
+          opts: ['巧妙 (qiǎomiào)', '糊涂 (hútu)', '落后 (luòhòu)', '风趣 (fēngqù)'],
+          ans: 0
+        }
+      ],
+      exercisesHtml: `
+        <div class="card">
+          <h3 style="color:#dc2626; margin-bottom:10px;">一、根据文章内容判断正误。(Đúng √ / Sai ×)</h3>
+          <div class="py" style="margin-bottom:10px;">Yī, gēnjù wénzhāng nèiróng pànduàn zhèngwù.</div>
+          ${[
+            ['1. 俄狄浦斯知道谜语的答案，他被吃掉了。', 'Édípǔsī zhīdào míyǔ de dá\'àn, tā bèi chīdiào le.', 'Oedipus biết đáp án câu đố nên ông bị ăn thịt.', '× (Ông đoán trúng nên không bị ăn thịt)'],
+            ['2. 谜语用四条腿、两条腿、三条腿来说明人的一生不同的时期。', 'Míyǔ yòng sì tiáo tuǐ, liǎng tiáo tuǐ, sān tiáo tuǐ lái shuōmíng rén de yìshēng bùtóng de shíqī.', 'Câu đố dùng bốn chân, hai chân, ba chân để nói về các giai đoạn khác nhau của đời người.', '√'],
+            ['3. 在汉字中，“子”字一开始有多种写法。', 'Zài Hànzì zhōng, “zǐ” zì yì kāishǐ yǒu duō zhǒng xiěfǎ.', 'Trong chữ Hán, chữ “子” ban đầu có nhiều cách viết.', '√'],
+            ['4. 中国人以前习惯把婴儿用布包起来。', 'Zhōngguórén yǐqián xíguàn bǎ yīng\'ér yòng bù bāo qǐlái.', 'Người Trung Quốc trước đây quen quấn em bé bằng vải/tã lót.', '√'],
+            ['5. 婴儿的两条腿不能自由活动。', 'Yīng\'ér de liǎng tiáo tuǐ bù néng zìyóu huódòng.', 'Hai chân của em bé không thể tự do cử động.', '√']
+          ].map(item => `
+            <div style="padding:10px 0; border-bottom:1px dashed #e2e8f0;">
+              <div class="zh">${item[0]}</div>
+              <div class="py">${item[1]}</div>
+              <div class="vi">${item[2]}</div>
+              <div class="answer-box" style="margin-top:6px; padding:6px 10px;"><strong style="color:#b45309;">Đáp án: ${item[3]}</strong></div>
+            </div>
+          `).join('')}
+          <button class="toggle-btn" style="margin-top:10px;" onclick="this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))">Hiện / Ẩn đáp án phần 一</button>
+        </div>
+
+        <div class="card">
+          <h3 style="color:#dc2626; margin-bottom:10px;">二、将下面的四个选项填入下文中适当的画横线位置上。(Chọn cụm từ điền vào chỗ trống)</h3>
+          <div style="background:#f8fafc; padding:12px; border-radius:10px; margin:12px 0; border:1px solid #e2e8f0;">
+            <div class="zh">A. 大大的脑袋 &nbsp; B. 和一条腿一样 &nbsp; C. 下面是一条可爱的小腿 &nbsp; D. 婴儿的特征</div>
+            <div class="py">A. dàdà de nǎodai &nbsp; B. hé yì tiáo tuǐ yíyàng &nbsp; C. xiàmiàn shì yì tiáo kě\'ài de xiǎotuǐ &nbsp; D. yīng\'ér de tèzhēng</div>
+          </div>
+          <div class="zh">从生理角度来说，孩子和大人一样有两条腿，但是汉字的“子”怎么只有一条腿呢？一眼看去，“子”好像是婴儿的一幅画：( 1 )，挥动的双臂，( 2 )。这种写法有汉字的智慧，因为婴儿虽然有两条腿，但并不能自由活动，在襁褓中的婴儿，两条腿被包在一起，( 3 )。所以，“子”字的这种写法，巧妙地表现出了 ( 4 )。</div>
+          <div class="py" style="margin-top:6px;">Cóng shēnglǐ jiǎodù lái shuō, háizi hé dàrén yíyàng yǒu liǎng tiáo tuǐ, dànshì Hànzì de “zǐ” zěnme zhǐ yǒu yì tiáo tuǐ ne? Yì yǎn kàn qù, “zǐ” hǎoxiàng shì yīng\'ér de yì fú huà: ( 1 ), huīdòng de shuāngbì, ( 2 ). Zhè zhǒng xiěfǎ yǒu Hànzì de zhìhuì, yīnwèi yīng\'ér suīrán yǒu liǎng tiáo tuǐ, dàn bìng bù néng zìyóu huódòng, zài qiǎngbǎo zhōng de yīng\'ér, liǎng tiáo tuǐ bèi bāo zài yìqǐ, ( 3 ). Suǒyǐ, “zǐ” zì de zhè zhǒng xiěfǎ, qiǎomiào de biǎoxiàn chū le ( 4 ).</div>
+          <div class="vi" style="margin-top:6px;">Xét về góc độ sinh lý, trẻ con cũng có hai chân như người lớn, nhưng sao chữ “子” trong chữ Hán lại chỉ có một chân? Nhìn thoáng qua, “子” giống như một bức vẽ em bé: ( 1 ), đôi tay vung vẩy, ( 2 ). Cách viết này mang trí tuệ của chữ Hán, vì em bé tuy có hai chân nhưng không thể tự do cử động, em bé trong tã lót bị quấn hai chân lại với nhau, ( 3 ). Vì vậy cách viết này của chữ “子” đã thể hiện khéo léo ( 4 ).</div>
+          <button class="toggle-btn" style="margin-top:10px;" onclick="this.nextElementSibling.classList.toggle('show')">Hiện / Ẩn đáp án</button>
+          <div class="answer-box">
+            <div class="zh" style="color:#b45309; font-weight:700;">Đáp án: 1. A &nbsp;|&nbsp; 2. C &nbsp;|&nbsp; 3. B &nbsp;|&nbsp; 4. D</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="color:#dc2626; margin-bottom:10px;">三、根据文章内容把左右两边有关系的句子连线。(Nối ý liên quan giữa hai cột)</h3>
+          <div class="zh">• 人面狮身的怪物 &nbsp;↔&nbsp; 希腊神话的谜语</div>
+          <div class="zh">• 西方的孩子四条腿 &nbsp;↔&nbsp; 俄狄浦斯</div>
+          <div class="zh">• 中国的孩子一条腿 &nbsp;↔&nbsp; “子”字的写法</div>
+          <div class="py" style="margin-top:6px;">Rénmiàn shīshēn de guàiwu ↔ Xīlà shénhuà de míyǔ | Xīfāng de háizi sì tiáo tuǐ ↔ Édípǔsī | Zhōngguó de háizi yì tiáo tuǐ ↔ “zǐ” zì de xiěfǎ</div>
+          <div class="vi" style="margin-top:4px;">Quái vật mặt người thân sư tử ↔ Câu đố thần thoại Hy Lạp | Trẻ em phương Tây bốn chân ↔ Oedipus | Trẻ em Trung Quốc một chân ↔ Cách viết chữ “子”</div>
+        </div>
+
+        <div class="card">
+          <h3 style="color:#dc2626; margin-bottom:10px;">四、根据文章内容填空。(Điền liên từ thích hợp)</h3>
+          <div class="zh">我们都知道，孩子和大人一样，有两条腿，可汉字的“子”怎么只有一条腿呢？( 1 ) 这里有汉字的智慧。婴儿 ( 2 ) 和大人一样有两条腿，( 3 ) 并不能随便活动，( 4 ) 和一条腿一样。( 5 )，婴儿在襁褓之中，两条腿被包成了一条腿。( 6 )，“子”字的这种写法，巧妙地显示出了婴儿的特征。</div>
+          <div class="py" style="margin-top:6px;">Wǒmen dōu zhīdào, háizi hé dàrén yíyàng, yǒu liǎng tiáo tuǐ, kě Hànzì de “zǐ” zěnme zhǐ yǒu yì tiáo tuǐ ne? ( 1 ) zhèlǐ yǒu Hànzì de zhìhuì. Yīng\'ér ( 2 ) hé dàrén yíyàng yǒu liǎng tiáo tuǐ, ( 3 ) bìng bù néng suíbiàn huódòng, ( 4 ) hé yì tiáo tuǐ yíyàng. ( 5 ), yīng\'ér zài qiǎngbǎo zhī zhōng, liǎng tiáo tuǐ bèi bāo chéng le yì tiáo tuǐ. ( 6 ), “zǐ” zì de zhè zhǒng xiěfǎ, qiǎomiào de xiǎnshì chū le yīng\'ér de tèzhēng.</div>
+          <button class="toggle-btn" style="margin-top:10px;" onclick="this.nextElementSibling.classList.toggle('show')">Hiện / Ẩn đáp án</button>
+          <div class="answer-box">
+            <div class="zh" style="color:#b45309; font-weight:700;">1. 原来 &nbsp;|&nbsp; 2. 虽然 &nbsp;|&nbsp; 3. 但 &nbsp;|&nbsp; 4. 其实 &nbsp;|&nbsp; 5. 再说 &nbsp;|&nbsp; 6. 所以</div>
+          </div>
+        </div>
+      `
+    },
+
+    'b3-a1': {
+      badges: ['第3课 · 文章一', '细读 · Đọc kỹ', 'HSK 4–6'],
+      titleZh: '羊和鸭',
+      titlePy: 'Yáng hé yā',
+      titleVi: 'Dê/cừu và vịt (Nguồn: tản văn của Phong Tử Khải)',
+      paragraphs: [
+        {
+          num: 'Đoạn 1',
+          zh: '有一次，我画一个人<span class="nw">牵</span>两只羊，画了两根<span class="nw">绳子</span>。有一位先生教我：“绳子只要画一根。牵了一只羊，后面的都会跟来。”',
+          py: 'Yǒu yí cì, wǒ huà yí gè rén qiān liǎng zhī yáng, huà le liǎng gēn shéngzi. Yǒu yí wèi xiānsheng jiāo wǒ: “Shéngzi zhǐyào huà yì gēn. Qiān le yì zhī yáng, hòumiàn de dōu huì gēn lái.”',
+          vi: 'Có một lần, tôi vẽ một người dắt hai con dê, vẽ hai sợi dây thừng. Có một vị tiên sinh dạy tôi rằng: “Dây thừng chỉ cần vẽ một sợi thôi. Dắt một con dê đi thì con phía sau cũng sẽ đi theo.”'
+        },
+        {
+          num: 'Đoạn 2',
+          zh: '我一下子明白了，自己生活<span class="nw">经验</span>太少。后来注意<span class="nw">观察</span>，<span class="nw">果然</span>看见：前头牵了一只羊走，后面十几只都会跟着它走。不管是去哪里，没有一只羊<span class="nw">离开</span>羊群。',
+          py: 'Wǒ yíxiàzi míngbai le, zìjǐ shēnghuó jīngyàn tài shǎo. Hòulái zhùyì guānchá, guǒrán kànjiàn: qiántou qiān le yì zhī yáng zǒu, hòumiàn shí jǐ zhī dōu huì gēnzhe tā zǒu. Bùguǎn shì qù nǎli, méiyǒu yì zhī yáng líkāi yángqún.',
+          vi: 'Tôi chợt hiểu ra ngay là kinh nghiệm sống của mình còn quá ít. Về sau để ý quan sát, quả nhiên thấy: phía trước dắt một con dê đi thì mười mấy con phía sau đều đi theo nó. Bất kể là đi đâu, không có con nào rời khỏi đàn.'
+        },
+        {
+          num: 'Đoạn 3',
+          zh: '后来，看见鸭也这样。<span class="nw">赶</span>鸭的人把几百只鸭放到河里，不用绳子连在一起，群鸭<span class="nw">自然</span>地跟着，走在一块儿。<span class="nw">上岸</span>的时候，赶鸭的人只要赶上一两只，<span class="nw">其余</span>的都会跟着上岸。不论是在<span class="nw">港口</span>，还是在小小的河湾，没有一只鸭离开鸭群，走自己的路。',
+          py: 'Hòulái, kànjiàn yā yě zhèyàng. Gǎn yā de rén bǎ jǐ bǎi zhī yā fàng dào hé li, bú yòng shéngzi lián zài yìqǐ, qún yā zìrán de gēnzhe, zǒu zài yíkuàir. Shàng\'àn de shíhou, gǎn yā de rén zhǐyào gǎnshàng yì liǎng zhī, qíyú de dōu huì gēnzhe shàng\'àn. Búlùn shì zài gǎngkǒu, háishi zài xiǎoxiǎo de héwān, méiyǒu yì zhī yā líkāi yāqún, zǒu zìjǐ de lù.',
+          vi: 'Sau đó, tôi thấy loài vịt cũng vậy. Người chăn vịt thả mấy trăm con vịt xuống sông, không cần dùng dây buộc lại với nhau, cả đàn vịt tự nhiên đi theo nhau thành một khối. Khi lên bờ, người chăn vịt chỉ cần lùa một hai con lên, những con còn lại đều sẽ theo nhau lên bờ. Bất luận là ở bến cảng hay ở khúc sông nhỏ, không có con vịt nào tách đàn mà đi đường riêng.'
+        },
+        {
+          num: 'Đoạn 4',
+          zh: '放羊的和赶鸭的人，就<span class="nw">利用</span>它们这种<span class="nw">特点</span>，完成他们的工作。',
+          py: 'Fàng yáng de hé gǎn yā de rén, jiù lìyòng tāmen zhè zhǒng tèdiǎn, wánchéng tāmen de gōngzuò.',
+          vi: 'Những người chăn dê và chăn vịt chính là lợi dụng đặc điểm này của chúng để hoàn thành công việc của mình.'
+        },
+        {
+          num: 'Đoạn 5',
+          zh: '一位<span class="nw">专门</span>买卖羊的朋友，跟我谈起关于羊的事。他有一只不杀的老羊，因为它很有<span class="nw">用处</span>。他在<span class="nw">乡村</span>买的羊，要装进船里，<span class="nw">运</span>到上海。群羊常常不愿意走上船去，他就把这只老羊牵出来，老羊向群羊叫几声，走到河边上一跳，跳进船中。群羊看见老羊上船了，就都学习它的样子，一个一个地跳进船里去。等一群羊全部上船以后，他又把老羊牵上岸来，<span class="nw">仍然</span>送回羊圈。每次装羊，<span class="nw">必须</span>请这只老羊帮忙。',
+          py: 'Yí wèi zhuānmén mǎimài yáng de péngyou, gēn wǒ tánqǐ guānyú yáng de shì. Tā yǒu yì zhī bù shā de lǎo yáng, yīnwèi tā hěn yǒu yòngchu. Tā zài xiāngcūn mǎi de yáng, yào zhuāng jìn chuán li, yùn dào Shànghǎi. Qún yáng chángcháng bú yuànyì zǒu shàng chuán qù, tā jiù bǎ zhè zhī lǎo yáng qiān chūlái, lǎo yáng xiàng qún yáng jiào jǐ shēng, zǒu dào hébiān shàng yí tiào, tiào jìn chuán zhōng. Qún yáng kànjiàn lǎo yáng shàngchuán le, jiù dōu xuéxí tā de yàngzi, yí gè yí gè de tiào jìn chuán li qù. Děng yì qún yáng quánbù shàngchuán yǐhòu, tā yòu bǎ lǎo yáng qiān shàng\'àn lái, réngrán sòng huí yángjuàn. Měi cì zhuāng yáng, bìxū qǐng zhè zhī lǎo yáng bāngmáng.',
+          vi: 'Một người bạn chuyên buôn bán dê từng kể với tôi chuyện về loài dê. Anh ấy có một con dê già không bao giờ thịt, vì nó rất có ích. Những con dê anh mua ở nông thôn cần chất lên thuyền chở về Thượng Hải. Đàn dê thường không chịu bước lên thuyền, anh bèn dắt con dê già này ra, nó kêu lên mấy tiếng về phía cả đàn, đi tới bờ sông nhảy một cái vào trong thuyền. Đàn dê thấy dê già lên thuyền rồi thì đều bắt chước theo, từng con từng con nhảy vào trong thuyền. Đợi cả đàn lên thuyền hết rồi, anh lại dắt dê già lên bờ, vẫn đưa về lại chuồng dê. Mỗi lần chất dê lên thuyền đều bắt buộc phải nhờ đến con dê già này.'
+        },
+        {
+          num: 'Đoạn 6',
+          zh: '老羊因为有这个用处，活了很长时间。',
+          py: 'Lǎo yáng yīnwèi yǒu zhè ge yòngchu, huó le hěn cháng shíjiān.',
+          vi: 'Con dê già nhờ có công dụng này mà đã sống được rất lâu.'
+        }
+      ],
+      vocabList: [
+        { w: '经验', py: 'jīngyàn', vi: 'Kinh nghiệm', lvl: 'HSK 4', icon: '📘', exZh: '自己生活<span class="nw">经验</span>太少。', exPy: 'Zìjǐ shēnghuó jīngyàn tài shǎo.', exVi: 'Kinh nghiệm sống của bản thân còn quá ít.' },
+        { w: '果然', py: 'guǒrán', vi: 'Quả nhiên', lvl: 'HSK 4', icon: '✅', exZh: '后来注意观察，<span class="nw">果然</span>看见……', exPy: 'Hòulái zhùyì guānchá, guǒrán kànjiàn...', exVi: 'Về sau chú ý quan sát, quả nhiên thấy...' },
+        { w: '离开', py: 'líkāi', vi: 'Rời khỏi', lvl: 'HSK 4', icon: '🚶', exZh: '没有一只羊<span class="nw">离开</span>羊群。', exPy: 'Méiyǒu yì zhī yáng líkāi yángqún.', exVi: 'Không có con dê nào rời khỏi đàn.' },
+        { w: '特点', py: 'tèdiǎn', vi: 'Đặc điểm', lvl: 'HSK 4', icon: '🔍', exZh: '利用它们这种<span class="nw">特点</span>完成工作。', exPy: 'Lìyòng tāmen zhè zhǒng tèdiǎn wánchéng gōngzuò.', exVi: 'Lợi dụng đặc điểm này của chúng để hoàn thành công việc.' },
+        { w: '专门', py: 'zhuānmén', vi: 'Chuyên môn, chuyên về', lvl: 'HSK 4', icon: '🎯', exZh: '一位<span class="nw">专门</span>买卖羊的朋友。', exPy: 'Yí wèi zhuānmén mǎimài yáng de péngyou.', exVi: 'Một người bạn chuyên buôn bán dê.' },
+        { w: '仍然', py: 'réngrán', vi: 'Vẫn cứ, như cũ', lvl: 'HSK 4', icon: '🔁', exZh: '<span class="nw">仍然</span>送回羊圈。', exPy: 'Réngrán sòng huí yángjuàn.', exVi: 'Vẫn đưa trở về chuồng dê.' },
+        { w: '必须', py: 'bìxū', vi: 'Bắt buộc, nhất định phải', lvl: 'HSK 4', icon: '❗', exZh: '每次装羊，<span class="nw">必须</span>请它帮忙。', exPy: 'Měi cì zhuāng yáng, bìxū qǐng tā bāngmáng.', exVi: 'Mỗi lần chất dê lên thuyền đều bắt buộc phải nhờ nó giúp.' },
+        { w: '观察', py: 'guānchá', vi: 'Quan sát', lvl: 'HSK 5', icon: '👀', exZh: '后来注意<span class="nw">观察</span>，果然看见了。', exPy: 'Hòulái zhùyì guānchá, guǒrán kànjiàn le.', exVi: 'Về sau để ý quan sát, quả nhiên đã thấy.' },
+        { w: '利用', py: 'lìyòng', vi: 'Lợi dụng, tận dụng', lvl: 'HSK 5', icon: '⚙️', exZh: '放羊的人<span class="nw">利用</span>它们的习性。', exPy: 'Fàng yáng de rén lìyòng tāmen de xíxìng.', exVi: 'Người chăn dê tận dụng tập tính của chúng.' },
+        { w: '其余', py: 'qíyú', vi: 'Phần còn lại, số còn lại', lvl: 'HSK 5', icon: '🦆', exZh: '<span class="nw">其余</span>的都会跟着上岸。', exPy: 'Qíyú de dōu huì gēnzhe shàng\'àn.', exVi: 'Những con còn lại đều sẽ theo nhau lên bờ.' },
+        { w: '绳子', py: 'shéngzi', vi: 'Dây thừng', lvl: 'HSK 5', icon: '🪢', exZh: '不用<span class="nw">绳子</span>连在一起。', exPy: 'Bú yòng shéngzi lián zài yìqǐ.', exVi: 'Không cần dùng dây thừng nối lại với nhau.' },
+        { w: '牵', py: 'qiān', vi: 'Dắt, kéo theo', lvl: 'HSK 6+', icon: '🐐', exZh: '我画一个人<span class="nw">牵</span>两只羊。', exPy: 'Wǒ huà yí gè rén qiān liǎng zhī yáng.', exVi: 'Tôi vẽ một người dắt hai con dê.' },
+        { w: '赶', py: 'gǎn', vi: 'Lùa, đuổi (vịt/gia súc)', lvl: 'HSK 6+', icon: '🏃', exZh: '<span class="nw">赶</span>鸭的人把鸭放到河里。', exPy: 'Gǎn yā de rén bǎ yā fàng dào hé li.', exVi: 'Người chăn vịt thả vịt xuống sông.' },
+        { w: '港口', py: 'gǎngkǒu', vi: 'Bến cảng', lvl: 'HSK 6+', icon: '⚓', exZh: '不论是在<span class="nw">港口</span>，还是在河湾。', exPy: 'Búlùn shì zài gǎngkǒu, háishi zài héwān.', exVi: 'Bất luận là ở bến cảng hay khúc sông.' }
+      ],
+      grammarList: [
+        {
+          title: '1. 只要……，……就/都…… (chỉ cần..., thì... đều...)',
+          desc: 'Biểu thị điều kiện đủ: chỉ cần đáp ứng vế trước là vế sau tất yếu xảy ra.',
+          exZh: '赶鸭的人<span class="gp-key">只要</span>赶上一两只，其余的<span class="gp-key">都会</span>跟着上岸。',
+          exPy: 'Gǎn yā de rén zhǐyào gǎnshàng yì liǎng zhī, qíyú de dōu huì gēnzhe shàng\'àn.',
+          exVi: 'Người chăn vịt chỉ cần lùa một hai con lên, những con còn lại đều sẽ theo nhau lên bờ.'
+        },
+        {
+          title: '2. 不论 / 不管……，(还是……)，都…… (bất luận/bất kể... hay là..., đều...)',
+          desc: 'Biểu thị kết quả không thay đổi trong bất kỳ hoàn cảnh hay lựa chọn nào.',
+          exZh: '<span class="gp-key">不论</span>是在港口，<span class="gp-key">还是</span>在小小的河湾，没有一只鸭离开鸭群。',
+          exPy: 'Búlùn shì zài gǎngkǒu, háishi zài xiǎoxiǎo de héwān, méiyǒu yì zhī yā líkāi yāqún.',
+          exVi: 'Bất luận là ở bến cảng hay ở khúc sông nhỏ, không có con vịt nào rời khỏi đàn.'
+        },
+        {
+          title: '3. 把 + Tân ngữ + Động từ + Bổ ngữ (Câu chữ 把)',
+          desc: 'Dùng để nhấn mạnh sự tác động hoặc xử lý đối với một đối tượng cụ thể.',
+          exZh: '他<span class="gp-key">把</span>这只老羊牵出来。 / 他又<span class="gp-key">把</span>老羊牵上岸来。',
+          exPy: 'Tā bǎ zhè zhī lǎo yáng qiān chūlái. / Tā yòu bǎ lǎo yáng qiān shàng\'àn lái.',
+          exVi: 'Anh ấy dắt con dê già này ra. / Anh ấy lại dắt con dê già lên bờ.'
+        },
+        {
+          title: '4. 等 + (Sự việc) + 以后，…… (đợi sau khi... rồi thì...)',
+          desc: 'Biểu thị một hành động chỉ xảy ra sau khi sự việc trước hoàn tất.',
+          exZh: '<span class="gp-key">等</span>一群羊全部上船<span class="gp-key">以后</span>，他又把老羊牵上岸来。',
+          exPy: 'Děng yì qún yáng quánbù shàngchuán yǐhòu, tā yòu bǎ lǎo yáng qiān shàng\'àn lái.',
+          exVi: 'Đợi sau khi cả đàn dê lên thuyền hết rồi, anh ấy lại dắt con dê già lên bờ.'
+        }
+      ],
+      matchPairs: [
+        { id: '1', zh: '牵', icon: '🐐', vi: 'Dắt, kéo theo' },
+        { id: '2', zh: '绳子', icon: '🪢', vi: 'Dây thừng' },
+        { id: '3', zh: '观察', icon: '👀', vi: 'Quan sát' },
+        { id: '4', zh: '其余', icon: '🦆', vi: 'Phần còn lại' },
+        { id: '5', zh: '港口', icon: '⚓', vi: 'Bến cảng' },
+        { id: '6', zh: '利用', icon: '⚙️', vi: 'Lợi dụng, tận dụng' }
+      ],
+      quizQuestions: [
+        {
+          icon: '🪢',
+          qZh: '赶鸭的人不用 ___ 把几百只鸭连在一起。',
+          qPy: 'Gǎn yā de rén bú yòng ___ bǎ jǐ bǎi zhī yā lián zài yìqǐ.',
+          qVi: 'Người chăn vịt không cần dùng ___ buộc hàng trăm con vịt lại với nhau.',
+          opts: ['绳子 (shéngzi)', '港口 (gǎngkǒu)', '经验 (jīngyàn)', '特点 (tèdiǎn)'],
+          ans: 0
+        },
+        {
+          icon: '👀',
+          qZh: '后来注意 ___，果然看见后面的羊都会跟来。',
+          qPy: 'Hòulái zhùyì ___, guǒrán kànjiàn hòumiàn de yáng dōu huì gēn lái.',
+          qVi: 'Về sau để ý ___, quả nhiên thấy những con dê phía sau đều đi theo.',
+          opts: ['观察 (guānchá)', '离开 (líkāi)', '必须 (bìxū)', '仍然 (réngrán)'],
+          ans: 0
+        },
+        {
+          icon: '🦆',
+          qZh: '赶鸭的人只要赶上一两只，___ 的都会跟着上岸。',
+          qPy: 'Gǎn yā de rén zhǐyào gǎnshàng yì liǎng zhī, ___ de dōu huì gēnzhe shàng\'àn.',
+          qVi: 'Người chăn vịt chỉ cần lùa một hai con lên, những con ___ đều sẽ theo lên bờ.',
+          opts: ['专门 (zhuānmén)', '其余 (qíyú)', '果然 (guǒrán)', '用处 (yòngchu)'],
+          ans: 1
+        }
+      ],
+      exercisesHtml: `
+        <div class="card">
+          <h3 style="color:#dc2626; margin-bottom:10px;">一、根据文章内容选择填空，完成概要重述。(Chọn cụm từ điền vào chỗ trống)</h3>
+          <div class="py">Yī, gēnjù wénzhāng nèiróng xuǎnzé tiánkòng, wánchéng gàiyào chóngshù.</div>
+          <div style="background:#f8fafc; padding:12px; border-radius:10px; margin:12px 0; border:1px solid #e2e8f0;">
+            <div class="zh">A. 只要赶上一两只 &nbsp; B. 这种习性 &nbsp; C. 没有一只鸭肯离开鸭群，走自己的路 &nbsp; D. 画了两根绳子 &nbsp; E. 不必用绳子连在一起</div>
+            <div class="py">A. zhǐyào gǎnshàng yì liǎng zhī &nbsp; B. zhè zhǒng xíxìng &nbsp; C. méiyǒu yì zhī yā kěn líkāi yāqún, zǒu zìjǐ de lù &nbsp; D. huà le liǎng gēn shéngzi &nbsp; E. bú bì yòng shéngzi lián zài yìqǐ</div>
+            <div class="vi">A. chỉ cần lùa một hai con lên | B. tập tính này | C. không có con vịt nào chịu tách đàn đi đường riêng | D. vẽ hai sợi dây thừng | E. không cần dùng dây buộc lại với nhau</div>
+          </div>
+          <div class="zh">我以前没有生活经验，画羊的时候，我画一个人牵两只羊，( 1 )。有一位先生教我：“绳子只要画一根。牵了一只羊，后面的都会跟来。”<br>后来，看见鸭也如此。赶鸭的人把几百只鸭放到河里，( 2 )，群鸭自然地能互相追随，跟在一块儿。上岸的时候，赶鸭的人 ( 3 )，其余的都会跟着上岸。无论是在港口，还是在小小的河湾，( 4 )。放羊的和赶鸭的就利用它们 ( 5 )，完成他们的工作。那只老羊没有被杀，是因为想让群羊跟着它学。其实老羊本身没有这样坏，而是人利用了它。</div>
+          <div class="py" style="margin-top:6px;">Wǒ yǐqián méiyǒu shēnghuó jīngyàn, huà yáng de shíhou, wǒ huà yí gè rén qiān liǎng zhī yáng, ( 1 ). Yǒu yí wèi xiānsheng jiāo wǒ: “Shéngzi zhǐyào huà yì gēn. Qiān le yì zhī yáng, hòumiàn de dōu huì gēn lái.”<br>Hòulái, kànjiàn yā yě rúcǐ. Gǎn yā de rén bǎ jǐ bǎi zhī yā fàng dào hé li, ( 2 ), qún yā zìrán de néng hùxiāng zhuīsuí, gēn zài yíkuàir. Shàng\'àn de shíhou, gǎn yā de rén ( 3 ), qíyú de dōu huì gēnzhe shàng\'àn. Wúlùn shì zài gǎngkǒu, háishi zài xiǎoxiǎo de héwān, ( 4 ). Fàng yáng de hé gǎn yā de jiù lìyòng tāmen ( 5 ), wánchéng tāmen de gōngzuò. Nà zhī lǎo yáng méiyǒu bèi shā, shì yīnwèi xiǎng ràng qún yáng gēnzhe tā xué. Qíshí lǎo yáng běnshēn méiyǒu zhèyàng huài, érshì rén lìyòng le tā.</div>
+          <div class="vi" style="margin-top:6px;">Trước đây tôi không có kinh nghiệm sống, khi vẽ dê, tôi vẽ một người dắt hai con dê, ( 1 ). Có một vị tiên sinh dạy tôi: “Dây chỉ cần vẽ một sợi thôi. Dắt một con thì con sau sẽ theo.” Sau này thấy vịt cũng vậy. Người chăn vịt thả mấy trăm con xuống sông, ( 2 ), cả đàn tự nhiên đi theo nhau. Lúc lên bờ, người chăn vịt ( 3 ), những con còn lại đều theo lên bờ. Dù ở bến cảng hay khúc sông nhỏ, ( 4 ). Người chăn dê và chăn vịt lợi dụng ( 5 ) của chúng để hoàn thành công việc. Con dê già không bị giết là vì muốn cả đàn học theo nó. Thực ra bản thân nó không xấu như vậy, mà do con người đã lợi dụng nó.</div>
+          <button class="toggle-btn" style="margin-top:10px;" onclick="this.nextElementSibling.classList.toggle('show')">Hiện / Ẩn đáp án</button>
+          <div class="answer-box">
+            <div class="zh" style="color:#b45309; font-weight:700;">Đáp án: 1. D &nbsp;|&nbsp; 2. E &nbsp;|&nbsp; 3. A &nbsp;|&nbsp; 4. C &nbsp;|&nbsp; 5. B</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="color:#dc2626; margin-bottom:10px;">二、根据文章内容判断正误。(Đúng √ / Sai ×)</h3>
+          <div class="py" style="margin-bottom:10px;">Èr, gēnjù wénzhāng nèiróng pànduàn zhèngwù.</div>
+          ${[
+            ['1. “我”画一个人牵两只羊，画了一根绳子。', '“Wǒ” huà yí gè rén qiān liǎng zhī yáng, huà le yì gēn shéngzi.', '“Tôi” vẽ một người dắt hai con dê, vẽ một sợi dây thừng.', '× (Vẽ hai sợi dây thừng — 画了两根绳子)'],
+            ['2. 一位先生教“我”：绳子只要画两根。', 'Yí wèi xiānsheng jiāo “wǒ”: shéngzi zhǐyào huà liǎng gēn.', 'Một vị tiên sinh dạy “tôi”: dây thừng chỉ cần vẽ hai sợi.', '× (Chỉ cần vẽ một sợi — 只要画一根)'],
+            ['3. 前头牵了一只羊走，后面十几只就会跟着。', 'Qiántou qiān le yì zhī yáng zǒu, hòumiàn shí jǐ zhī jiù huì gēnzhe.', 'Phía trước dắt một con dê đi thì mười mấy con phía sau sẽ đi theo.', '√'],
+            ['4. 赶鸭的人只要赶上一两只，其余的都会跟着上岸。', 'Gǎn yā de rén zhǐyào gǎnshàng yì liǎng zhī, qíyú de dōu huì gēnzhe shàng\'àn.', 'Người chăn vịt chỉ cần lùa một hai con lên, những con còn lại đều theo lên bờ.', '√'],
+            ['5. 放羊的和赶鸭的就利用它们这种习性，完成他们自己的工作。', 'Fàng yáng de hé gǎn yā de jiù lìyòng tāmen zhè zhǒng xíxìng, wánchéng tāmen zìjǐ de gōngzuò.', 'Người chăn dê và chăn vịt lợi dụng tập tính này của chúng để hoàn thành công việc.', '√'],
+            ['6. 那只老羊因为老，保全了自己的性命。', 'Nà zhī lǎo yáng yīnwèi lǎo, bǎoquán le zìjǐ de xìngmìng.', 'Con dê già đó vì già nên giữ được mạng sống.', '× (Vì nó rất có ích — 因为它很有用处)']
+          ].map(item => `
+            <div style="padding:10px 0; border-bottom:1px dashed #e2e8f0;">
+              <div class="zh">${item[0]}</div>
+              <div class="py">${item[1]}</div>
+              <div class="vi">${item[2]}</div>
+              <div class="answer-box" style="margin-top:6px; padding:6px 10px;"><strong style="color:#b45309;">Đáp án: ${item[3]}</strong></div>
+            </div>
+          `).join('')}
+          <button class="toggle-btn" style="margin-top:10px;" onclick="this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))">Hiện / Ẩn đáp án phần 二</button>
+        </div>
+
+        <div class="card">
+          <h3 style="color:#dc2626; margin-bottom:10px;">三、根据文章内容选择正确答案。(Chọn đáp án đúng nhất)</h3>
+          <div class="py" style="margin-bottom:10px;">Sān, gēnjù wénzhāng nèiróng xuǎnzé zhèngquè dá\'àn.</div>
+          ${[
+            ['1. “放羊”和“赶鸭”中的“放”和“赶”的意思可以理解为：', '“Fàng yáng” hé “gǎn yā” zhōng de “fàng” hé “gǎn” de yìsi kěyǐ lǐjiě wéi:', 'Chữ “放” trong “放羊” và “赶” trong “赶鸭” có thể hiểu là:', 'A. 管理 (quản lý) | B. 保护 (bảo vệ) | C. 追跑 (đuổi chạy) | D. 买卖 (mua bán)', 'A. 管理'],
+            ['2. 作者开始画羊画得不对，是因为：', 'Zuòzhě kāishǐ huà yáng huà de bú duì, shì yīnwèi:', 'Ban đầu tác giả vẽ dê chưa đúng là vì:', 'A. 不会画 (không biết vẽ) | B. 没有知识 (không có kiến thức) | C. 不知道羊的特点 (không biết đặc điểm của dê) | D. 先生教错了 (tiên sinh dạy sai)', 'C. 不知道羊的特点'],
+            ['3. 鸭子会学习领头鸭子的样子，是因为：', 'Yāzi huì xuéxí lǐngtóu yāzi de yàngzi, shì yīnwèi:', 'Vịt học theo con vịt đầu đàn là vì:', 'A. 跟羊学的 (học theo dê) | B. 自然本性 (bản tính tự nhiên) | C. 跟人学的 (học theo người) | D. 人赶的 (người lùa)', 'B. 自然本性'],
+            ['4. 根据文章，最聪明的应该是：', 'Gēnjù wénzhāng, zuì cōngming de yīnggāi shì:', 'Theo bài đọc, đối tượng thông minh nhất là:', 'A. 动物 (động vật) | B. 人类 (con người) | C. 那位先生 (vị tiên sinh kia) | D. “我”的朋友 (bạn của “tôi”)', 'B. 人类']
+          ].map(item => `
+            <div style="padding:10px 0; border-bottom:1px dashed #e2e8f0;">
+              <div class="zh">${item[0]}</div>
+              <div class="py">${item[1]}</div>
+              <div class="vi">${item[2]}</div>
+              <div class="zh" style="margin-top:4px; color:#334155;">${item[3]}</div>
+              <div class="answer-box" style="margin-top:6px; padding:6px 10px;"><strong style="color:#b45309;">Đáp án: ${item[4]}</strong></div>
+            </div>
+          `).join('')}
+          <button class="toggle-btn" style="margin-top:10px;" onclick="this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))">Hiện / Ẩn đáp án phần 三</button>
+        </div>
+      `
+    },
+    'b4-a1': {"badges": ["第4课 · 文章一", "细读 · Đọc kỹ", "HSK 4–6"], "titleZh": "台湾老兵", "titlePy": "Táiwān lǎobīng", "titleVi": "Cựu binh Đài Loan", "paragraphs": [{"num": "Đoạn 1", "zh": "虽然生活在台湾几十年，但这位<span class=\"nw\">老兵</span>依然<span class=\"nw\">保留</span>着浓重的<span class=\"nw\">家乡</span>口音。年轻时他离开<span class=\"nw\">故乡</span>，原以为很快就能回去，没想到这一别就是大半辈子。", "py": "Suīrán shēnghuó zài Táiwān jǐshí nián, dàn zhè wèi lǎobīng yīrán bǎoliú zhe nóngzhòng de jiāxiāng kǒuyīn. Niánqīng shí tā líkāi gùxiāng, yuán yǐwéi hěn kuài jiù néng huíqù, méi xiǎngdào zhè yì bié jiùshì dàbàn bèizi.", "vi": "Tuy đã sống ở Đài Loan mấy chục năm, nhưng người cựu binh này vẫn giữ giọng quê đậm đặc. Thời trẻ ông rời xa quê hương, vốn tưởng sẽ sớm được trở về, không ngờ lần chia xa ấy lại kéo dài gần cả đời người."}, {"num": "Đoạn 2", "zh": "每逢春节，老人总会<span class=\"nw\">独自</span>站在阳台上面朝北方，默默地<span class=\"nw\">思念</span>远方的亲人。家里的一张泛黄的旧<span class=\"nw\">照片</span>，是他最珍贵的<span class=\"nw\">纪念</span>。", "py": "Měi féng Chūnjié, lǎorén zǒng huì dúzì zhàn zài yángtái shàng miàncháo běifāng, mòmò de sīniàn yuǎnfāng de qīnrén. Jiāli de yì zhāng fànhuáng de jiù zhàopiàn, shì tā zuì zhēnguì de jìniàn.", "vi": "Mỗi dịp Tết Nguyên đán, ông lão lại đứng một mình ngoài ban công hướng về phương Bắc, lặng lẽ nhớ thương người thân phương xa. Tấm ảnh cũ đã ngả vàng trong nhà là kỷ vật quý giá nhất của ông."}, {"num": "Đoạn 3", "zh": "后来两岸开放<span class=\"nw\">探亲</span>，他终于<span class=\"nw\">踏上</span>了回家的路。见到多年未见的弟妹，老人<span class=\"nw\">激动</span>得热泪盈眶，连话都说不出来。", "py": "Hòulái liǎng'àn kāifàng tànqīn, tā zhōngyú tàshàng le huíjiā de lù. Jiàndào duōnián wèi jiàn de dìmèi, lǎorén jīdòng de rèlèi yíngkuàng, lián huà dōu shuō bu chūlái.", "vi": "Về sau khi hai bờ mở cửa cho về thăm thân, ông cuối cùng cũng bước chân lên con đường về quê. Gặp lại các em bao năm chưa gặp, ông lão xúc động đến rưng rưng nước mắt, không nói nên lời."}, {"num": "Đoạn 4", "zh": "老人说，人无论走得多远，心里最<span class=\"nw\">温暖</span>的地方永远是故乡，那里的山水和亲情让人<span class=\"nw\">终身</span>难忘。", "py": "Lǎorén shuō, rén wúlùn zǒu de duō yuǎn, xīnli zuì wēnnuǎn de dìfang yǒngyuǎn shì gùxiāng, nàli de shānshuǐ hé qīnqíng ràng rén zhōngshēn nánwàng.", "vi": "Ông lão nói, con người dù đi xa đến đâu, nơi ấm áp nhất trong tim mãi mãi vẫn là quê hương; non nước và tình thân nơi ấy khiến người ta suốt đời khó quên."}], "vocabList": [{"w": "保留", "py": "bǎoliú", "vi": "Giữ lại, bảo lưu", "lvl": "HSK 5", "icon": "📦", "exZh": "他依然<span class=\"nw\">保留</span>着家乡口音。", "exPy": "Tā yīrán bǎoliú zhe jiāxiāng kǒuyīn.", "exVi": "Ông vẫn giữ lại giọng quê hương."}, {"w": "故乡", "py": "gùxiāng", "vi": "Quê hương", "lvl": "HSK 4", "icon": "🏡", "exZh": "年轻时他离开了<span class=\"nw\">故乡</span>。", "exPy": "Niánqīng shí tā líkāi le gùxiāng.", "exVi": "Thời trẻ ông rời xa quê hương."}, {"w": "独自", "py": "dúzì", "vi": "Một mình, đơn độc", "lvl": "HSK 5", "icon": "🧍", "exZh": "老人<span class=\"nw\">独自</span>站在阳台上。", "exPy": "Lǎorén dúzì zhàn zài yángtái shàng.", "exVi": "Ông lão đứng một mình trên ban công."}, {"w": "思念", "py": "sīniàn", "vi": "Nhớ nhung, thương nhớ", "lvl": "HSK 5", "icon": "💭", "exZh": "他默默地<span class=\"nw\">思念</span>远方的亲人。", "exPy": "Tā mòmò de sīniàn yuǎnfāng de qīnrén.", "exVi": "Ông lặng lẽ nhớ thương người thân phương xa."}, {"w": "纪念", "py": "jìniàn", "vi": "Kỷ niệm, vật kỷ niệm", "lvl": "HSK 5", "icon": "🖼️", "exZh": "旧照片是他最珍贵的<span class=\"nw\">纪念</span>。", "exPy": "Jiù zhàopiàn shì tā zuì zhēnguì de jìniàn.", "exVi": "Tấm ảnh cũ là kỷ vật quý giá nhất của ông."}, {"w": "激动", "py": "jīdòng", "vi": "Xúc động, kích động", "lvl": "HSK 4", "icon": "🥹", "exZh": "老人<span class=\"nw\">激动</span>得热泪盈眶。", "exPy": "Lǎorén jīdòng de rèlèi yíngkuàng.", "exVi": "Ông lão xúc động đến rưng rưng nước mắt."}], "grammarList": [{"title": "1. 原以为……，没想到…… (vốn tưởng rằng..., không ngờ...)", "desc": "Dùng để diễn tả sự việc thực tế khác xa với dự đoán ban đầu.", "exZh": "<span class=\"gp-key\">原以为</span>很快就能回去，<span class=\"gp-key\">没想到</span>一别就是大半辈子。", "exPy": "Yuán yǐwéi hěn kuài jiù néng huíqù, méi xiǎngdào yì bié jiùshì dàbàn bèizi.", "exVi": "Vốn tưởng sớm về được, không ngờ xa nhau gần cả đời."}, {"title": "2. Tính từ + 得 + 连……都…… (…đến mức ngay cả… cũng…)", "desc": "Nhấn mạnh mức độ cao của cảm xúc hoặc trạng thái.", "exZh": "老人激动<span class=\"gp-key\">得</span><span class=\"gp-key\">连</span>话<span class=\"gp-key\">都</span>说不出来。", "exPy": "Lǎorén jīdòng de lián huà dōu shuō bu chūlái.", "exVi": "Ông lão xúc động đến mức không nói nên lời."}], "matchPairs": [{"id": "1", "zh": "故乡", "icon": "🏡", "vi": "Quê hương"}, {"id": "2", "zh": "思念", "icon": "💭", "vi": "Nhớ nhung"}, {"id": "3", "zh": "纪念", "icon": "🖼️", "vi": "Kỷ niệm"}, {"id": "4", "zh": "激动", "icon": "🥹", "vi": "Xúc động"}, {"id": "5", "zh": "保留", "icon": "📦", "vi": "Giữ lại"}, {"id": "6", "zh": "独自", "icon": "🧍", "vi": "Một mình"}], "quizQuestions": [{"icon": "🏡", "qZh": "年轻时他离开了 ___，去台湾生活。", "qPy": "Niánqīng shí tā líkāi le ___, qù Táiwān shēnghuó.", "qVi": "Thời trẻ ông rời xa ___ để sang Đài Loan sống.", "opts": ["故乡 (gùxiāng)", "照片 (zhàopiàn)", "阳台 (yángtái)", "口音 (kǒuyīn)"], "ans": 0}, {"icon": "🥹", "qZh": "见到多年未见的亲人，他 ___ 得说不出话来。", "qPy": "Jiàndào duōnián wèi jiàn de qīnrén, tā ___ de shuō bu chū huà lái.", "qVi": "Gặp lại người thân bao năm xa cách, ông ___ đến mức không nói nên lời.", "opts": ["独自 (dúzì)", "激动 (jīdòng)", "保留 (bǎoliú)", "温暖 (wēnnuǎn)"], "ans": 1}, {"icon": "💭", "qZh": "每逢春节，他都会默默地 ___ 远方的亲人。", "qPy": "Měi féng Chūnjié, tā dōu huì mòmò de ___ yuǎnfāng de qīnrén.", "qVi": "Mỗi dịp Tết, ông đều lặng lẽ ___ người thân phương xa.", "opts": ["纪念 (jìniàn)", "探亲 (tànqīn)", "思念 (sīniàn)", "离开 (líkāi)"], "ans": 2}], "exercisesHtml": "<div class=\"card\"><h3 style=\"color:#dc2626; margin-bottom:10px;\">一、阅读理解练习 (Bài tập đọc hiểu · Có Pinyin & dịch nghĩa)</h3>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">1. 这位老兵在台湾生活几十年后，口音完全变了。</div>\n              <div class=\"py\">Zhè wèi lǎobīng zài Táiwān shēnghuó jǐshí nián hòu, kǒuyīn wánquán biàn le.</div>\n              <div class=\"vi\">Sau mấy chục năm sống ở Đài Loan, giọng nói của cựu binh hoàn toàn thay đổi.</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: × (Vẫn giữ giọng quê đậm đặc — 依然保留着浓重的家乡口音)</strong></div>\n            </div>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">2. 一张旧照片是老人最珍贵的纪念。</div>\n              <div class=\"py\">Yì zhāng jiù zhàopiàn shì lǎorén zuì zhēnguì de jìniàn.</div>\n              <div class=\"vi\">Một tấm ảnh cũ là kỷ vật quý giá nhất của ông lão.</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: √</strong></div>\n            </div>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">3. 两岸开放探亲后，老人回家见到弟妹时心情怎么样？</div>\n              <div class=\"py\">Liǎng'àn kāifàng tànqīn hòu, lǎorén huíjiā jiàndào dìmèi shí xīnqíng zěnmeyàng?</div>\n              <div class=\"vi\">Sau khi mở cửa thăm thân, tâm trạng ông lão khi gặp các em thế nào?</div>\n              <div class=\"zh\" style=\"margin-top:4px; color:#334155;\">A. 很平静 | B. 很激动 | C. 很生气 | D. 很害怕</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: B. 很激动</strong></div>\n            </div><button class=\"toggle-btn\" style=\"margin-top:10px;\" onclick=\"this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))\">Hiện / Ẩn đáp án</button></div>"},
+    'b5-a1': {"badges": ["第5课 · 文章一", "细读 · Đọc kỹ", "HSK 4–6"], "titleZh": "阅读与思考", "titlePy": "Yuèdú yǔ sīkǎo", "titleVi": "Đọc sách và suy ngẫm", "paragraphs": [{"num": "Đoạn 1", "zh": "很多学生喜欢<span class=\"nw\">背诵</span>书本上的知识，却很少花时间去<span class=\"nw\">思考</span>。其实，阅读如果不结合思考，就像吃了饭却没有<span class=\"nw\">消化</span>一样。", "py": "Hěn duō xuésheng xǐhuan bèisòng shūběn shàng de zhīshi, què hěn shǎo huā shíjiān qù sīkǎo. Qíshí, yuèdú rúguǒ bù jiéhé sīkǎo, jiù xiàng chī le fàn què méiyǒu xiāohuà yíyàng.", "vi": "Rất nhiều học sinh thích học thuộc lòng kiến thức trong sách vở, nhưng lại ít dành thời gian để suy ngẫm. Thực ra, đọc sách mà không kết hợp suy nghĩ thì giống như ăn cơm rồi mà không tiêu hóa được vậy."}, {"num": "Đoạn 2", "zh": "一位父亲曾经告诉儿子：遇到问题时，先不要急着问别人<span class=\"nw\">答案</span>，要自己<span class=\"nw\">独立</span>寻找<span class=\"nw\">线索</span>。这样得到的结论，记忆才会深刻。", "py": "Yí wèi fùqīn céngjīng gàosu érzi: yùdào wèntí shí, xiān bú yào jí zhe wèn biérén dá'àn, yào zìjǐ dúlì xúnzhǎo xiànsuǒ. Zhèyàng dédào de jiélùn, jìyì cái huì shēnkè.", "vi": "Một người cha từng dặn con trai: khi gặp vấn đề, trước tiên đừng vội hỏi đáp án người khác, hãy tự mình độc lập tìm manh mối. Kết luận có được theo cách đó mới ghi nhớ sâu sắc."}, {"num": "Đoạn 3", "zh": "孔子说过“<span class=\"nw\">学而不思则罔</span>”。在信息爆炸的今天，学会提出疑问、<span class=\"nw\">分析</span>观点，比单纯记住数字更加重要。", "py": "Kǒngzǐ shuōguo “xué ér bù sī zé wǎng”. Zài xìnxī bàozhà de jīntiān, xuéhuì tíchū yíwèn, fēnxī guāndiǎn, bǐ dānchún jìzhù shùzì gèngjiā zhòngyào.", "vi": "Khổng Tử từng nói “Học mà không suy nghĩ thì mơ hồ”. Trong thời đại bùng nổ thông tin ngày nay, học cách đặt câu hỏi và phân tích quan điểm còn quan trọng hơn việc đơn thuần ghi nhớ con số."}], "vocabList": [{"w": "背诵", "py": "bèisòng", "vi": "Học thuộc lòng", "lvl": "HSK 5", "icon": "📖", "exZh": "很多学生喜欢<span class=\"nw\">背诵</span>知识。", "exPy": "Hěn duō xuésheng xǐhuan bèisòng zhīshi.", "exVi": "Nhiều học sinh thích học thuộc kiến thức."}, {"w": "思考", "py": "sīkǎo", "vi": "Suy ngẫm, tư duy", "lvl": "HSK 5", "icon": "🤔", "exZh": "阅读一定要结合<span class=\"nw\">思考</span>。", "exPy": "Yuèdú yídìng yào jiéhé sīkǎo.", "exVi": "Đọc sách nhất định phải kết hợp suy ngẫm."}, {"w": "消化", "py": "xiāohuà", "vi": "Tiêu hóa, tiếp thu", "lvl": "HSK 5", "icon": "🍎", "exZh": "就像吃了饭没有<span class=\"nw\">消化</span>。", "exPy": "Jiù xiàng chī le fàn méiyǒu xiāohuà.", "exVi": "Giống như ăn cơm mà không tiêu hóa."}, {"w": "独立", "py": "dúlì", "vi": "Độc lập, tự chủ", "lvl": "HSK 5", "icon": "🦅", "exZh": "要自己<span class=\"nw\">独立</span>寻找答案。", "exPy": "Yào zìjǐ dúlì xúnzhǎo dá'àn.", "exVi": "Phải tự mình độc lập tìm đáp án."}, {"w": "线索", "py": "xiànsuǒ", "vi": "Manh mối", "lvl": "HSK 6+", "icon": "🔎", "exZh": "学会自己寻找<span class=\"nw\">线索</span>。", "exPy": "Xuéhuì zìjǐ xúnzhǎo xiànsuǒ.", "exVi": "Học cách tự mình tìm manh mối."}, {"w": "分析", "py": "fēnxī", "vi": "Phân tích", "lvl": "HSK 5", "icon": "📊", "exZh": "学会<span class=\"nw\">分析</span>不同的观点。", "exPy": "Xuéhuì fēnxī bùtóng de guāndiǎn.", "exVi": "Học cách phân tích các quan điểm khác nhau."}], "grammarList": [{"title": "1. A 如果不 B，就像……一样", "desc": "Dùng hình ảnh ví von để nhấn mạnh hệ quả khi thiếu một điều kiện.", "exZh": "阅读<span class=\"gp-key\">如果不</span>结合思考，<span class=\"gp-key\">就像</span>吃饭没有消化<span class=\"gp-key\">一样</span>。", "exPy": "Yuèdú rúguǒ bù jiéhé sīkǎo, jiù xiàng chīfàn méiyǒu xiāohuà yíyàng.", "exVi": "Đọc mà không suy nghĩ giống như ăn không tiêu."}, {"title": "2. A 比 B 更加 + Tính từ", "desc": "Cấu trúc so sánh nhấn mạnh mức độ vượt trội.", "exZh": "提出疑问<span class=\"gp-key\">比</span>记住数字<span class=\"gp-key\">更加</span>重要。", "exPy": "Tíchū yíwèn bǐ jìzhù shùzì gèngjiā zhòngyào.", "exVi": "Đặt câu hỏi quan trọng hơn nhiều so với nhớ con số."}], "matchPairs": [{"id": "1", "zh": "背诵", "icon": "📖", "vi": "Học thuộc lòng"}, {"id": "2", "zh": "思考", "icon": "🤔", "vi": "Suy ngẫm"}, {"id": "3", "zh": "消化", "icon": "🍎", "vi": "Tiêu hóa"}, {"id": "4", "zh": "独立", "icon": "🦅", "vi": "Độc lập"}, {"id": "5", "zh": "线索", "icon": "🔎", "vi": "Manh mối"}, {"id": "6", "zh": "分析", "icon": "📊", "vi": "Phân tích"}], "quizQuestions": [{"icon": "🤔", "qZh": "阅读如果不结合 ___，就很难真正理解。", "qPy": "Yuèdú rúguǒ bù jiéhé ___, jiù hěn nán zhēnzhèng lǐjiě.", "qVi": "Đọc sách nếu không kết hợp ___ thì khó hiểu thực sự.", "opts": ["思考 (sīkǎo)", "数字 (shùzì)", "饭菜 (fàncài)", "信息 (xìnxī)"], "ans": 0}, {"icon": "📊", "qZh": "学会 ___ 观点比单纯记住答案更重要。", "qPy": "Xuéhuì ___ guāndiǎn bǐ dānchún jìzhù dá'àn gèng zhòngyào.", "qVi": "Học cách ___ quan điểm quan trọng hơn chỉ nhớ đáp án.", "opts": ["消化 (xiāohuà)", "分析 (fēnxī)", "背诵 (bèisòng)", "寻找 (xúnzhǎo)"], "ans": 1}, {"icon": "🦅", "qZh": "遇到问题时要学会 ___ 思考。", "qPy": "Yùdào wèntí shí yào xuéhuì ___ sīkǎo.", "qVi": "Khi gặp vấn đề cần học cách suy nghĩ ___.", "opts": ["独立 (dúlì)", "单纯 (dānchún)", "深刻 (shēnkè)", "着急 (zháojí)"], "ans": 0}], "exercisesHtml": "<div class=\"card\"><h3 style=\"color:#dc2626; margin-bottom:10px;\">一、阅读理解练习 (Bài tập đọc hiểu · Có Pinyin & dịch nghĩa)</h3>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">1. 作者认为只要背诵好书本上的知识就够了。</div>\n              <div class=\"py\">Zuòzhě rènwéi zhǐyào bèisòng hǎo shūběn shàng de zhīshi jiù gòu le.</div>\n              <div class=\"vi\">Tác giả cho rằng chỉ cần học thuộc lòng kiến thức sách vở là đủ.</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: × (Cần kết hợp suy ngẫm — 结合思考)</strong></div>\n            </div>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">2. 文章中“学而不思则罔”是谁说的话？</div>\n              <div class=\"py\">Wénzhāng zhōng “xué ér bù sī zé wǎng” shì shéi shuō de huà?</div>\n              <div class=\"vi\">Trong bài, câu “Học mà không suy nghĩ thì mơ hồ” là lời của ai?</div>\n              <div class=\"zh\" style=\"margin-top:4px; color:#334155;\">A. 孟子 | B. 孔子 | C. 老子 | D. 庄子</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: B. 孔子</strong></div>\n            </div><button class=\"toggle-btn\" style=\"margin-top:10px;\" onclick=\"this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))\">Hiện / Ẩn đáp án</button></div>"},
+    'b6-a1': {"badges": ["第6课 · 文章一", "细读 · Đọc kỹ", "HSK 4–6"], "titleZh": "从大到小——中国人的思维方式", "titlePy": "Cóng dà dào xiǎo —— Zhōngguórén de sīwéi fāngshì", "titleVi": "Từ lớn đến nhỏ — cách tư duy của người Trung Quốc", "paragraphs": [{"num": "Đoạn 1", "zh": "我们平常说时间的时候，中国人习惯从<span class=\"nw\">年</span>说起，然后是月、日、小时、分钟；而很多西方人正好<span class=\"nw\">相反</span>，从日说起，最后才说年。", "py": "Wǒmen píngcháng shuō shíjiān de shíhou, Zhōngguórén xíguàn cóng nián shuōqǐ, ránhòu shì yuè, rì, xiǎoshí, fēnzhōng; ér hěn duō Xīfāngrén zhènghǎo xiāngfǎn, cóng rì shuōqǐ, zuìhòu cái shuō nián.", "vi": "Khi nói về thời gian, người Trung Quốc quen nói từ năm trước rồi đến tháng, ngày, giờ, phút; còn nhiều người phương Tây thì ngược lại, nói từ ngày trước rồi cuối cùng mới nói năm."}, {"num": "Đoạn 2", "zh": "写<span class=\"nw\">地址</span>和介绍<span class=\"nw\">姓名</span>也是一样。中国人在信封上先写国家、省份、城市，最后写收信人的姓名，把姓放在名的前面，体现了<span class=\"nw\">整体</span>先于<span class=\"nw\">局部</span>的观念。", "py": "Xiě dìzhǐ hé jièshào xìngmíng yě shì yíyàng. Zhōngguórén zài xìnfēng shàng xiān xiě guójiā, shěngfèn, chéngshì, zuìhòu xiě shōuxìnrén de xìngmíng, bǎ xìng fàng zài míng de qiánmiàn, tǐxiàn le zhěngtǐ xiānyú júbù de guānniàn.", "vi": "Viết địa chỉ và giới thiệu họ tên cũng vậy. Người Trung Quốc trên phong bì viết quốc gia, tỉnh, thành phố trước rồi cuối cùng mới viết tên người nhận, đặt họ trước tên, thể hiện quan niệm tổng thể đi trước cục bộ."}, {"num": "Đoạn 3", "zh": "这种从大到小的<span class=\"nw\">顺序</span>，反映了中国人重视家庭、集体与<span class=\"nw\">和谐</span>的<span class=\"nw\">思维</span>习惯。", "py": "Zhè zhǒng cóng dà dào xiǎo de shùnxù, fǎnyìng le Zhōngguórén zhòngshì jiātíng, jítǐ yǔ héxié de sīwéi xíguàn.", "vi": "Trình tự từ lớn đến nhỏ này phản ánh thói quen tư duy coi trọng gia đình, tập thể và sự hài hòa của người Trung Quốc."}], "vocabList": [{"w": "相反", "py": "xiāngfǎn", "vi": "Trái lại, ngược lại", "lvl": "HSK 4", "icon": "↔️", "exZh": "很多西方人正好<span class=\"nw\">相反</span>。", "exPy": "Hěn duō Xīfāngrén zhènghǎo xiāngfǎn.", "exVi": "Nhiều người phương Tây hoàn toàn ngược lại."}, {"w": "地址", "py": "dìzhǐ", "vi": "Địa chỉ", "lvl": "HSK 4", "icon": "📍", "exZh": "写<span class=\"nw\">地址</span>的顺序不一样。", "exPy": "Xiě dìzhǐ de shùnxù bù yíyàng.", "exVi": "Thứ tự viết địa chỉ không giống nhau."}, {"w": "顺序", "py": "shùnxù", "vi": "Trình tự, thứ tự", "lvl": "HSK 4", "icon": "🔢", "exZh": "从大到小的<span class=\"nw\">顺序</span>。", "exPy": "Cóng dà dào xiǎo de shùnxù.", "exVi": "Thứ tự từ lớn đến nhỏ."}, {"w": "整体", "py": "zhěngtǐ", "vi": "Tổng thể", "lvl": "HSK 5", "icon": "🌍", "exZh": "体现了<span class=\"nw\">整体</span>先于局部。", "exPy": "Tǐxiàn le zhěngtǐ xiānyú júbù.", "exVi": "Thể hiện tổng thể đi trước cục bộ."}, {"w": "思维", "py": "sīwéi", "vi": "Tư duy", "lvl": "HSK 5", "icon": "🧠", "exZh": "中国人的<span class=\"nw\">思维</span>方式。", "exPy": "Zhōngguórén de sīwéi fāngshì.", "exVi": "Cách tư duy của người Trung Quốc."}, {"w": "和谐", "py": "héxié", "vi": "Hài hòa", "lvl": "HSK 6+", "icon": "☯️", "exZh": "重视集体与<span class=\"nw\">和谐</span>。", "exPy": "Zhòngshì jítǐ yǔ héxié.", "exVi": "Coi trọng tập thể và sự hài hòa."}], "grammarList": [{"title": "1. 先……，然后……，最后……", "desc": "Diễn tả trình tự thời gian hoặc thao tác rõ ràng.", "exZh": "中国人在信封上<span class=\"gp-key\">先</span>写国家，<span class=\"gp-key\">然后</span>写城市，<span class=\"gp-key\">最后</span>写姓名。", "exPy": "Zhōngguórén zài xìnfēng shàng xiān xiě guójiā, ránhòu xiě chéngshì, zuìhòu xiě xìngmíng.", "exVi": "Người Trung Quốc viết quốc gia trước, sau đó thành phố, cuối cùng là họ tên."}], "matchPairs": [{"id": "1", "zh": "相反", "icon": "↔️", "vi": "Ngược lại"}, {"id": "2", "zh": "地址", "icon": "📍", "vi": "Địa chỉ"}, {"id": "3", "zh": "顺序", "icon": "🔢", "vi": "Trình tự"}, {"id": "4", "zh": "整体", "icon": "🌍", "vi": "Tổng thể"}, {"id": "5", "zh": "思维", "icon": "🧠", "vi": "Tư duy"}, {"id": "6", "zh": "和谐", "icon": "☯️", "vi": "Hài hòa"}], "quizQuestions": [{"icon": "📍", "qZh": "中国人在信封上写 ___ 时，先写国家。", "qPy": "Zhōngguórén zài xìnfēng shàng xiě ___ shí, xiān xiě guójiā.", "qVi": "Người Trung Quốc khi viết ___ trên phong bì sẽ viết quốc gia trước.", "opts": ["地址 (dìzhǐ)", "时间 (shíjiān)", "和谐 (héxié)", "顺序 (shùnxù)"], "ans": 0}, {"icon": "↔️", "qZh": "中国人从大到小，西方人正好 ___。", "qPy": "Zhōngguórén cóng dà dào xiǎo, Xīfāngrén zhènghǎo ___.", "qVi": "Người Trung Quốc từ lớn đến nhỏ, người phương Tây hoàn toàn ___.", "opts": ["整体 (zhěngtǐ)", "相反 (xiāngfǎn)", "和谐 (héxié)", "习惯 (xíguàn)"], "ans": 1}, {"icon": "☯️", "qZh": "这体现了重视家庭与 ___ 的观念。", "qPy": "Zhè tǐxiàn le zhòngshì jiātíng yǔ ___ de guānniàn.", "qVi": "Điều này thể hiện quan niệm coi trọng gia đình và sự ___.", "opts": ["和谐 (héxié)", "地址 (dìzhǐ)", "分钟 (fēnzhōng)", "姓名 (xìngmíng)"], "ans": 0}], "exercisesHtml": "<div class=\"card\"><h3 style=\"color:#dc2626; margin-bottom:10px;\">一、阅读理解练习 (Bài tập đọc hiểu · Có Pinyin & dịch nghĩa)</h3>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">1. 中国人写姓名时，把名放在姓的前面。</div>\n              <div class=\"py\">Zhōngguórén xiě xìngmíng shí, bǎ míng fàng zài xìng de qiánmiàn.</div>\n              <div class=\"vi\">Người Trung Quốc khi viết họ tên thì đặt tên trước họ.</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: × (Đặt họ trước tên — 把姓放在名的前面)</strong></div>\n            </div>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">2. 中国人习惯怎样说时间？</div>\n              <div class=\"py\">Zhōngguórén xíguàn zěnyàng shuō shíjiān?</div>\n              <div class=\"vi\">Người Trung Quốc quen nói thời gian như thế nào?</div>\n              <div class=\"zh\" style=\"margin-top:4px; color:#334155;\">A. 从小到大 | B. 从大到小 | C. 从日到年 | D. 随便说</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: B. 从大到小</strong></div>\n            </div><button class=\"toggle-btn\" style=\"margin-top:10px;\" onclick=\"this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))\">Hiện / Ẩn đáp án</button></div>"},
+    'b7-a1': {"badges": ["第7课 · 文章一", "细读 · Đọc kỹ", "HSK 4–6"], "titleZh": "我的黄色书籍", "titlePy": "Wǒ de huángsè shūjí", "titleVi": "Những cuốn sách màu vàng của tôi", "paragraphs": [{"num": "Đoạn 1", "zh": "我家的<span class=\"nw\">书架</span>上整齐地摆着一排封面发黄的旧书。很多人看到“黄色书籍”会感到<span class=\"nw\">惊讶</span>，其实它们只是因为年代<span class=\"nw\">久远</span>，纸张自然变黄了。", "py": "Wǒjiā de shūjià shàng zhěngqí de bǎi zhe yì pái fēngmiàn fāhuáng de jiùshū. Hěn duō rén kàndào “huángsè shūjí” huì gǎndào jīngyà, qíshí tāmen zhǐshì yīnwèi niándài jiǔyuǎn, zhǐzhāng zìrán biànhuáng le.", "vi": "Trên giá sách nhà tôi xếp ngay ngắn một hàng sách cũ bìa đã ngả vàng. Nhiều người thấy cụm từ “sách màu vàng” sẽ ngạc nhiên, thực ra chúng chỉ vì trải qua nhiều năm tháng nên giấy tự nhiên ố vàng."}, {"num": "Đoạn 2", "zh": "这些书是父亲年轻时<span class=\"nw\">收藏</span>的文学<span class=\"nw\">经典</span>，每一页都写满了认真的<span class=\"nw\">笔记</span>。翻开它们，仿佛能闻到淡淡的墨香和岁月的气息。", "py": "Zhèxiē shū shì fùqīn niánqīng shí shōucáng de wénxué jīngdiǎn, měi yí yè dōu xiěmǎn le rènzhēn de bǐjì. Fānkāi tāmen, fǎngfú néng wéndào dàndàn de mòxiāng hé suìyuè de qìxī.", "vi": "Những cuốn sách này là tác phẩm văn học kinh điển cha tôi sưu tầm thời trẻ, trang nào cũng đầy những dòng ghi chú cẩn thận. Mở chúng ra, dường như có thể ngửi thấy mùi mực thoang thoảng và hơi thở của năm tháng."}, {"num": "Đoạn 3", "zh": "虽然电子书越来越<span class=\"nw\">方便</span>，但我依然舍不得扔掉这些旧书，因为它们记录了两代人的阅读记忆。", "py": "Suīrán diànzǐshū yuèláiyuè fāngbiàn, dàn wǒ yīrán shěbudé rēngdiào zhèxiē jiùshū, yīnwèi tāmen jìlù le liǎng dài rén de yuèdú jìyì.", "vi": "Tuy sách điện tử ngày càng tiện lợi, nhưng tôi vẫn không nỡ vứt bỏ những cuốn sách cũ này, vì chúng ghi lại ký ức đọc sách của hai thế hệ."}], "vocabList": [{"w": "书架", "py": "shūjià", "vi": "Giá sách, kệ sách", "lvl": "HSK 4", "icon": "📚", "exZh": "<span class=\"nw\">书架</span>上摆着一排旧书。", "exPy": "Shūjià shàng bǎi zhe yì pái jiùshū.", "exVi": "Trên giá sách xếp một hàng sách cũ."}, {"w": "惊讶", "py": "jīngyà", "vi": "Ngạc nhiên, kinh ngạc", "lvl": "HSK 5", "icon": "😲", "exZh": "很多人看到会感到<span class=\"nw\">惊讶</span>。", "exPy": "Hěn duō rén kàndào huì gǎndào jīngyà.", "exVi": "Nhiều người thấy sẽ cảm thấy ngạc nhiên."}, {"w": "收藏", "py": "shōucáng", "vi": "Sưu tầm, cất giữ", "lvl": "HSK 5", "icon": "🏺", "exZh": "这些书是父亲<span class=\"nw\">收藏</span>的。", "exPy": "Zhèxiē shū shì fùqīn shōucáng de.", "exVi": "Những cuốn sách này do cha tôi sưu tầm."}, {"w": "经典", "py": "jīngdiǎn", "vi": "Kinh điển", "lvl": "HSK 5", "icon": "🏅", "exZh": "文学<span class=\"nw\">经典</span>值得反复阅读。", "exPy": "Wénxué jīngdiǎn zhídé fǎnfù yuèdú.", "exVi": "Tác phẩm kinh điển đáng đọc đi đọc lại."}, {"w": "笔记", "py": "bǐjì", "vi": "Ghi chép, ghi chú", "lvl": "HSK 4", "icon": "📝", "exZh": "每一页都写满了<span class=\"nw\">笔记</span>。", "exPy": "Měi yí yè dōu xiěmǎn le bǐjì.", "exVi": "Mỗi trang đều viết đầy ghi chú."}, {"w": "舍不得", "py": "shěbudé", "vi": "Không nỡ, tiếc", "lvl": "HSK 5", "icon": "💝", "exZh": "我依然<span class=\"nw\">舍不得</span>扔掉它们。", "exPy": "Wǒ yīrán shěbudé rēngdiào tāmen.", "exVi": "Tôi vẫn không nỡ vứt bỏ chúng."}], "grammarList": [{"title": "1. 虽然……，但依然……", "desc": "Nhấn mạnh sự giữ vững quan điểm/hành động bất chấp thay đổi.", "exZh": "<span class=\"gp-key\">虽然</span>电子书很方便，<span class=\"gp-key\">但</span>我<span class=\"gp-key\">依然</span>喜欢纸质书。", "exPy": "Suīrán diànzǐshū hěn fāngbiàn, dàn wǒ yīrán xǐhuan zhǐzhìshū.", "exVi": "Tuy sách điện tử tiện lợi, nhưng tôi vẫn thích sách giấy."}], "matchPairs": [{"id": "1", "zh": "书架", "icon": "📚", "vi": "Giá sách"}, {"id": "2", "zh": "惊讶", "icon": "😲", "vi": "Ngạc nhiên"}, {"id": "3", "zh": "收藏", "icon": "🏺", "vi": "Sưu tầm"}, {"id": "4", "zh": "经典", "icon": "🏅", "vi": "Kinh điển"}, {"id": "5", "zh": "笔记", "icon": "📝", "vi": "Ghi chú"}, {"id": "6", "zh": "舍不得", "icon": "💝", "vi": "Không nỡ"}], "quizQuestions": [{"icon": "📚", "qZh": "旧书整齐地摆在 ___ 上。", "qPy": "Jiùshū zhěngqí de bǎi zài ___ shàng.", "qVi": "Sách cũ xếp ngay ngắn trên ___.", "opts": ["书架 (shūjià)", "笔记 (bǐjì)", "阳台 (yángtái)", "封面 (fēngmiàn)"], "ans": 0}, {"icon": "📝", "qZh": "父亲在书上写满了认真的 ___。", "qPy": "Fùqīn zài shū shàng xiěmǎn le rènzhēn de ___.", "qVi": "Cha tôi viết đầy ___ cẩn thận trên sách.", "opts": ["经典 (jīngdiǎn)", "笔记 (bǐjì)", "气息 (qìxī)", "收藏 (shōucáng)"], "ans": 1}, {"icon": "💝", "qZh": "这些书记录了回忆，我 ___ 扔掉。", "qPy": "Zhèxiē shū jìlù le huíyì, wǒ ___ rēngdiào.", "qVi": "Những cuốn sách ghi lại kỷ niệm, tôi ___ vứt bỏ.", "opts": ["舍不得 (shěbudé)", "惊讶 (jīngyà)", "方便 (fāngbiàn)", "久远 (jiǔyuǎn)"], "ans": 0}], "exercisesHtml": "<div class=\"card\"><h3 style=\"color:#dc2626; margin-bottom:10px;\">一、阅读理解练习 (Bài tập đọc hiểu · Có Pinyin & dịch nghĩa)</h3>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">1. 书变成黄色是因为纸张年代久远。</div>\n              <div class=\"py\">Shū biànchéng huángsè shì yīnwèi zhǐzhāng niándài jiǔyuǎn.</div>\n              <div class=\"vi\">Sách chuyển sang màu vàng là vì giấy đã cũ qua nhiều năm.</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: √</strong></div>\n            </div>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">2. 这些书是谁年轻时收藏的？</div>\n              <div class=\"py\">Zhèxiē shū shì shéi niánqīng shí shōucáng de?</div>\n              <div class=\"vi\">Những cuốn sách này do ai sưu tầm thời trẻ?</div>\n              <div class=\"zh\" style=\"margin-top:4px; color:#334155;\">A. 朋友 | B. 老师 | C. 父亲 | D. 同学</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: C. 父亲</strong></div>\n            </div><button class=\"toggle-btn\" style=\"margin-top:10px;\" onclick=\"this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))\">Hiện / Ẩn đáp án</button></div>"},
+    'b8-a1': {"badges": ["第8课 · 文章一", "细读 · Đọc kỹ", "HSK 4–6"], "titleZh": "读《我们家的猫》", "titlePy": "Dú “Wǒmenjiā de māo”", "titleVi": "Đọc “Con mèo nhà chúng tôi”", "paragraphs": [{"num": "Đoạn 1", "zh": "我家的花猫<span class=\"nw\">性格</span>十分有趣：有时候它非常<span class=\"nw\">温柔</span>，会跳到你腿上呼噜呼噜地打盹；有时候却又很<span class=\"nw\">调皮</span>，追着毛线团满屋子乱跑。", "py": "Wǒjiā de huāmāo xìnggé shífēn yǒuqù: yǒushíhou tā fēicháng wēnróu, huì tiào dào nǐ tuǐ shàng hūlū hūlū de dǎdǔn; yǒushíhou què yòu hěn tiáopí, zhuī zhe máoxiàntuán mǎn wūzi luàn pǎo.", "vi": "Con mèo tam thể nhà tôi tính tình rất thú vị: có lúc nó vô cùng dịu dàng, nhảy lên đùi bạn kêu gừ gừ ngủ gật; có lúc lại rất nghịch ngợm, đuổi theo cuộn len chạy khắp nhà."}, {"num": "Đoạn 2", "zh": "早晨，阳光照进<span class=\"nw\">客厅</span>，小猫总喜欢在窗台边<span class=\"nw\">伸懒腰</span>，眯着眼睛<span class=\"nw\">享受</span>温暖的日光浴。它那可爱的<span class=\"nw\">模样</span>常常逗得全家人哈哈大笑。", "py": "Zǎochén, yángguāng zhào jìn kètīng, xiǎomāo zǒng xǐhuan zài chuāngtái biān shēn lǎnyāo, mī zhe yǎnjing xiǎngshòu wēnnuǎn de rìguāngyù. Tā nà kě'ài de múyàng chángcháng dòu de quánjiā rén hāhā dàxiào.", "vi": "Buổi sáng, ánh nắng chiếu vào phòng khách, chú mèo nhỏ luôn thích vươn vai bên bệ cửa sổ, nheo mắt tận hưởng ánh nắng ấm áp. Dáng vẻ đáng yêu của nó thường khiến cả nhà cười vang."}, {"num": "Đoạn 3", "zh": "有了这只猫，我们的生活变得更加<span class=\"nw\">丰富</span>和温馨，它早已成为家里不可缺少的一员。", "py": "Yǒu le zhè zhī māo, wǒmen de shēnghuó biàn de gèngjiā fēngfù hé wēnxīn, tā zǎoyǐ chéngwéi jiāli bùkě quēshǎo de yì yuán.", "vi": "Có chú mèo này, cuộc sống của chúng tôi trở nên phong phú và ấm áp hơn; nó từ lâu đã trở thành thành viên không thể thiếu trong gia đình."}], "vocabList": [{"w": "性格", "py": "xìnggé", "vi": "Tính cách", "lvl": "HSK 4", "icon": "🎭", "exZh": "花猫的<span class=\"nw\">性格</span>十分有趣。", "exPy": "Huāmāo de xìnggé shífēn yǒuqù.", "exVi": "Tính cách của mèo tam thể rất thú vị."}, {"w": "温柔", "py": "wēnróu", "vi": "Dịu dàng, hiền lành", "lvl": "HSK 5", "icon": "🌸", "exZh": "有时候它非常<span class=\"nw\">温柔</span>。", "exPy": "Yǒushíhou tā fēicháng wēnróu.", "exVi": "Có lúc nó rất dịu dàng."}, {"w": "调皮", "py": "tiáopí", "vi": "Nghịch ngợm, tinh nghịch", "lvl": "HSK 5", "icon": "😹", "exZh": "小猫有时候很<span class=\"nw\">调皮</span>。", "exPy": "Xiǎomāo yǒushíhou hěn tiáopí.", "exVi": "Mèo nhỏ đôi khi rất nghịch ngợm."}, {"w": "享受", "py": "xiǎngshòu", "vi": "Tận hưởng", "lvl": "HSK 5", "icon": "☀️", "exZh": "它眯着眼<span class=\"nw\">享受</span>阳光。", "exPy": "Tā mī zhe yǎn xiǎngshòu yángguāng.", "exVi": "Nó nheo mắt tận hưởng ánh nắng."}, {"w": "模样", "py": "múyàng", "vi": "Dáng vẻ, diện mạo", "lvl": "HSK 6+", "icon": "🐱", "exZh": "它可爱的<span class=\"nw\">模样</span>逗笑大家。", "exPy": "Tā kě'ài de múyàng dòuxiào dàjiā.", "exVi": "Dáng vẻ đáng yêu của nó khiến mọi người bật cười."}, {"w": "丰富", "py": "fēngfù", "vi": "Phong phú", "lvl": "HSK 4", "icon": "🌈", "exZh": "生活变得更加<span class=\"nw\">丰富</span>。", "exPy": "Shēnghuó biàn de gèngjiā fēngfù.", "exVi": "Cuộc sống trở nên phong phú hơn."}], "grammarList": [{"title": "1. 有时候……；有时候却……", "desc": "Miêu tả hai biểu hiện trái ngược ở các thời điểm khác nhau.", "exZh": "<span class=\"gp-key\">有时候</span>很温柔，<span class=\"gp-key\">有时候却</span>很调皮。", "exPy": "Yǒushíhou hěn wēnróu, yǒushíhou què hěn tiáopí.", "exVi": "Có lúc rất dịu dàng, nhưng có lúc lại rất nghịch ngợm."}], "matchPairs": [{"id": "1", "zh": "性格", "icon": "🎭", "vi": "Tính cách"}, {"id": "2", "zh": "温柔", "icon": "🌸", "vi": "Dịu dàng"}, {"id": "3", "zh": "调皮", "icon": "😹", "vi": "Nghịch ngợm"}, {"id": "4", "zh": "享受", "icon": "☀️", "vi": "Tận hưởng"}, {"id": "5", "zh": "模样", "icon": "🐱", "vi": "Dáng vẻ"}, {"id": "6", "zh": "丰富", "icon": "🌈", "vi": "Phong phú"}], "quizQuestions": [{"icon": "😹", "qZh": "它追着毛线团满屋子乱跑，真 ___！", "qPy": "Tā zhuī zhe máoxiàntuán mǎn wūzi luàn pǎo, zhēn ___!", "qVi": "Nó đuổi theo cuộn len chạy khắp phòng, thật ___!", "opts": ["调皮 (tiáopí)", "温柔 (wēnróu)", "严肃 (yánsù)", "安静 (ānjìng)"], "ans": 0}, {"icon": "☀️", "qZh": "小猫在窗台边 ___ 温暖的阳光。", "qPy": "Xiǎomāo zài chuāngtái biān ___ wēnnuǎn de yángguāng.", "qVi": "Mèo nhỏ bên bệ cửa sổ ___ ánh nắng ấm áp.", "opts": ["性格 (xìnggé)", "享受 (xiǎngshòu)", "模样 (múyàng)", "丰富 (fēngfù)"], "ans": 1}, {"icon": "🐱", "qZh": "它可爱的 ___ 逗得全家人大笑。", "qPy": "Tā kě'ài de ___ dòu de quánjiā rén dàxiào.", "qVi": "___ đáng yêu của nó khiến cả nhà cười lớn.", "opts": ["模样 (múyàng)", "客厅 (kètīng)", "阳光 (yángguāng)", "生活 (shēnghuó)"], "ans": 0}], "exercisesHtml": "<div class=\"card\"><h3 style=\"color:#dc2626; margin-bottom:10px;\">一、阅读理解练习 (Bài tập đọc hiểu · Có Pinyin & dịch nghĩa)</h3>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">1. 作者家的猫性格只有温柔，从不调皮。</div>\n              <div class=\"py\">Zuòzhě jiā de māo xìnggé zhǐyǒu wēnróu, cóng bù tiáopí.</div>\n              <div class=\"vi\">Mèo nhà tác giả chỉ dịu dàng, không bao giờ nghịch ngợm.</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: × (Có lúc dịu dàng, có lúc nghịch ngợm)</strong></div>\n            </div>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">2. 早晨小猫喜欢在哪里晒太阳？</div>\n              <div class=\"py\">Zǎochén xiǎomāo xǐhuan zài nǎli shài tàiyáng?</div>\n              <div class=\"vi\">Buổi sáng mèo nhỏ thích phơi nắng ở đâu?</div>\n              <div class=\"zh\" style=\"margin-top:4px; color:#334155;\">A. 阳台外面 | B. 窗台边 | C. 厨房里 | D. 门外</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: B. 窗台边</strong></div>\n            </div><button class=\"toggle-btn\" style=\"margin-top:10px;\" onclick=\"this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))\">Hiện / Ẩn đáp án</button></div>"},
+    'b9-a1': {"badges": ["第9课 · 文章一", "细读 · Đọc kỹ", "HSK 4–6"], "titleZh": "秀水街“秀”给你看", "titlePy": "Xiùshuǐjiē “xiù” gěi nǐ kàn", "titleVi": "Phố Tú Thủy “trình diễn” cho bạn xem", "paragraphs": [{"num": "Đoạn 1", "zh": "来到北京旅游的外国<span class=\"nw\">游客</span>，很多都会专门去秀水街逛一逛。这里的<span class=\"nw\">商品</span>种类繁多，从丝绸服装到传统<span class=\"nw\">工艺品</span>应有尽有。", "py": "Láidào Běijīng lǚyóu de wàiguó yóukè, hěn duō dōu huì zhuānmén qù Xiùshuǐjiē guàng yí guàng. Zhèlǐ de shāngpǐn zhǒnglèi fánduō, cóng sīchóu fúzhuāng dào chuántǒng gōngyìpǐn yīngyǒujìnyǒu.", "vi": "Nhiều du khách nước ngoài đến Bắc Kinh du lịch đều ghé phố Tú Thủy dạo chơi. Hàng hóa ở đây rất phong phú, từ quần áo lụa đến đồ thủ công mỹ nghệ truyền thống thứ gì cũng có."}, {"num": "Đoạn 2", "zh": "更有意思的是这里的<span class=\"nw\">讨价还价</span>文化。许多年轻的<span class=\"nw\">售货员</span>不仅反应快，而且能用流利的英语、法语甚至俄语与顾客<span class=\"nw\">交流</span>。", "py": "Gèng yǒuyìsi de shì zhèlǐ de tǎojià-huánjià wénhuà. Xǔduō niánqīng de shòuhuòyuán bùjǐn fǎnyìng kuài, érqiě néng yòng liúlì de Yīngyǔ, Fǎyǔ shènzhì Éyǔ yǔ gùkè jiāoliú.", "vi": "Thú vị hơn nữa là văn hóa mặc cả ở đây. Nhiều nhân viên bán hàng trẻ không chỉ phản ứng nhanh mà còn có thể dùng tiếng Anh, tiếng Pháp thậm chí tiếng Nga lưu loát để giao tiếp với khách."}, {"num": "Đoạn 3", "zh": "如今的秀水街既保留了<span class=\"nw\">热闹</span>的购物气氛，又不断提升<span class=\"nw\">品质</span>，成为展示北京现代商业活力的窗口。", "py": "Rújīn de Xiùshuǐjiē jì bǎoliú le rènao de gòuwù qìfēn, yòu búduàn tíshēng pǐnzhì, chéngwéi zhǎnshì Běijīng xiàndài shāngyè huólì de chuāngkǒu.", "vi": "Phố Tú Thủy ngày nay vừa giữ được không khí mua sắm nhộn nhịp, vừa không ngừng nâng cao chất lượng, trở thành cửa sổ thể hiện sức sống thương mại hiện đại của Bắc Kinh."}], "vocabList": [{"w": "游客", "py": "yóukè", "vi": "Du khách", "lvl": "HSK 4", "icon": "🧳", "exZh": "许多外国<span class=\"nw\">游客</span>去秀水街。", "exPy": "Xǔduō wàiguó yóukè qù Xiùshuǐjiē.", "exVi": "Nhiều du khách nước ngoài đến phố Tú Thủy."}, {"w": "商品", "py": "shāngpǐn", "vi": "Hàng hóa, sản phẩm", "lvl": "HSK 5", "icon": "🛍️", "exZh": "这里的<span class=\"nw\">商品</span>种类繁多。", "exPy": "Zhèlǐ de shāngpǐn zhǒnglèi fánduō.", "exVi": "Hàng hóa ở đây rất đa dạng."}, {"w": "工艺品", "py": "gōngyìpǐn", "vi": "Đồ thủ công mỹ nghệ", "lvl": "HSK 5", "icon": "🏺", "exZh": "传统<span class=\"nw\">工艺品</span>很受欢迎。", "exPy": "Chuántǒng gōngyìpǐn hěn shòu huānyíng.", "exVi": "Đồ thủ công truyền thống rất được ưa chuộng."}, {"w": "售货员", "py": "shòuhuòyuán", "vi": "Nhân viên bán hàng", "lvl": "HSK 4", "icon": "🧑‍💼", "exZh": "<span class=\"nw\">售货员</span>能用外语交流。", "exPy": "Shòuhuòyuán néng yòng wàiyǔ jiāoliú.", "exVi": "Nhân viên bán hàng có thể giao tiếp bằng ngoại ngữ."}, {"w": "交流", "py": "jiāoliú", "vi": "Giao lưu, trao đổi", "lvl": "HSK 4", "icon": "💬", "exZh": "用流利的英语与顾客<span class=\"nw\">交流</span>。", "exPy": "Yòng liúlì de Yīngyǔ yǔ gùkè jiāoliú.", "exVi": "Giao tiếp với khách hàng bằng tiếng Anh lưu loát."}, {"w": "品质", "py": "pǐnzhì", "vi": "Chất lượng, phẩm chất", "lvl": "HSK 5", "icon": "💎", "exZh": "不断提升商品<span class=\"nw\">品质</span>。", "exPy": "Búduàn tíshēng shāngpǐn pǐnzhì.", "exVi": "Không ngừng nâng cao chất lượng hàng hóa."}], "grammarList": [{"title": "1. 既……，又…… (vừa..., vừa...)", "desc": "Biểu thị hai đặc điểm hoặc hành động cùng tồn tại song song.", "exZh": "秀水街<span class=\"gp-key\">既</span>保留了热闹气氛，<span class=\"gp-key\">又</span>不断提升品质。", "exPy": "Xiùshuǐjiē jì bǎoliú le rènao qìfēn, yòu búduàn tíshēng pǐnzhì.", "exVi": "Phố Tú Thủy vừa giữ không khí nhộn nhịp vừa nâng cao chất lượng."}], "matchPairs": [{"id": "1", "zh": "游客", "icon": "🧳", "vi": "Du khách"}, {"id": "2", "zh": "商品", "icon": "🛍️", "vi": "Hàng hóa"}, {"id": "3", "zh": "工艺品", "icon": "🏺", "vi": "Đồ thủ công"}, {"id": "4", "zh": "售货员", "icon": "🧑‍💼", "vi": "Nhân viên bán hàng"}, {"id": "5", "zh": "交流", "icon": "💬", "vi": "Giao lưu"}, {"id": "6", "zh": "品质", "icon": "💎", "vi": "Chất lượng"}], "quizQuestions": [{"icon": "🛍️", "qZh": "秀水街的 ___ 种类繁多，应有尽有。", "qPy": "Xiùshuǐjiē de ___ zhǒnglèi fánduō, yīngyǒujìnyǒu.", "qVi": "___ ở phố Tú Thủy vô cùng đa dạng, gì cũng có.", "opts": ["商品 (shāngpǐn)", "游客 (yóukè)", "窗口 (chuāngkǒu)", "活力 (huólì)"], "ans": 0}, {"icon": "💬", "qZh": "售货员能用流利的外语与顾客 ___。", "qPy": "Shòuhuòyuán néng yòng liúlì de wàiyǔ yǔ gùkè ___.", "qVi": "Nhân viên bán hàng có thể ___ với khách bằng ngoại ngữ lưu loát.", "opts": ["交流 (jiāoliú)", "旅游 (lǚyóu)", "保留 (bǎoliú)", "展示 (zhǎnshì)"], "ans": 0}, {"icon": "💎", "qZh": "秀水街正在不断提升商品的 ___。", "qPy": "Xiùshuǐjiē zhèngzài búduàn tíshēng shāngpǐn de ___.", "qVi": "Phố Tú Thủy đang không ngừng nâng cao ___ hàng hóa.", "opts": ["品质 (pǐnzhì)", "热闹 (rènao)", "种类 (zhǒnglèi)", "服装 (fúzhuāng)"], "ans": 0}], "exercisesHtml": "<div class=\"card\"><h3 style=\"color:#dc2626; margin-bottom:10px;\">一、阅读理解练习 (Bài tập đọc hiểu · Có Pinyin & dịch nghĩa)</h3>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">1. 秀水街的售货员只会说中文。</div>\n              <div class=\"py\">Xiùshuǐjiē de shòuhuòyuán zhǐ huì shuō Zhōngwén.</div>\n              <div class=\"vi\">Nhân viên bán hàng ở phố Tú Thủy chỉ biết nói tiếng Trung.</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: × (Có thể dùng tiếng Anh, Pháp, thậm chí Nga)</strong></div>\n            </div>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">2. 秀水街最有意思的购物文化是什么？</div>\n              <div class=\"py\">Xiùshuǐjiē zuì yǒuyìsi de gòuwù wénhuà shì shénme?</div>\n              <div class=\"vi\">Văn hóa mua sắm thú vị nhất ở phố Tú Thủy là gì?</div>\n              <div class=\"zh\" style=\"margin-top:4px; color:#334155;\">A. 网上购物 | B. 讨价还价 | C. 无人超市 | D. 拍卖</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: B. 讨价还价</strong></div>\n            </div><button class=\"toggle-btn\" style=\"margin-top:10px;\" onclick=\"this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))\">Hiện / Ẩn đáp án</button></div>"},
+    'b10-a1': {"badges": ["第10课 · 文章一", "细读 · Đọc kỹ", "HSK 4–6"], "titleZh": "美女与流行", "titlePy": "Měinǚ yǔ liúxíng", "titleVi": "Người đẹp và trào lưu thịnh hành", "paragraphs": [{"num": "Đoạn 1", "zh": "<span class=\"nw\">时尚</span>，就是社会上<span class=\"nw\">流行</span>的事情。每个时代对“美”的<span class=\"nw\">标准</span>都不一样：唐代喜欢丰满，现代则更注重健康与活力。", "py": "Shíshàng, jiùshì shèhuì shàng liúxíng de shìqing. Měi gè shídài duì “měi” de biāozhǔn dōu bù yíyàng: Tángdài xǐhuan fēngmǎn, xiàndài zé gèng zhùzhòng jiànkāng yǔ huólì.", "vi": "Thời trang chính là những điều thịnh hành trong xã hội. Mỗi thời đại có tiêu chuẩn về cái “đẹp” khác nhau: thời Đường chuộng vẻ đầy đặn, còn hiện đại lại chú trọng sự khỏe mạnh và tràn đầy sức sống."}, {"num": "Đoạn 2", "zh": "很多年轻人喜欢<span class=\"nw\">追求</span>最新款式，但真正的<span class=\"nw\">魅力</span>并不只来自外表，更来自<span class=\"nw\">自信</span>、善良和丰富的内在修养。", "py": "Hěn duō niánqīngrén xǐhuan zhuīqiú zuìxīn kuǎnshì, dàn zhēnzhèng de mèilì bìng bù zhǐ láizì wàibiǎo, gèng láizì zìxìn, shànliáng hé fēngfù de nèizài xiūyǎng.", "vi": "Nhiều người trẻ thích theo đuổi mẫu mã mới nhất, nhưng sức hấp dẫn thực sự không chỉ đến từ vẻ bề ngoài, mà còn từ sự tự tin, lòng nhân hậu và tu dưỡng nội tâm phong phú."}, {"num": "Đoạn 3", "zh": "流行会不断变化，而<span class=\"nw\">适合</span>自己的风格才是最持久的美丽。", "py": "Liúxíng huì búduàn biànhuà, ér shìhé zìjǐ de fēnggé cái shì zuì chíjiǔ de měilì.", "vi": "Trào lưu sẽ không ngừng thay đổi, còn phong cách phù hợp với chính mình mới là vẻ đẹp bền lâu nhất."}], "vocabList": [{"w": "时尚", "py": "shíshàng", "vi": "Thời trang, mốt", "lvl": "HSK 5", "icon": "👗", "exZh": "<span class=\"nw\">时尚</span>就是社会上流行的事情。", "exPy": "Shíshàng jiùshì shèhuì shàng liúxíng de shìqing.", "exVi": "Thời trang là điều thịnh hành trong xã hội."}, {"w": "标准", "py": "biāozhǔn", "vi": "Tiêu chuẩn", "lvl": "HSK 4", "icon": "📏", "exZh": "每个时代对美的<span class=\"nw\">标准</span>不同。", "exPy": "Měi gè shídài duì měi de biāozhǔn bùtóng.", "exVi": "Mỗi thời đại có tiêu chuẩn cái đẹp khác nhau."}, {"w": "追求", "py": "zhuīqiú", "vi": "Theo đuổi", "lvl": "HSK 5", "icon": "🎯", "exZh": "年轻人喜欢<span class=\"nw\">追求</span>流行。", "exPy": "Niánqīngrén xǐhuan zhuīqiú liúxíng.", "exVi": "Người trẻ thích theo đuổi trào lưu."}, {"w": "魅力", "py": "mèilì", "vi": "Sức hút, sức quyến rũ", "lvl": "HSK 5", "icon": "✨", "exZh": "真正的<span class=\"nw\">魅力</span>来自自信。", "exPy": "Zhēnzhèng de mèilì láizì zìxìn.", "exVi": "Sức hút thực sự đến từ sự tự tin."}, {"w": "自信", "py": "zìxìn", "vi": "Tự tin", "lvl": "HSK 4", "icon": "💪", "exZh": "<span class=\"nw\">自信</span>的人最有吸引力。", "exPy": "Zìxìn de rén zuì yǒu xīyǐnlì.", "exVi": "Người tự tin có sức hút nhất."}, {"w": "适合", "py": "shìhé", "vi": "Phù hợp", "lvl": "HSK 4", "icon": "👌", "exZh": "<span class=\"nw\">适合</span>自己的才是最好的。", "exPy": "Shìhé zìjǐ de cái shì zuì hǎo de.", "exVi": "Thứ phù hợp với mình mới là tốt nhất."}], "grammarList": [{"title": "1. 并不只来自 A，更来自 B", "desc": "Nhấn mạnh yếu tố B sâu sắc và quan trọng hơn yếu tố A.", "exZh": "魅力<span class=\"gp-key\">并不只来自</span>外表，<span class=\"gp-key\">更来自</span>自信。", "exPy": "Mèilì bìng bù zhǐ láizì wàibiǎo, gèng láizì zìxìn.", "exVi": "Sức hút không chỉ đến từ ngoại hình mà còn từ sự tự tin."}], "matchPairs": [{"id": "1", "zh": "时尚", "icon": "👗", "vi": "Thời trang"}, {"id": "2", "zh": "标准", "icon": "📏", "vi": "Tiêu chuẩn"}, {"id": "3", "zh": "追求", "icon": "🎯", "vi": "Theo đuổi"}, {"id": "4", "zh": "魅力", "icon": "✨", "vi": "Sức hút"}, {"id": "5", "zh": "自信", "icon": "💪", "vi": "Tự tin"}, {"id": "6", "zh": "适合", "icon": "👌", "vi": "Phù hợp"}], "quizQuestions": [{"icon": "👗", "qZh": "___ 就是社会上流行的事情。", "qPy": "___ jiùshì shèhuì shàng liúxíng de shìqing.", "qVi": "___ chính là những điều thịnh hành trong xã hội.", "opts": ["时尚 (shíshàng)", "标准 (biāozhǔn)", "风格 (fēnggé)", "外表 (wàibiǎo)"], "ans": 0}, {"icon": "💪", "qZh": "真正的魅力来自 ___ 和内在修养。", "qPy": "Zhēnzhèng de mèilì láizì ___ hé nèizài xiūyǎng.", "qVi": "Sức hút thực sự đến từ ___ và tu dưỡng nội tâm.", "opts": ["自信 (zìxìn)", "款式 (kuǎnshì)", "流行 (liúxíng)", "变化 (biànhuà)"], "ans": 0}, {"icon": "👌", "qZh": "___ 自己的风格才是最持久的美。", "qPy": "___ zìjǐ de fēnggé cái shì zuì chíjiǔ de měi.", "qVi": "Phong cách ___ với mình mới là vẻ đẹp bền lâu nhất.", "opts": ["适合 (shìhé)", "追求 (zhuīqiú)", "注重 (zhùzhòng)", "丰满 (fēngmǎn)"], "ans": 0}], "exercisesHtml": "<div class=\"card\"><h3 style=\"color:#dc2626; margin-bottom:10px;\">一、阅读理解练习 (Bài tập đọc hiểu · Có Pinyin & dịch nghĩa)</h3>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">1. 唐代和现代对“美”的标准完全一样。</div>\n              <div class=\"py\">Tángdài hé xiàndài duì “měi” de biāozhǔn wánquán yíyàng.</div>\n              <div class=\"vi\">Thời Đường và hiện đại có tiêu chuẩn cái đẹp giống hệt nhau.</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: × (Khác nhau — 每个时代都不一样)</strong></div>\n            </div>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">2. 文章认为最持久的美丽是什么？</div>\n              <div class=\"py\">Wénzhāng rènwéi zuì chíjiǔ de měilì shì shénme?</div>\n              <div class=\"vi\">Bài viết cho rằng vẻ đẹp bền lâu nhất là gì?</div>\n              <div class=\"zh\" style=\"margin-top:4px; color:#334155;\">A. 最新款式 | B. 最贵衣服 | C. 适合自己的风格 | D. 流行发型</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: C. 适合自己的风格</strong></div>\n            </div><button class=\"toggle-btn\" style=\"margin-top:10px;\" onclick=\"this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))\">Hiện / Ẩn đáp án</button></div>"},
+    'b11-a1': {"badges": ["第11课 · 文章一", "细读 · Đọc kỹ", "HSK 4–6"], "titleZh": "“孔子的房子”", "titlePy": "“Kǒngzǐ de fángzi”", "titleVi": "“Ngôi nhà của Khổng Tử” (Học viện Khổng Tử)", "paragraphs": [{"num": "Đoạn 1", "zh": "近年来，世界各地纷纷建起了许多<span class=\"nw\">学院</span>，人们亲切地把它们叫做“孔子的房子”。这里不仅是学习汉语的<span class=\"nw\">场所</span>，也是了解中国文化的窗口。", "py": "Jìnniánlái, shìjiè gèdì fēnfēn jiànqǐ le xǔduō xuéyuàn, rénmen qīnqiè de bǎ tāmen jiàozuò “Kǒngzǐ de fángzi”. Zhèlǐ bùjǐn shì xuéxí Hànyǔ de chǎngsuǒ, yě shì liǎojiě Zhōngguó wénhuà de chuāngkǒu.", "vi": "Những năm gần đây, khắp nơi trên thế giới lần lượt xây dựng nhiều học viện, mọi người gọi thân mật là “ngôi nhà của Khổng Tử”. Đây không chỉ là nơi học tiếng Trung mà còn là cửa sổ tìm hiểu văn hóa Trung Hoa."}, {"num": "Đoạn 2", "zh": "在课堂之外，老师们还会组织<span class=\"nw\">书法</span>、剪纸、茶艺和<span class=\"nw\">太极拳</span>等丰富多彩的<span class=\"nw\">体验</span>活动，让不同国家的学生近距离感受中华文明。", "py": "Zài kètáng zhīwài, lǎoshīmen hái huì zǔzhī shūfǎ, jiǎnzhǐ, cháyì hé tàijíquán děng fēngfù duōcǎi de tǐyàn huódòng, ràng bùtóng guójiā de xuésheng jìn jùlí gǎnshòu Zhōnghuá wénmíng.", "vi": "Ngoài giờ lên lớp, các giáo viên còn tổ chức các hoạt động trải nghiệm phong phú như thư pháp, cắt giấy, trà đạo và thái cực quyền, giúp học viên các nước cảm nhận gần gũi nền văn minh Trung Hoa."}, {"num": "Đoạn 3", "zh": "语言是一座<span class=\"nw\">桥梁</span>，通过这座桥梁，世界各国人民能够更好地互相理解与合作。", "py": "Yǔyán shì yí zuò qiáoliáng, tōngguò zhè zuò qiáoliáng, shìjiè gèguó rénmín nénggòu gèng hǎo de hùxiāng lǐjiě yǔ hézuò.", "vi": "Ngôn ngữ là một cây cầu; nhờ cây cầu này, nhân dân các nước trên thế giới có thể thấu hiểu và hợp tác với nhau tốt hơn."}], "vocabList": [{"w": "学院", "py": "xuéyuàn", "vi": "Học viện", "lvl": "HSK 5", "icon": "🏫", "exZh": "各地建起了孔子<span class=\"nw\">学院</span>。", "exPy": "Gèdì jiànqǐ le Kǒngzǐ xuéyuàn.", "exVi": "Khắp nơi xây dựng Học viện Khổng Tử."}, {"w": "场所", "py": "chǎngsuǒ", "vi": "Địa điểm, nơi chốn", "lvl": "HSK 5", "icon": "🏛️", "exZh": "这里是学习汉语的<span class=\"nw\">场所</span>。", "exPy": "Zhèlǐ shì xuéxí Hànyǔ de chǎngsuǒ.", "exVi": "Đây là nơi học tiếng Trung."}, {"w": "书法", "py": "shūfǎ", "vi": "Thư pháp", "lvl": "HSK 5", "icon": "🖌️", "exZh": "学生体验中国<span class=\"nw\">书法</span>。", "exPy": "Xuésheng tǐyàn Zhōngguó shūfǎ.", "exVi": "Học sinh trải nghiệm thư pháp Trung Quốc."}, {"w": "体验", "py": "tǐyàn", "vi": "Trải nghiệm", "lvl": "HSK 5", "icon": "🎉", "exZh": "组织丰富多彩的<span class=\"nw\">体验</span>活动。", "exPy": "Zǔzhī fēngfù duōcǎi de tǐyàn huódòng.", "exVi": "Tổ chức hoạt động trải nghiệm phong phú."}, {"w": "文明", "py": "wénmíng", "vi": "Văn minh", "lvl": "HSK 5", "icon": "🏮", "exZh": "近距离感受中华<span class=\"nw\">文明</span>。", "exPy": "Jìn jùlí gǎnshòu Zhōnghuá wénmíng.", "exVi": "Cảm nhận gần gũi nền văn minh Trung Hoa."}, {"w": "桥梁", "py": "qiáoliáng", "vi": "Cầu nối, nhịp cầu", "lvl": "HSK 6+", "icon": "🌉", "exZh": "语言是沟通的<span class=\"nw\">桥梁</span>。", "exPy": "Yǔyán shì gōutōng de qiáoliáng.", "exVi": "Ngôn ngữ là nhịp cầu giao tiếp."}], "grammarList": [{"title": "1. 不仅……，也是……", "desc": "Mở rộng chức năng hoặc ý nghĩa của một đối tượng.", "exZh": "这里<span class=\"gp-key\">不仅是</span>学习场所，<span class=\"gp-key\">也是</span>了解文化的窗口。", "exPy": "Zhèlǐ bùjǐn shì xuéxí chǎngsuǒ, yě shì liǎojiě wénhuà de chuāngkǒu.", "exVi": "Đây không chỉ là nơi học tập mà còn là cửa sổ tìm hiểu văn hóa."}], "matchPairs": [{"id": "1", "zh": "学院", "icon": "🏫", "vi": "Học viện"}, {"id": "2", "zh": "场所", "icon": "🏛️", "vi": "Nơi chốn"}, {"id": "3", "zh": "书法", "icon": "🖌️", "vi": "Thư pháp"}, {"id": "4", "zh": "体验", "icon": "🎉", "vi": "Trải nghiệm"}, {"id": "5", "zh": "文明", "icon": "🏮", "vi": "Văn minh"}, {"id": "6", "zh": "桥梁", "icon": "🌉", "vi": "Cầu nối"}], "quizQuestions": [{"icon": "🖌️", "qZh": "老师组织了 ___、剪纸和茶艺等文化活动。", "qPy": "Lǎoshī zǔzhī le ___, jiǎnzhǐ hé cháyì děng wénhuà huódòng.", "qVi": "Giáo viên tổ chức các hoạt động văn hóa như ___, cắt giấy và trà đạo.", "opts": ["书法 (shūfǎ)", "桥梁 (qiáoliáng)", "场所 (chǎngsuǒ)", "合作 (hézuò)"], "ans": 0}, {"icon": "🌉", "qZh": "语言是各国人民互相理解的 ___。", "qPy": "Yǔyán shì gèguó rénmín hùxiāng lǐjiě de ___.", "qVi": "Ngôn ngữ là ___ giúp nhân dân các nước hiểu nhau hơn.", "opts": ["桥梁 (qiáoliáng)", "学院 (xuéyuàn)", "文明 (wénmíng)", "课堂 (kètáng)"], "ans": 0}, {"icon": "🎉", "qZh": "通过 ___ 活动，学生更喜欢中国文化了。", "qPy": "Tōngguò ___ huódòng, xuésheng gèng xǐhuan Zhōngguó wénhuà le.", "qVi": "Qua các hoạt động ___, học sinh yêu thích văn hóa Trung Quốc hơn.", "opts": ["体验 (tǐyàn)", "窗口 (chuāngkǒu)", "房子 (fángzi)", "合作 (hézuò)"], "ans": 0}], "exercisesHtml": "<div class=\"card\"><h3 style=\"color:#dc2626; margin-bottom:10px;\">一、阅读理解练习 (Bài tập đọc hiểu · Có Pinyin & dịch nghĩa)</h3>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">1. “孔子的房子”只教汉语，不组织文化活动。</div>\n              <div class=\"py\">“Kǒngzǐ de fángzi” zhǐ jiāo Hànyǔ, bù zǔzhī wénhuà huódòng.</div>\n              <div class=\"vi\">“Ngôi nhà của Khổng Tử” chỉ dạy tiếng Trung, không tổ chức hoạt động văn hóa.</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: × (Có tổ chức thư pháp, cắt giấy, trà đạo, thái cực quyền)</strong></div>\n            </div>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">2. 文中把语言比喻成什么？</div>\n              <div class=\"py\">Wénzhōng bǎ yǔyán bǐyù chéng shénme?</div>\n              <div class=\"vi\">Trong bài, ngôn ngữ được ví như cái gì?</div>\n              <div class=\"zh\" style=\"margin-top:4px; color:#334155;\">A. 一座桥梁 | B. 一本书 | C. 一盏灯 | D. 一朵花</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: A. 一座桥梁</strong></div>\n            </div><button class=\"toggle-btn\" style=\"margin-top:10px;\" onclick=\"this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))\">Hiện / Ẩn đáp án</button></div>"},
+    'b12-a1': {"badges": ["第12课 · 文章一", "细读 · Đọc kỹ", "HSK 4–6"], "titleZh": "这个时代，读书到底有何用", "titlePy": "Zhè ge shídài, dúshū dàodǐ yǒu hé yòng", "titleVi": "Thời đại này, đọc sách rốt cuộc có ích gì?", "paragraphs": [{"num": "Đoạn 1", "zh": "在短视频盛行的今天，有人常问：读书到底有什么用？它既不能马上带来<span class=\"nw\">财富</span>，也无法立刻解决所有现实<span class=\"nw\">困惑</span>。", "py": "Zài duǎn shìpín shèngxíng de jīntiān, yǒu rén cháng wèn: dúshū dàodǐ yǒu shénme yòng? Tā jì bù néng mǎshàng dàilái cáifù, yě wúfǎ lìkè jiějué suǒyǒu xiànshí kùnhuò.", "vi": "Trong thời đại video ngắn thịnh hành ngày nay, có người hay hỏi: đọc sách rốt cuộc có ích gì? Nó vừa không thể mang lại giàu có ngay lập tức, cũng không thể giải quyết hết mọi băn khoăn thực tế."}, {"num": "Đoạn 2", "zh": "然而，读书最大的<span class=\"nw\">价值</span>在于开阔<span class=\"nw\">视野</span>。它让我们在有限的人生里，体会不同时代的<span class=\"nw\">命运</span>，学会用更加<span class=\"nw\">理性</span>的眼光看待世界。", "py": "Rán'ér, dúshū zuì dà de jiàzhí zàiyú kāikuò shìyě. Tā ràng wǒmen zài yǒuxiàn de rénshēng li, tǐhuì bùtóng shídài de mìngyùn, xuéhuì yòng gèngjiā lǐxìng de yǎnguāng kàndài shìjiè.", "vi": "Tuy nhiên, giá trị lớn nhất của việc đọc sách nằm ở chỗ mở rộng tầm nhìn. Nó giúp ta trong cuộc đời hữu hạn được cảm nhận số phận của nhiều thời đại khác nhau, học cách nhìn thế giới bằng ánh mắt lý trí hơn."}, {"num": "Đoạn 3", "zh": "读过的书不会白读，它们会慢慢融入你的<span class=\"nw\">气质</span>和谈吐之中，成为一生受用的精神力量。", "py": "Dúguo de shū bú huì bái dú, tāmen huì mànmàn róngrù nǐ de qìzhì hé tántǔ zhī zhōng, chéngwéi yìshēng shòuyòng de jīngshén lìliàng.", "vi": "Những cuốn sách đã đọc không bao giờ vô ích; chúng sẽ từ từ thấm vào khí chất và cách trò chuyện của bạn, trở thành sức mạnh tinh thần dùng suốt đời."}], "vocabList": [{"w": "财富", "py": "cáifù", "vi": "Của cải, tài sản", "lvl": "HSK 5", "icon": "💰", "exZh": "读书不能马上带来<span class=\"nw\">财富</span>。", "exPy": "Dúshū bù néng mǎshàng dàilái cáifù.", "exVi": "Đọc sách không thể mang lại giàu có ngay."}, {"w": "困惑", "py": "kùnhuò", "vi": "Băn khoăn, bối rối", "lvl": "HSK 6+", "icon": "😵", "exZh": "解决现实中的<span class=\"nw\">困惑</span>。", "exPy": "Jiějué xiànshí zhōng de kùnhuò.", "exVi": "Giải quyết những băn khoăn thực tế."}, {"w": "价值", "py": "jiàzhí", "vi": "Giá trị", "lvl": "HSK 5", "icon": "💎", "exZh": "读书最大的<span class=\"nw\">价值</span>在于开阔视野。", "exPy": "Dúshū zuì dà de jiàzhí zàiyú kāikuò shìyě.", "exVi": "Giá trị lớn nhất của đọc sách là mở rộng tầm nhìn."}, {"w": "视野", "py": "shìyě", "vi": "Tầm nhìn", "lvl": "HSK 6+", "icon": "🔭", "exZh": "读书能开阔我们的<span class=\"nw\">视野</span>。", "exPy": "Dúshū néng kāikuò wǒmen de shìyě.", "exVi": "Đọc sách giúp mở rộng tầm nhìn."}, {"w": "理性", "py": "lǐxìng", "vi": "Lý trí, sáng suốt", "lvl": "HSK 6+", "icon": "⚖️", "exZh": "用<span class=\"nw\">理性</span>的眼光看待世界。", "exPy": "Yòng lǐxìng de yǎnguāng kàndài shìjiè.", "exVi": "Nhìn thế giới bằng ánh mắt lý trí."}, {"w": "气质", "py": "qìzhì", "vi": "Khí chất, phong thái", "lvl": "HSK 5", "icon": "🌟", "exZh": "书会融入你的<span class=\"nw\">气质</span>之中。", "exPy": "Shū huì róngrù nǐ de qìzhì zhī zhōng.", "exVi": "Sách sẽ thấm vào khí chất của bạn."}], "grammarList": [{"title": "1. ……的价值在于…… (giá trị của… nằm ở chỗ…)", "desc": "Dùng để nêu rõ cốt lõi giá trị của một hành động hoặc sự vật.", "exZh": "读书最大的<span class=\"gp-key\">价值在于</span>开阔视野。", "exPy": "Dúshū zuì dà de jiàzhí zàiyú kāikuò shìyě.", "exVi": "Giá trị lớn nhất của đọc sách nằm ở mở rộng tầm nhìn."}], "matchPairs": [{"id": "1", "zh": "财富", "icon": "💰", "vi": "Của cải"}, {"id": "2", "zh": "困惑", "icon": "😵", "vi": "Băn khoăn"}, {"id": "3", "zh": "价值", "icon": "💎", "vi": "Giá trị"}, {"id": "4", "zh": "视野", "icon": "🔭", "vi": "Tầm nhìn"}, {"id": "5", "zh": "理性", "icon": "⚖️", "vi": "Lý trí"}, {"id": "6", "zh": "气质", "icon": "🌟", "vi": "Khí chất"}], "quizQuestions": [{"icon": "🔭", "qZh": "读书最大的价值在于开阔 ___。", "qPy": "Dúshū zuì dà de jiàzhí zàiyú kāikuò ___.", "qVi": "Giá trị lớn nhất của việc đọc sách là mở rộng ___.", "opts": ["视野 (shìyě)", "财富 (cáifù)", "困惑 (kùnhuò)", "视频 (shìpín)"], "ans": 0}, {"icon": "🌟", "qZh": "读过的书会融入你的 ___ 之中。", "qPy": "Dúguo de shū huì róngrù nǐ de ___ zhī zhōng.", "qVi": "Những cuốn sách đã đọc sẽ thấm vào ___ của bạn.", "opts": ["气质 (qìzhì)", "现实 (xiànshí)", "命运 (mìngyùn)", "眼界 (yǎnjiè)"], "ans": 0}, {"icon": "⚖️", "qZh": "我们要学会用更加 ___ 的眼光看待世界。", "qPy": "Wǒmen yào xuéhuì yòng gèngjiā ___ de yǎnguāng kàndài shìjiè.", "qVi": "Ta cần học cách nhìn thế giới bằng ánh mắt ___ hơn.", "opts": ["理性 (lǐxìng)", "有限 (yǒuxiàn)", "困惑 (kùnhuò)", "盛行 (shèngxíng)"], "ans": 0}], "exercisesHtml": "<div class=\"card\"><h3 style=\"color:#dc2626; margin-bottom:10px;\">一、阅读理解练习 (Bài tập đọc hiểu · Có Pinyin & dịch nghĩa)</h3>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">1. 作者认为在短视频时代，读书已经完全没有用了。</div>\n              <div class=\"py\">Zuòzhě rènwéi zài duǎn shìpín shídài, dúshū yǐjīng wánquán méiyǒu yòng le.</div>\n              <div class=\"vi\">Tác giả cho rằng thời video ngắn thì đọc sách hoàn toàn vô dụng.</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: × (Đọc sách không bao giờ vô ích — 不会白读)</strong></div>\n            </div>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">2. 根据文章，读书能成为一生受用的什么？</div>\n              <div class=\"py\">Gēnjù wénzhāng, dúshū néng chéngwéi yìshēng shòuyòng de shénme?</div>\n              <div class=\"vi\">Theo bài đọc, đọc sách trở thành điều gì dùng suốt đời?</div>\n              <div class=\"zh\" style=\"margin-top:4px; color:#334155;\">A. 财富 | B. 精神力量 | C. 工作合同 | D. 短视频</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: B. 精神力量</strong></div>\n            </div><button class=\"toggle-btn\" style=\"margin-top:10px;\" onclick=\"this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))\">Hiện / Ẩn đáp án</button></div>"},
+    'b13-a1': {"badges": ["第13课 · 文章一", "细读 · Đọc kỹ", "HSK 4–6"], "titleZh": "82岁名模——刘占增", "titlePy": "82 suì míngmó —— Liú Zhànzēng", "titleVi": "Siêu mẫu 82 tuổi — Lưu Chiếm Tăng", "paragraphs": [{"num": "Đoạn 1", "zh": "一头银发、精神<span class=\"nw\">抖擞</span>地走在<span class=\"nw\">舞台</span>上，谁能想到这位帅气的<span class=\"nw\">模特</span>已经82岁了？他就是被称为“中国最年长男模”的刘占增。", "py": "Yì tóu yínfà, jīngshén dǒusǒu de zǒu zài wǔtái shàng, shéi néng xiǎngdào zhè wèi shuàiqì de mótè yǐjīng 82 suì le? Tā jiùshì bèi chēngwéi “Zhōngguó zuì niánzhǎng nánmó” de Liú Zhànzēng.", "vi": "Mái tóc bạc trắng, tinh thần phấn chấn sải bước trên sân khấu, ai ngờ được người mẫu phong độ này đã 82 tuổi? Ông chính là Lưu Chiếm Tăng, được gọi là “nam người mẫu lớn tuổi nhất Trung Quốc”."}, {"num": "Đoạn 2", "zh": "<span class=\"nw\">退休</span>后，他并没有天天待在家里看电视，而是报名参加了老年模特队，坚持<span class=\"nw\">锻炼</span>身体，保持良好的<span class=\"nw\">心态</span>。", "py": "Tuìxiū hòu, tā bìng méiyǒu tiāntiān dāi zài jiāli kàn diànshì, érshì bàomíng cānjiā le lǎonián mótèduì, jiānchí duànliàn shēntǐ, bǎochí liánghǎo de xīntài.", "vi": "Sau khi nghỉ hưu, ông không ngồi nhà xem tivi suốt ngày, mà đăng ký tham gia đội người mẫu cao tuổi, kiên trì tập thể dục và giữ tâm thái tích cực."}, {"num": "Đoạn 3", "zh": "刘占增说，年龄只是数字，只要心里充满<span class=\"nw\">热情</span>，什么时候开始追求梦想都不算晚。", "py": "Liú Zhànzēng shuō, niánlíng zhǐshì shùzì, zhǐyào xīnli chōngmǎn rèqíng, shénme shíhou kāishǐ zhuīqiú mèngxiǎng dōu bú suàn wǎn.", "vi": "Lưu Chiếm Tăng nói, tuổi tác chỉ là con số; chỉ cần trong lòng tràn đầy nhiệt huyết, bắt đầu theo đuổi ước mơ lúc nào cũng chưa muộn."}], "vocabList": [{"w": "舞台", "py": "wǔtái", "vi": "Sân khấu", "lvl": "HSK 5", "icon": "🎭", "exZh": "他自信地走在<span class=\"nw\">舞台</span>上。", "exPy": "Tā zìxìn de zǒu zài wǔtái shàng.", "exVi": "Ông tự tin bước đi trên sân khấu."}, {"w": "模特", "py": "mótè", "vi": "Người mẫu", "lvl": "HSK 5", "icon": "🕺", "exZh": "82岁的男<span class=\"nw\">模特</span>。", "exPy": "82 suì de nán mótè.", "exVi": "Nam người mẫu 82 tuổi."}, {"w": "退休", "py": "tuìxiū", "vi": "Nghỉ hưu", "lvl": "HSK 5", "icon": "☕", "exZh": "<span class=\"nw\">退休</span>后他参加了模特队。", "exPy": "Tuìxiū hòu tā cānjiā le mótèduì.", "exVi": "Sau khi nghỉ hưu ông tham gia đội người mẫu."}, {"w": "锻炼", "py": "duànliàn", "vi": "Rèn luyện, tập thể dục", "lvl": "HSK 4", "icon": "🏋️", "exZh": "每天坚持<span class=\"nw\">锻炼</span>身体。", "exPy": "Měitiān jiānchí duànliàn shēntǐ.", "exVi": "Mỗi ngày kiên trì rèn luyện thân thể."}, {"w": "心态", "py": "xīntài", "vi": "Tâm thái, tinh thần", "lvl": "HSK 5", "icon": "😊", "exZh": "保持良好的<span class=\"nw\">心态</span>。", "exPy": "Bǎochí liánghǎo de xīntài.", "exVi": "Giữ vững tâm thái tốt đẹp."}, {"w": "热情", "py": "rèqíng", "vi": "Nhiệt huyết, nhiệt tình", "lvl": "HSK 4", "icon": "🔥", "exZh": "心里充满<span class=\"nw\">热情</span>。", "exPy": "Xīnli chōngmǎn rèqíng.", "exVi": "Trong lòng tràn đầy nhiệt huyết."}], "grammarList": [{"title": "1. 并没有……，而是…… (không hề… mà trái lại…)", "desc": "Phủ định một cách làm thông thường và khẳng định lựa chọn tích cực hơn.", "exZh": "退休后他<span class=\"gp-key\">并没有</span>在家休息，<span class=\"gp-key\">而是</span>参加了模特队。", "exPy": "Tuìxiū hòu tā bìng méiyǒu zài jiā xiūxi, érshì cānjiā le mótèduì.", "exVi": "Sau nghỉ hưu ông không ở nhà nghỉ mà tham gia đội người mẫu."}], "matchPairs": [{"id": "1", "zh": "舞台", "icon": "🎭", "vi": "Sân khấu"}, {"id": "2", "zh": "模特", "icon": "🕺", "vi": "Người mẫu"}, {"id": "3", "zh": "退休", "icon": "☕", "vi": "Nghỉ hưu"}, {"id": "4", "zh": "锻炼", "icon": "🏋️", "vi": "Rèn luyện"}, {"id": "5", "zh": "心态", "icon": "😊", "vi": "Tâm thái"}, {"id": "6", "zh": "热情", "icon": "🔥", "vi": "Nhiệt huyết"}], "quizQuestions": [{"icon": "🕺", "qZh": "刘占增被称为“中国最年长男 ___”。", "qPy": "Liú Zhànzēng bèi chēngwéi “Zhōngguó zuì niánzhǎng nán ___”.", "qVi": "Lưu Chiếm Tăng được gọi là “nam ___ lớn tuổi nhất Trung Quốc”.", "opts": ["模特 (mótè)", "老师 (lǎoshī)", "医生 (yīshēng)", "作家 (zuòjiā)"], "ans": 0}, {"icon": "🏋️", "qZh": "退休后他每天坚持 ___ 身体。", "qPy": "Tuìxiū hòu tā měitiān jiānchí ___ shēntǐ.", "qVi": "Sau nghỉ hưu ông mỗi ngày kiên trì ___ thân thể.", "opts": ["锻炼 (duànliàn)", "睡觉 (shuìjiào)", "休息 (xiūxi)", "退休 (tuìxiū)"], "ans": 0}, {"icon": "🔥", "qZh": "只要心里充满 ___，追求梦想都不算晚。", "qPy": "Zhǐyào xīnli chōngmǎn ___, zhuīqiú mèngxiǎng dōu bú suàn wǎn.", "qVi": "Chỉ cần trong lòng tràn đầy ___, theo đuổi ước mơ không bao giờ muộn.", "opts": ["热情 (rèqíng)", "数字 (shùzì)", "年龄 (niánlíng)", "银发 (yínfà)"], "ans": 0}], "exercisesHtml": "<div class=\"card\"><h3 style=\"color:#dc2626; margin-bottom:10px;\">一、阅读理解练习 (Bài tập đọc hiểu · Có Pinyin & dịch nghĩa)</h3>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">1. 刘占增退休后天天待在家里看电视。</div>\n              <div class=\"py\">Liú Zhànzēng tuìxiū hòu tiāntiān dāi zài jiāli kàn diànshì.</div>\n              <div class=\"vi\">Sau nghỉ hưu Lưu Chiếm Tăng suốt ngày ở nhà xem tivi.</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: × (Ông tham gia đội người mẫu và tập luyện)</strong></div>\n            </div>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">2. 他认为追求梦想最重要的是什么？</div>\n              <div class=\"py\">Tā rènwéi zhuīqiú mèngxiǎng zuì zhòngyào de shì shénme?</div>\n              <div class=\"vi\">Ông cho rằng điều quan trọng nhất khi theo đuổi ước mơ là gì?</div>\n              <div class=\"zh\" style=\"margin-top:4px; color:#334155;\">A. 年轻的年龄 | B. 很多钱 | C. 心里充满热情 | D. 住在城市</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: C. 心里充满热情</strong></div>\n            </div><button class=\"toggle-btn\" style=\"margin-top:10px;\" onclick=\"this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))\">Hiện / Ẩn đáp án</button></div>"},
+    'b14-a1': {"badges": ["第14课 · 复习(一)", "细读 · Đọc kỹ", "HSK 4–6"], "titleZh": "“小姐”的本来面目", "titlePy": "“Xiǎojiě” de běnlái miànmù", "titleVi": "Diện mạo vốn có của từ “tiểu thư / cô” (复习一)", "paragraphs": [{"num": "Đoạn 1", "zh": "汉语里的许多<span class=\"nw\">称呼</span>，随着时代的变化，意思也发生了很大<span class=\"nw\">演变</span>。“小姐”就是一个非常典型的例子。", "py": "Hànyǔ li de xǔduō chēnghu, suízhe shídài de biànhuà, yìsi yě fāshēng le hěn dà yǎnbiàn. “Xiǎojiě” jiùshì yí gè fēicháng diǎnxíng de lìzi.", "vi": "Nhiều cách xưng hô trong tiếng Trung, cùng với sự thay đổi của thời đại, ý nghĩa cũng biến đổi rất lớn. “Tiểu thư / Cô” (小姐) là một ví dụ rất điển hình."}, {"num": "Đoạn 2", "zh": "在古代，“小姐”原本是对<span class=\"nw\">大户人家</span>未婚女儿的<span class=\"nw\">尊称</span>，带有<span class=\"nw\">文雅</span>和礼貌的色彩。然而在现代社会中，不同地区人们对这个词的理解变得复杂起来。", "py": "Zài gǔdài, “xiǎojiě” yuánběn shì duì dàhù rénjiā wèihūn nǚ'ér de zūnchēng, dàiyǒu wényǎ hé lǐmào de sècǎi. Rán'ér zài xiàndài shèhuì zhōng, bùtóng dìqū rénmen duì zhè ge cí de lǐjiě biàn de fùzá qǐlái.", "vi": "Thời cổ đại, “tiểu thư” vốn là cách gọi tôn trọng dành cho con gái chưa chồng của gia đình giàu có, mang sắc thái thanh nhã và lịch sự. Tuy nhiên trong xã hội hiện đại, cách hiểu của mọi người ở các vùng khác nhau về từ này trở nên phức tạp hơn."}, {"num": "Đoạn 3", "zh": "因此，学习语言不仅要记住词典上的<span class=\"nw\">定义</span>，还要注意词语在真实生活里的<span class=\"nw\">语境</span>，避免产生不必要的误会。", "py": "Yīncǐ, xuéxí yǔyán bùjǐn yào jìzhù cídiǎn shàng de dìngyì, hái yào zhùyì cíyǔ zài zhēnshí shēnghuó li de yǔjìng, bìmiǎn chǎnshēng bú bìyào de wùhuì.", "vi": "Vì vậy, học ngôn ngữ không chỉ phải nhớ định nghĩa trong từ điển, mà còn phải chú ý đến ngữ cảnh sử dụng trong đời sống thực tế để tránh hiểu lầm không đáng có."}], "vocabList": [{"w": "称呼", "py": "chēnghu", "vi": "Cách xưng hô", "lvl": "HSK 5", "icon": "🗣️", "exZh": "汉语里的许多<span class=\"nw\">称呼</span>很有趣。", "exPy": "Hànyǔ li de xǔduō chēnghu hěn yǒuqù.", "exVi": "Nhiều cách xưng hô tiếng Trung rất thú vị."}, {"w": "演变", "py": "yǎnbiàn", "vi": "Biến đổi, diễn biến", "lvl": "HSK 6+", "icon": "🔄", "exZh": "词义发生了很大<span class=\"nw\">演变</span>。", "exPy": "Cíyì fāshēng le hěn dà yǎnbiàn.", "exVi": "Nghĩa từ đã có sự biến đổi lớn."}, {"w": "尊称", "py": "zūnchēng", "vi": "Cách gọi tôn kính", "lvl": "HSK 6+", "icon": "🙏", "exZh": "它原本是一种礼貌的<span class=\"nw\">尊称</span>。", "exPy": "Tā yuánběn shì yì zhǒng lǐmào de zūnchēng.", "exVi": "Nó vốn là cách gọi tôn kính lịch sự."}, {"w": "文雅", "py": "wényǎ", "vi": "Thanh nhã, tao nhã", "lvl": "HSK 6+", "icon": "🎋", "exZh": "带有<span class=\"nw\">文雅</span>的色彩。", "exPy": "Dàiyǒu wényǎ de sècǎi.", "exVi": "Mang sắc thái thanh nhã."}, {"w": "定义", "py": "dìngyì", "vi": "Định nghĩa", "lvl": "HSK 5", "icon": "📖", "exZh": "不要只记住词典<span class=\"nw\">定义</span>。", "exPy": "Bú yào zhǐ jìzhù cídiǎn dìngyì.", "exVi": "Đừng chỉ nhớ định nghĩa từ điển."}, {"w": "语境", "py": "yǔjìng", "vi": "Ngữ cảnh", "lvl": "HSK 6+", "icon": "🌐", "exZh": "要注意词语的使用<span class=\"nw\">语境</span>。", "exPy": "Yào zhùyì cíyǔ de shǐyòng yǔjìng.", "exVi": "Cần chú ý ngữ cảnh dùng từ."}], "grammarList": [{"title": "1. 随着……，……也发生了……", "desc": "Diễn tả sự biến đổi kéo theo từ một yếu tố khác.", "exZh": "<span class=\"gp-key\">随着</span>时代的变化，词义<span class=\"gp-key\">也发生了</span>演变。", "exPy": "Suízhe shídài de biànhuà, cíyì yě fāshēng le yǎnbiàn.", "exVi": "Cùng với thay đổi thời đại, nghĩa từ cũng biến đổi."}], "matchPairs": [{"id": "1", "zh": "称呼", "icon": "🗣️", "vi": "Cách xưng hô"}, {"id": "2", "zh": "演变", "icon": "🔄", "vi": "Biến đổi"}, {"id": "3", "zh": "尊称", "icon": "🙏", "vi": "Gọi tôn kính"}, {"id": "4", "zh": "文雅", "icon": "🎋", "vi": "Thanh nhã"}, {"id": "5", "zh": "定义", "icon": "📖", "vi": "Định nghĩa"}, {"id": "6", "zh": "语境", "icon": "🌐", "vi": "Ngữ cảnh"}], "quizQuestions": [{"icon": "🔄", "qZh": "随着时代变化，词义发生了很大 ___。", "qPy": "Suízhe shídài biànhuà, cíyì fāshēng le hěn dà ___.", "qVi": "Cùng với thời đại, nghĩa từ đã xảy ra ___ lớn.", "opts": ["演变 (yǎnbiàn)", "误会 (wùhuì)", "词典 (cídiǎn)", "女儿 (nǚ'ér)"], "ans": 0}, {"icon": "🌐", "qZh": "使用词语时要注意真实生活里的 ___。", "qPy": "Shǐyòng cíyǔ shí yào zhùyì zhēnshí shēnghuó li de ___.", "qVi": "Khi dùng từ cần chú ý đến ___ đời sống thực.", "opts": ["语境 (yǔjìng)", "尊称 (zūnchēng)", "古代 (gǔdài)", "色彩 (sècǎi)"], "ans": 0}, {"icon": "🎋", "qZh": "古代“小姐”带有 ___ 和礼貌的色彩。", "qPy": "Gǔdài “xiǎojiě” dàiyǒu ___ hé lǐmào de sècǎi.", "qVi": "Thời cổ “tiểu thư” mang sắc thái ___ và lịch sự.", "opts": ["文雅 (wényǎ)", "复杂 (fùzá)", "现代 (xiàndài)", "典型 (diǎnxíng)"], "ans": 0}], "exercisesHtml": "<div class=\"card\"><h3 style=\"color:#dc2626; margin-bottom:10px;\">一、阅读理解练习 (Bài tập đọc hiểu · Có Pinyin & dịch nghĩa)</h3>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">1. 在古代，“小姐”是不礼貌的称呼。</div>\n              <div class=\"py\">Zài gǔdài, “xiǎojiě” shì bù lǐmào de chēnghu.</div>\n              <div class=\"vi\">Thời cổ đại, “tiểu thư” là cách xưng hô bất lịch sự.</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: × (Là cách gọi tôn kính, thanh nhã — 尊称)</strong></div>\n            </div>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">2. 学习语言除了记住定义，还要注意什么？</div>\n              <div class=\"py\">Xuéxí yǔyán chúle jìzhù dìngyì, hái yào zhùyì shénme?</div>\n              <div class=\"vi\">Học ngôn ngữ ngoài nhớ định nghĩa còn cần chú ý gì?</div>\n              <div class=\"zh\" style=\"margin-top:4px; color:#334155;\">A. 真实语境 | B. 笔画顺序 | C. 字体颜色 | D. 书本大小</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: A. 真实语境</strong></div>\n            </div><button class=\"toggle-btn\" style=\"margin-top:10px;\" onclick=\"this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))\">Hiện / Ẩn đáp án</button></div>"},
+    'b15-a1': {"badges": ["第15课 · 复习(二)", "细读 · Đọc kỹ", "HSK 4–6"], "titleZh": "梁思成的《拙匠随笔》", "titlePy": "Liáng Sīchéng de “Zhuōjiàng Suíbǐ”", "titleVi": "Tản văn “Chuyết Tượng Tùy Bút” của Lương Tư Thành (复习二)", "paragraphs": [{"num": "Đoạn 1", "zh": "著名<span class=\"nw\">建筑</span>学家梁思成把自己的随笔集命名为《拙匠随笔》，他<span class=\"nw\">谦虚</span>地把自己比作一名“笨拙的工匠”，体现了他对待<span class=\"nw\">学问</span>严谨而踏实的态度。", "py": "Zhùmíng jiànzhùxuéjiā Liáng Sīchéng bǎ zìjǐ de suíbǐjí mìngmíng wéi “Zhuōjiàng Suíbǐ”, tā qiānxū de bǎ zìjǐ bǐzuò yì míng “bènzhuō de gōngjiàng”, tǐxiàn le tā duìdài xuéwèn yánjǐn ér tàshí de tàidu.", "vi": "Nhà kiến trúc học nổi tiếng Lương Tư Thành đặt tên tập tùy bút của mình là “Chuyết Tượng Tùy Bút”; ông khiêm tốn ví mình là “người thợ vụng về”, thể hiện thái độ nghiêm túc và vững chắc với học thuật."}, {"num": "Đoạn 2", "zh": "为了<span class=\"nw\">保护</span>中国古代建筑，他走遍大江南北，亲自<span class=\"nw\">测量</span>、绘制了大量珍贵的古建筑图纸，留下了极其宝贵的<span class=\"nw\">遗产</span>。", "py": "Wèile bǎohù Zhōngguó gǔdài jiànzhù, tā zǒubiàn dàjiāng nánběi, qīnzì cèliáng, huìzhì le dàliàng zhēnguì de gǔ jiànzhù túzhǐ, liúxià le jíqí bǎoguì de yíchǎn.", "vi": "Để bảo vệ kiến trúc cổ Trung Hoa, ông đi khắp mọi miền đất nước, tự tay đo đạc và vẽ lại hàng loạt bản vẽ quý giá, để lại di sản vô cùng trân quý."}, {"num": "Đoạn 3", "zh": "真正的<span class=\"nw\">大师</span>从不炫耀自己，而是用毕生的<span class=\"nw\">坚持</span>去守护文化与历史。", "py": "Zhēnzhèng de dàshī cóng bù xuànyào zìjǐ, érshì yòng bìshēng de jiānchí qù shǒuhù wénhuà yǔ lìshǐ.", "vi": "Bậc thầy thực sự chưa bao giờ khoe khoang bản thân, mà dùng sự kiên trì cả đời để gìn giữ văn hóa và lịch sử."}], "vocabList": [{"w": "建筑", "py": "jiànzhù", "vi": "Kiến trúc", "lvl": "HSK 5", "icon": "🏛️", "exZh": "他保护中国古代<span class=\"nw\">建筑</span>。", "exPy": "Tā bǎohù Zhōngguó gǔdài jiànzhù.", "exVi": "Ông bảo vệ kiến trúc cổ Trung Quốc."}, {"w": "谦虚", "py": "qiānxū", "vi": "Khiêm tốn", "lvl": "HSK 5", "icon": "🙇", "exZh": "他<span class=\"nw\">谦虚</span>地称自己为拙匠。", "exPy": "Tā qiānxū de chēng zìjǐ wéi zhuōjiàng.", "exVi": "Ông khiêm tốn gọi mình là người thợ vụng."}, {"w": "学问", "py": "xuéwèn", "vi": "Học vấn, kiến thức", "lvl": "HSK 5", "icon": "🎓", "exZh": "对待<span class=\"nw\">学问</span>严谨踏实。", "exPy": "Duìdài xuéwèn yánjǐn tàshí.", "exVi": "Đối với học vấn nghiêm túc vững vàng."}, {"w": "测量", "py": "cèliáng", "vi": "Đo đạc", "lvl": "HSK 6+", "icon": "📐", "exZh": "他亲自<span class=\"nw\">测量</span>古建筑。", "exPy": "Tā qīnzì cèliáng gǔ jiànzhù.", "exVi": "Ông tự tay đo đạc kiến trúc cổ."}, {"w": "遗产", "py": "yíchǎn", "vi": "Di sản", "lvl": "HSK 6+", "icon": "🏺", "exZh": "留下了宝贵的文化<span class=\"nw\">遗产</span>。", "exPy": "Liúxià le bǎoguì de wénhuà yíchǎn.", "exVi": "Để lại di sản văn hóa quý báu."}, {"w": "大师", "py": "dàshī", "vi": "Bậc thầy, đại sư", "lvl": "HSK 5", "icon": "🌟", "exZh": "真正的<span class=\"nw\">大师</span>从不炫耀。", "exPy": "Zhēnzhèng de dàshī cóng bù xuànyào.", "exVi": "Bậc thầy thực sự không bao giờ khoe khoang."}], "grammarList": [{"title": "1. 从不……，而是用……去……", "desc": "Tương phản giữa điều không làm và hành động kiên định.", "exZh": "真正的大师<span class=\"gp-key\">从不</span>炫耀，<span class=\"gp-key\">而是用</span>坚持<span class=\"gp-key\">去</span>守护历史。", "exPy": "Zhēnzhèng de dàshī cóng bù xuànyào, érshì yòng jiānchí qù shǒuhù lìshǐ.", "exVi": "Bậc thầy thực sự không bao giờ khoe khoang, mà dùng kiên trì gìn giữ lịch sử."}], "matchPairs": [{"id": "1", "zh": "建筑", "icon": "🏛️", "vi": "Kiến trúc"}, {"id": "2", "zh": "谦虚", "icon": "🙇", "vi": "Khiêm tốn"}, {"id": "3", "zh": "学问", "icon": "🎓", "vi": "Học vấn"}, {"id": "4", "zh": "测量", "icon": "📐", "vi": "Đo đạc"}, {"id": "5", "zh": "遗产", "icon": "🏺", "vi": "Di sản"}, {"id": "6", "zh": "大师", "icon": "🌟", "vi": "Bậc thầy"}], "quizQuestions": [{"icon": "🙇", "qZh": "梁思成十分 ___，把自己比作“笨拙的工匠”。", "qPy": "Liáng Sīchéng shífēn ___, bǎ zìjǐ bǐzuò “bènzhuō de gōngjiàng”.", "qVi": "Lương Tư Thành vô cùng ___, ví mình là “người thợ vụng”.", "opts": ["谦虚 (qiānxū)", "骄傲 (jiāo'ào)", "调皮 (tiáopí)", "紧张 (jǐnzhāng)"], "ans": 0}, {"icon": "📐", "qZh": "为了保护古建筑，他亲自 ___ 并绘制图纸。", "qPy": "Wèile bǎohù gǔ jiànzhù, tā qīnzì ___ bìng huìzhì túzhǐ.", "qVi": "Để bảo vệ kiến trúc cổ, ông tự tay ___ và vẽ bản vẽ.", "opts": ["测量 (cèliáng)", "炫耀 (xuànyào)", "背诵 (bèisòng)", "收藏 (shōucáng)"], "ans": 0}, {"icon": "🏺", "qZh": "他为后人留下了极其宝贵的 ___。", "qPy": "Tā wèi hòurén liúxià le jíqí bǎoguì de ___.", "qVi": "Ông để lại cho đời sau ___ vô cùng quý báu.", "opts": ["遗产 (yíchǎn)", "态度 (tàidu)", "年龄 (niánlíng)", "地址 (dìzhǐ)"], "ans": 0}], "exercisesHtml": "<div class=\"card\"><h3 style=\"color:#dc2626; margin-bottom:10px;\">一、阅读理解练习 (Bài tập đọc hiểu · Có Pinyin & dịch nghĩa)</h3>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">1. 梁思成是著名的建筑学家。</div>\n              <div class=\"py\">Liáng Sīchéng shì zhùmíng de jiànzhùxuéjiā.</div>\n              <div class=\"vi\">Lương Tư Thành là nhà kiến trúc học nổi tiếng.</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: √</strong></div>\n            </div>\n            <div style=\"padding:10px 0; border-bottom:1px dashed #e2e8f0;\">\n              <div class=\"zh\">2. 他把自己的随笔集叫《拙匠随笔》说明他什么品质？</div>\n              <div class=\"py\">Tā bǎ zìjǐ de suíbǐjí jiào “Zhuōjiàng Suíbǐ” shuōmíng tā shénme pǐnzhì?</div>\n              <div class=\"vi\">Ông đặt tên tập tùy bút là “Chuyết Tượng Tùy Bút” cho thấy phẩm chất gì?</div>\n              <div class=\"zh\" style=\"margin-top:4px; color:#334155;\">A. 骄傲 | B. 谦虚严谨 | C. 害怕失败 | D. 不爱工作</div>\n              <div class=\"answer-box\" style=\"margin-top:6px; padding:6px 10px;\"><strong style=\"color:#b45309;\">Đáp án: B. 谦虚严谨</strong></div>\n            </div><button class=\"toggle-btn\" style=\"margin-top:10px;\" onclick=\"this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))\">Hiện / Ẩn đáp án</button></div>"}
+  };
+
+  let currentLessonId = 'b1-a1';
+  let selectedMatch = null;
+  let matchedCount = 0;
+
+  function loadLesson(id, btn) {
+    const data = LESSONS[id];
+    if (!data) return;
+    currentLessonId = id;
+
+    document.getElementById('customLessonContainer').style.display = 'none';
+    document.getElementById('lessonContainer').style.display = 'block';
+
+    document.querySelectorAll('.sidebar-nav .lesson-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    // Hero
+    document.getElementById('heroBox').innerHTML = `
+      <div class="hero-top">
+        <span class="badge badge-red">${data.badges[0]}</span>
+        <span class="badge badge-blue">${data.badges[1]}</span>
+        <span class="badge badge-green">${data.badges[2]}</span>
+      </div>
+      <h2 class="zh">${data.titleZh}</h2>
+      <div class="py">${data.titlePy}</div>
+      <div class="vi">${data.titleVi}</div>
+    `;
+
+    // Stop any active speech when switching lessons
+    stopSpeech();
+
+    // Reading
+    document.getElementById('readingContent').innerHTML = data.paragraphs.map((p, idx) => `
+      <div class="card para-card" id="para-${idx}">
+        <div class="para-header">
+          <span class="para-num">${p.num}</span>
+          <button class="tts-btn" id="tts-btn-${idx}" onclick="toggleSpeakParagraph(${idx})">🔊 Nghe đoạn này</button>
+        </div>
+        <div class="zh">${p.zh}</div>
+        <div class="py" style="margin-top:6px;">${p.py}</div>
+        <div class="vi" style="margin-top:6px;">${p.vi}</div>
+      </div>
+    `).join('');
+
+    // Vocab
+    document.querySelectorAll('#vocabFilterBar .toggle-btn').forEach((b, i) => b.classList.toggle('on', i === 0));
+    renderVocab('ALL');
+
+    // Grammar
+    document.getElementById('grammarContent').innerHTML = data.grammarList.map(g => `
+      <div class="card gp-card">
+        <div class="gp-title">${g.title}</div>
+        <div class="vi" style="margin-bottom:8px;">${g.desc}</div>
+        <div class="gp-ex">
+          <div class="zh">${g.exZh}</div>
+          <div class="py" style="margin-top:4px;">${g.exPy}</div>
+          <div class="vi" style="margin-top:4px;">${g.exVi}</div>
+        </div>
+      </div>
+    `).join('');
+
+    // Games
+    initMatchGame();
+    initMemoryGame();
+    initListenQuiz();
+    document.getElementById('quickQuizArea').innerHTML = data.quizQuestions.map((q, idx) => `
+      <div style="padding:14px; border:1px solid #e2e8f0; border-radius:12px; margin-top:12px; background:#f8fafc;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+          <span style="font-size:28px;">${q.icon}</span>
+          <span class="badge badge-blue">Câu ${idx + 1}</span>
+        </div>
+        <div class="zh">${q.qZh}</div>
+        <div class="py">${q.qPy}</div>
+        <div class="vi">${q.qVi}</div>
+        ${q.opts.map((opt, oi) => `<button class="quiz-opt zh" style="font-size:20pt;" onclick="checkQuiz(this, ${oi === q.ans})">${String.fromCharCode(65 + oi)}. ${opt}</button>`).join('')}
+      </div>
+    `).join('');
+
+    // Exercises
+    document.getElementById('exercisesContent').innerHTML = data.exercisesHtml;
+
+    // Reset to first tab
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+    document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === 0));
+    document.getElementById('sidebar').classList.remove('open');
+  }
+
+  function renderVocab(filter = 'ALL') {
+    const vocabList = LESSONS[currentLessonId].vocabList;
+    const items = filter === 'ALL' ? vocabList : vocabList.filter(v => v.lvl === filter);
+    document.getElementById('vocabGrid').innerHTML = items.map(v => `
+      <div class="vcard">
+        <div class="vcard-top">
+          <div class="vcard-icon">${v.icon}</div>
+          <span class="badge ${v.lvl === 'HSK 4' ? 'badge-green' : v.lvl === 'HSK 5' ? 'badge-blue' : 'badge-red'}">${v.lvl}</span>
+        </div>
+        <div class="zh-word">${v.w}</div>
+        <div class="py">${v.py}</div>
+        <div class="vi" style="font-weight:600; color:#0f172a;">${v.vi}</div>
+        <div class="vcard-ex">
+          <div class="zh" style="font-size:20pt;">${v.exZh}</div>
+          <div class="py" style="margin-top:4px;">${v.exPy}</div>
+          <div class="vi" style="margin-top:4px;">${v.exVi}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterVocab(lvl, btn) {
+    btn.parentElement.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    renderVocab(lvl);
+  }
+
+  function initMatchGame() {
+    const matchPairs = LESSONS[currentLessonId].matchPairs;
+    selectedMatch = null;
+    matchedCount = 0;
+    document.getElementById('matchScore').textContent = `Đúng: 0 / ${matchPairs.length}`;
+    const cards = [];
+    matchPairs.forEach(p => {
+      cards.push({ id: p.id, side: 'zh', html: `<span class="zh" style="color:#dc2626; font-weight:700;">${p.zh}</span>` });
+      cards.push({ id: p.id, side: 'vi', html: `<span style="font-size:24px;">${p.icon}</span><span class="vi" style="font-weight:600;">${p.vi}</span>` });
+    });
+    cards.sort(() => Math.random() - 0.5);
+    const grid = document.getElementById('matchGrid');
+    grid.innerHTML = '';
+    cards.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'match-btn';
+      btn.innerHTML = c.html;
+      btn.onclick = () => handleMatchClick(btn, c, matchPairs.length);
+      grid.appendChild(btn);
+    });
+  }
+
+  function handleMatchClick(btn, card, total) {
+    if (btn.classList.contains('matched') || btn.classList.contains('selected')) return;
+    if (!selectedMatch) {
+      selectedMatch = { btn, card };
+      btn.classList.add('selected');
+      return;
+    }
+    if (selectedMatch.card.side === card.side) {
+      selectedMatch.btn.classList.remove('selected');
+      selectedMatch = { btn, card };
+      btn.classList.add('selected');
+      return;
+    }
+    if (selectedMatch.card.id === card.id) {
+      selectedMatch.btn.classList.remove('selected');
+      selectedMatch.btn.classList.add('matched');
+      btn.classList.add('matched');
+      selectedMatch = null;
+      matchedCount++;
+      document.getElementById('matchScore').textContent = `Đúng: ${matchedCount} / ${total}`;
+    } else {
+      const prev = selectedMatch.btn;
+      btn.classList.add('wrong');
+      prev.classList.add('wrong');
+      setTimeout(() => {
+        btn.classList.remove('wrong', 'selected');
+        prev.classList.remove('wrong', 'selected');
+      }, 450);
+      selectedMatch = null;
+    }
+  }
+
+  function checkQuiz(btn, isCorrect) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'incorrect'));
+    btn.classList.add(isCorrect ? 'correct' : 'incorrect');
+  }
+
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopSpeech();
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  function toggleLayer(type) {
+    const area = document.getElementById('tab-reading');
+    if (type === 'py') {
+      area.classList.toggle('hide-py');
+      document.getElementById('btnPy').classList.toggle('on');
+    } else {
+      area.classList.toggle('hide-vi');
+      document.getElementById('btnVi').classList.toggle('on');
+    }
+  }
+
+  function toggleAllAnswers() {
+    const boxes = document.querySelectorAll('#exercisesContent .answer-box');
+    const anyHidden = Array.from(boxes).some(b => !b.classList.contains('show'));
+    boxes.forEach(b => b.classList.toggle('show', anyHidden));
+  }
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+  // Custom Lessons in localStorage
+  const LS_KEY = 'fzh_ii_custom_lessons';
+  function getCustomLessons() {
+    try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch { return []; }
+  }
+  function renderCustomSidebar() {
+    const list = getCustomLessons();
+    const wrap = document.getElementById('customLessonsList');
+    wrap.innerHTML = list.length ? `<div class="nav-label" style="margin-top:12px;">Bài tự thêm</div>` : '';
+    list.forEach((l, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'lesson-btn';
+      btn.innerHTML = `<span>📝</span><span>${l.titleZh}</span>`;
+      btn.onclick = () => showCustomLesson(i);
+      wrap.appendChild(btn);
+    });
+  }
+  function openAddModal() { document.getElementById('addModal').classList.add('open'); }
+  function closeAddModal() { document.getElementById('addModal').classList.remove('open'); }
+  function saveCustomLesson() {
+    const titleZh = document.getElementById('newTitleZh').value.trim();
+    if (!titleZh) return alert('Vui lòng nhập tên bài đọc!');
+    const list = getCustomLessons();
+    list.push({
+      titleZh,
+      titlePy: document.getElementById('newTitlePy').value.trim(),
+      titleVi: document.getElementById('newTitleVi').value.trim(),
+      bodyZh: document.getElementById('newBodyZh').value.trim(),
+      bodyPy: document.getElementById('newBodyPy').value.trim(),
+      bodyVi: document.getElementById('newBodyVi').value.trim()
+    });
+    localStorage.setItem(LS_KEY, JSON.stringify(list));
+    closeAddModal();
+    renderCustomSidebar();
+    showCustomLesson(list.length - 1);
+  }
+  function showCustomLesson(idx) {
+    const l = getCustomLessons()[idx];
+    document.getElementById('lessonContainer').style.display = 'none';
+    const box = document.getElementById('customLessonContainer');
+    box.style.display = 'block';
+    box.innerHTML = `
+      <div class="hero">
+        <div class="hero-top"><span class="badge badge-blue">Bài tự thêm</span></div>
+        <h2 class="zh">${l.titleZh}</h2>
+        <div class="py">${l.titlePy}</div>
+        <div class="vi">${l.titleVi}</div>
+      </div>
+      <div class="card para-card">
+        <div class="zh">${l.bodyZh.replace(/\n/g, '<br>')}</div>
+        <div class="py" style="margin-top:8px;">${l.bodyPy.replace(/\n/g, '<br>')}</div>
+        <div class="vi" style="margin-top:8px;">${l.bodyVi.replace(/\n/g, '<br>')}</div>
+      </div>
+      <button class="toggle-btn" onclick="loadLesson('b1-a1', document.querySelector('[data-lesson=b1-a1]'))">← Quay lại Bài 1</button>
+    `;
+    document.getElementById('sidebar').classList.remove('open');
+  }
+
+
+  // Text-to-Speech (Đọc tự động bằng giọng tiếng Trung zh-CN)
+  let isReadingAll = false;
+  let speakingIdx = null;
+  let readAllQueue = [];
+
+  function stripHtml(html) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || '';
+  }
+
+  function clearSpeechHighlight() {
+    document.querySelectorAll('.para-card.speaking').forEach(el => el.classList.remove('speaking'));
+    document.querySelectorAll('.tts-btn[id^="tts-btn-"]').forEach(btn => {
+      btn.classList.remove('playing');
+      btn.textContent = '🔊 Nghe đoạn này';
+    });
+    const btnAll = document.getElementById('btnReadAll');
+    const btnStop = document.getElementById('btnStopAll');
+    if (btnAll) {
+      btnAll.classList.remove('playing');
+      btnAll.textContent = '▶️ Đọc toàn bài';
+    }
+    if (btnStop) btnStop.style.display = 'none';
+  }
+
+  function stopSpeech() {
+    isReadingAll = false;
+    speakingIdx = null;
+    readAllQueue = [];
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    clearSpeechHighlight();
+  }
+
+  function getStandardMandarinVoices() {
+    if (!('speechSynthesis' in window)) return [];
+    const voices = window.speechSynthesis.getVoices() || [];
+    const blocked = ['hk', 'tw', 'mo', 'yue', 'canton', 'hong kong', 'taiwan', 'hakka', 'hokkien', 'minnan', 'shanghainese', 'sichuan'];
+    const standard = voices.filter(v => {
+      const lang = (v.lang || '').toLowerCase();
+      const name = (v.name || '').toLowerCase();
+      if (blocked.some(b => lang.includes(b) || name.includes(b))) return false;
+      return lang === 'zh-cn' || lang === 'cmn-hans-cn' || lang.startsWith('zh-hans');
+    });
+    const priority = ['xiaoxiao', 'yunxi', 'xiaoyi', 'yunjian', 'google 普通话', 'huihui', 'kangkang', 'yaoyao', 'tingting'];
+    standard.sort((a, b) => {
+      const an = (a.name || '').toLowerCase();
+      const bn = (b.name || '').toLowerCase();
+      const ai = priority.findIndex(p => an.includes(p));
+      const bi = priority.findIndex(p => bn.includes(p));
+      return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+    });
+    return standard;
+  }
+
+  function populateVoiceDropdown() {
+    const sel = document.getElementById('ttsVoiceSelect');
+    const badge = document.getElementById('voiceStatusBadge');
+    if (!sel) return;
+    const list = getStandardMandarinVoices();
+    const prev = sel.value;
+    sel.innerHTML = '';
+    if (!list.length) {
+      sel.innerHTML = '<option value="">Giọng chuẩn zh-CN (mặc định)</option>';
+      if (badge) badge.textContent = '🎙️ Chuẩn zh-CN';
+      return;
+    }
+    list.forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v.name;
+      opt.textContent = `${v.name} (${v.lang})`;
+      sel.appendChild(opt);
+    });
+    if (prev && list.some(v => v.name === prev)) sel.value = prev;
+    if (badge) badge.textContent = `🎙️ ${list[0].name.split(' ').slice(0, 2).join(' ')} (普通话)`;
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = populateVoiceDropdown;
+    setTimeout(populateVoiceDropdown, 300);
+  }
+
+  function pickChineseVoice() {
+    const list = getStandardMandarinVoices();
+    const sel = document.getElementById('ttsVoiceSelect');
+    if (sel && sel.value) {
+      const chosen = list.find(v => v.name === sel.value);
+      if (chosen) return chosen;
+    }
+    return list[0] || null;
+  }
+
+  function speakText(text, onEnd, onError) {
+    if (!('speechSynthesis' in window)) {
+      alert('Trình duyệt của bạn không hỗ trợ đọc tự động (Text-to-Speech). Vui lòng dùng Chrome hoặc Edge.');
+      if (onError) onError();
+      return;
+    }
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'zh-CN';
+    const speedEl = document.getElementById('ttsSpeed');
+    utter.rate = speedEl ? parseFloat(speedEl.value) : 0.9;
+    const voice = pickChineseVoice();
+    if (voice) utter.voice = voice;
+    utter.onend = () => { if (onEnd) onEnd(); };
+    utter.onerror = () => { if (onError) onError(); };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function toggleSpeakParagraph(idx) {
+    if (speakingIdx === idx && !isReadingAll) {
+      stopSpeech();
+      return;
+    }
+    stopSpeech();
+    const data = LESSONS[currentLessonId];
+    if (!data || !data.paragraphs[idx]) return;
+
+    speakingIdx = idx;
+    const card = document.getElementById('para-' + idx);
+    const btn = document.getElementById('tts-btn-' + idx);
+    if (card) card.classList.add('speaking');
+    if (btn) {
+      btn.classList.add('playing');
+      btn.textContent = '⏹ Dừng';
+    }
+    const cleanText = stripHtml(data.paragraphs[idx].zh);
+    speakText(
+      cleanText,
+      () => {
+        if (speakingIdx === idx && !isReadingAll) stopSpeech();
+      },
+      () => {
+        stopSpeech();
+      }
+    );
+  }
+
+  function readAllParagraphs() {
+    if (isReadingAll) {
+      stopSpeech();
+      return;
+    }
+    stopSpeech();
+    const data = LESSONS[currentLessonId];
+    if (!data || !data.paragraphs.length) return;
+
+    isReadingAll = true;
+    readAllQueue = data.paragraphs.map((_, i) => i);
+    const btnAll = document.getElementById('btnReadAll');
+    const btnStop = document.getElementById('btnStopAll');
+    if (btnAll) {
+      btnAll.classList.add('playing');
+      btnAll.textContent = '🔊 Đang đọc...';
+    }
+    if (btnStop) btnStop.style.display = 'inline-flex';
+
+    playNextInQueue();
+  }
+
+  function playNextInQueue() {
+    if (!isReadingAll || !readAllQueue.length) {
+      stopSpeech();
+      return;
+    }
+    const idx = readAllQueue.shift();
+    speakingIdx = idx;
+
+    document.querySelectorAll('.para-card.speaking').forEach(el => el.classList.remove('speaking'));
+    document.querySelectorAll('.tts-btn[id^="tts-btn-"]').forEach(btn => {
+      btn.classList.remove('playing');
+      btn.textContent = '🔊 Nghe đoạn này';
+    });
+
+    const card = document.getElementById('para-' + idx);
+    const btn = document.getElementById('tts-btn-' + idx);
+    if (card) {
+      card.classList.add('speaking');
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (btn) {
+      btn.classList.add('playing');
+      btn.textContent = '🔊 Đang đọc';
+    }
+
+    const cleanText = stripHtml(LESSONS[currentLessonId].paragraphs[idx].zh);
+    speakText(
+      cleanText,
+      () => {
+        if (isReadingAll) playNextInQueue();
+      },
+      () => {
+        stopSpeech();
+      }
+    );
+  }
+
+  // Stop speech when leaving page
+  window.addEventListener('beforeunload', stopSpeech);
+
+
+  // Game 2: Memory Flip (Illustrated)
+  let memFirst = null;
+  let memLock = false;
+  let memMatched = 0;
+
+  function initMemoryGame() {
+    const pairs = LESSONS[currentLessonId].matchPairs || [];
+    memFirst = null;
+    memLock = false;
+    memMatched = 0;
+    const scoreEl = document.getElementById('memScore');
+    if (scoreEl) scoreEl.textContent = `Cặp đúng: 0 / ${pairs.length}`;
+    const grid = document.getElementById('memoryGrid');
+    if (!grid) return;
+
+    const cards = [];
+    pairs.forEach(p => {
+      cards.push({ id: p.id, front: `<span class="zh" style="color:#dc2626; font-weight:700;">${p.zh}</span>` });
+      cards.push({ id: p.id, front: `<span style="font-size:32px;">${p.icon}</span><span class="vi" style="font-size:12pt; font-weight:600;">${p.vi}</span>` });
+    });
+    cards.sort(() => Math.random() - 0.5);
+    grid.innerHTML = '';
+    cards.forEach(() => {});
+    cards.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'mem-card';
+      btn.innerHTML = `<span style="font-size:24px;">?</span>`;
+      btn.onclick = () => {
+        if (memLock || btn.classList.contains('flipped') || btn.classList.contains('matched')) return;
+        btn.classList.add('flipped');
+        btn.innerHTML = c.front;
+        if (!memFirst) {
+          memFirst = { btn, card: c };
+          return;
+        }
+        if (memFirst.card.id === c.id) {
+          memFirst.btn.classList.add('matched');
+          btn.classList.add('matched');
+          memFirst = null;
+          memMatched++;
+          if (scoreEl) scoreEl.textContent = `Cặp đúng: ${memMatched} / ${pairs.length}`;
+        } else {
+          memLock = true;
+          const prev = memFirst.btn;
+          setTimeout(() => {
+            prev.classList.remove('flipped');
+            prev.innerHTML = `<span style="font-size:24px;">?</span>`;
+            btn.classList.remove('flipped');
+            btn.innerHTML = `<span style="font-size:24px;">?</span>`;
+            memFirst = null;
+            memLock = false;
+          }, 700);
+        }
+      };
+      grid.appendChild(btn);
+    });
+  }
+
+  // Game 3: Audio Listening Quiz (Native Putonghua voice -> Choose illustrated word)
+  function initListenQuiz() {
+    const area = document.getElementById('listenQuizArea');
+    if (!area) return;
+    const vocab = (LESSONS[currentLessonId].vocabList || []).slice(0, 4);
+    if (vocab.length < 2) { area.innerHTML = ''; return; }
+    area.innerHTML = vocab.map((target, idx) => {
+      const others = (LESSONS[currentLessonId].vocabList || []).filter(v => v.w !== target.w).sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [target, ...others].sort(() => Math.random() - 0.5);
+      return `
+        <div style="padding:14px; border:1px solid #e2e8f0; border-radius:12px; margin-top:12px; background:#f8fafc;">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            <span class="badge badge-red">Câu nghe ${idx + 1}</span>
+            <button class="tts-btn" onclick="stopSpeech(); speakText('${target.w}');">🔊 Nghe từ mới (chuẩn 普通话)</button>
+          </div>
+          <div class="game-grid" style="margin-top:8px;">
+            ${opts.map(o => `
+              <button class="match-btn" onclick="checkListenOpt(this, ${o.w === target.w})">
+                <span style="font-size:28px;">${o.icon}</span>
+                <span class="zh" style="font-size:18pt; font-weight:700; color:#dc2626;">${o.w}</span>
+                <span class="vi" style="font-size:12pt;">${o.vi}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function checkListenOpt(btn, ok) {
+    const wrap = btn.parentElement;
+    wrap.querySelectorAll('.match-btn').forEach(b => b.classList.remove('matched', 'wrong'));
+    btn.classList.add(ok ? 'matched' : 'wrong');
+  }
+
+  // Initial load
+  loadLesson('b1-a1', document.querySelector('[data-lesson="b1-a1"]'));
+  renderCustomSidebar();
+</script>
+</body>
+</html>

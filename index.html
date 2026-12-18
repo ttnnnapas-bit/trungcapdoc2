@@ -447,6 +447,57 @@
       font-size: 14px;
     }
 
+
+    /* TTS Audio Controls */
+    .para-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .para-header .para-num {
+      margin-bottom: 0;
+    }
+    .tts-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #fecaca;
+      background: #fff;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tts-btn:hover {
+      background: var(--red-soft);
+    }
+    .tts-btn.playing {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .para-card.speaking {
+      background: #fffbeb;
+      border-left-color: #d97706;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.12);
+    }
+    .tts-speed {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+
     @media (max-width: 900px) {
       .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
@@ -498,6 +549,24 @@
         <span>🔒</span><span>实用阅读：四合院和胡同</span>
       </button>
 
+      
+      <div class="nav-label" style="margin-top:10px;">第3课 · Bài 3</div>
+      <button class="lesson-btn" data-lesson="b3-a1" onclick="loadLesson('b3-a1', this)">
+        <span>📖</span><span>文章一：羊和鸭</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn.')">
+        <span>🔒</span><span>文章二：漫谈《明朝那些事儿》</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn.')">
+        <span>🔒</span><span>文章三：“汉语桥”世界大学生中文比赛</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn.')">
+        <span>🔒</span><span>文章四：神奇的纳米领带</span>
+      </button>
+      <button class="lesson-btn locked" onclick="alert('Bài này chưa được biên soạn.')">
+        <span>🔒</span><span>实用阅读：水立方</span>
+      </button>
+
       <div id="customLessonsList"></div>
     </div>
     <button class="add-lesson-btn" onclick="openAddModal()">+ Thêm bài đọc mới</button>
@@ -528,6 +597,14 @@
         <div class="toolbar">
           <button class="toggle-btn on" id="btnPy" onclick="toggleLayer('py')">Hiện Pinyin</button>
           <button class="toggle-btn on" id="btnVi" onclick="toggleLayer('vi')">Hiện dịch nghĩa</button>
+          <button class="tts-btn" id="btnReadAll" onclick="readAllParagraphs()">▶️ Đọc toàn bài</button>
+          <button class="tts-btn" id="btnStopAll" onclick="stopSpeech()" style="display:none;">⏹ Dừng</button>
+          <select id="ttsSpeed" class="tts-speed" title="Tốc độ đọc">
+            <option value="0.75">0.75x (Chậm)</option>
+            <option value="0.9" selected>0.9x (Vừa)</option>
+            <option value="1.0">1.0x (Chuẩn)</option>
+            <option value="1.2">1.2x (Nhanh)</option>
+          </select>
           <span style="font-size:13px; color:#64748b;">Chú thích: <strong style="color:#dc2626;">Chữ đỏ</strong> = Từ mới HSK 4+ | <strong style="color:#1d4ed8; font-style:italic;">Xanh in nghiêng</strong> = Pinyin</span>
         </div>
         <div id="readingContent"></div>
@@ -1018,6 +1095,190 @@
           </div>
         </div>
       `
+    },
+
+    'b3-a1': {
+      badges: ['第3课 · 文章一', '细读 · Đọc kỹ', 'HSK 4–6'],
+      titleZh: '羊和鸭',
+      titlePy: 'Yáng hé yā',
+      titleVi: 'Dê/cừu và vịt (Nguồn: tản văn của Phong Tử Khải)',
+      paragraphs: [
+        {
+          num: 'Đoạn 1',
+          zh: '有一次，我画一个人<span class="nw">牵</span>两只羊，画了两根<span class="nw">绳子</span>。有一位先生教我：“绳子只要画一根。牵了一只羊，后面的都会跟来。”',
+          py: 'Yǒu yí cì, wǒ huà yí gè rén qiān liǎng zhī yáng, huà le liǎng gēn shéngzi. Yǒu yí wèi xiānsheng jiāo wǒ: “Shéngzi zhǐyào huà yì gēn. Qiān le yì zhī yáng, hòumiàn de dōu huì gēn lái.”',
+          vi: 'Có một lần, tôi vẽ một người dắt hai con dê, vẽ hai sợi dây thừng. Có một vị tiên sinh dạy tôi rằng: “Dây thừng chỉ cần vẽ một sợi thôi. Dắt một con dê đi thì con phía sau cũng sẽ đi theo.”'
+        },
+        {
+          num: 'Đoạn 2',
+          zh: '我一下子明白了，自己生活<span class="nw">经验</span>太少。后来注意<span class="nw">观察</span>，<span class="nw">果然</span>看见：前头牵了一只羊走，后面十几只都会跟着它走。不管是去哪里，没有一只羊<span class="nw">离开</span>羊群。',
+          py: 'Wǒ yíxiàzi míngbai le, zìjǐ shēnghuó jīngyàn tài shǎo. Hòulái zhùyì guānchá, guǒrán kànjiàn: qiántou qiān le yì zhī yáng zǒu, hòumiàn shí jǐ zhī dōu huì gēnzhe tā zǒu. Bùguǎn shì qù nǎli, méiyǒu yì zhī yáng líkāi yángqún.',
+          vi: 'Tôi chợt hiểu ra ngay là kinh nghiệm sống của mình còn quá ít. Về sau để ý quan sát, quả nhiên thấy: phía trước dắt một con dê đi thì mười mấy con phía sau đều đi theo nó. Bất kể là đi đâu, không có con nào rời khỏi đàn.'
+        },
+        {
+          num: 'Đoạn 3',
+          zh: '后来，看见鸭也这样。<span class="nw">赶</span>鸭的人把几百只鸭放到河里，不用绳子连在一起，群鸭<span class="nw">自然</span>地跟着，走在一块儿。<span class="nw">上岸</span>的时候，赶鸭的人只要赶上一两只，<span class="nw">其余</span>的都会跟着上岸。不论是在<span class="nw">港口</span>，还是在小小的河湾，没有一只鸭离开鸭群，走自己的路。',
+          py: 'Hòulái, kànjiàn yā yě zhèyàng. Gǎn yā de rén bǎ jǐ bǎi zhī yā fàng dào hé li, bú yòng shéngzi lián zài yìqǐ, qún yā zìrán de gēnzhe, zǒu zài yíkuàir. Shàng\'àn de shíhou, gǎn yā de rén zhǐyào gǎnshàng yì liǎng zhī, qíyú de dōu huì gēnzhe shàng\'àn. Búlùn shì zài gǎngkǒu, háishi zài xiǎoxiǎo de héwān, méiyǒu yì zhī yā líkāi yāqún, zǒu zìjǐ de lù.',
+          vi: 'Sau đó, tôi thấy loài vịt cũng vậy. Người chăn vịt thả mấy trăm con vịt xuống sông, không cần dùng dây buộc lại với nhau, cả đàn vịt tự nhiên đi theo nhau thành một khối. Khi lên bờ, người chăn vịt chỉ cần lùa một hai con lên, những con còn lại đều sẽ theo nhau lên bờ. Bất luận là ở bến cảng hay ở khúc sông nhỏ, không có con vịt nào tách đàn mà đi đường riêng.'
+        },
+        {
+          num: 'Đoạn 4',
+          zh: '放羊的和赶鸭的人，就<span class="nw">利用</span>它们这种<span class="nw">特点</span>，完成他们的工作。',
+          py: 'Fàng yáng de hé gǎn yā de rén, jiù lìyòng tāmen zhè zhǒng tèdiǎn, wánchéng tāmen de gōngzuò.',
+          vi: 'Những người chăn dê và chăn vịt chính là lợi dụng đặc điểm này của chúng để hoàn thành công việc của mình.'
+        },
+        {
+          num: 'Đoạn 5',
+          zh: '一位<span class="nw">专门</span>买卖羊的朋友，跟我谈起关于羊的事。他有一只不杀的老羊，因为它很有<span class="nw">用处</span>。他在<span class="nw">乡村</span>买的羊，要装进船里，<span class="nw">运</span>到上海。群羊常常不愿意走上船去，他就把这只老羊牵出来，老羊向群羊叫几声，走到河边上一跳，跳进船中。群羊看见老羊上船了，就都学习它的样子，一个一个地跳进船里去。等一群羊全部上船以后，他又把老羊牵上岸来，<span class="nw">仍然</span>送回羊圈。每次装羊，<span class="nw">必须</span>请这只老羊帮忙。',
+          py: 'Yí wèi zhuānmén mǎimài yáng de péngyou, gēn wǒ tánqǐ guānyú yáng de shì. Tā yǒu yì zhī bù shā de lǎo yáng, yīnwèi tā hěn yǒu yòngchu. Tā zài xiāngcūn mǎi de yáng, yào zhuāng jìn chuán li, yùn dào Shànghǎi. Qún yáng chángcháng bú yuànyì zǒu shàng chuán qù, tā jiù bǎ zhè zhī lǎo yáng qiān chūlái, lǎo yáng xiàng qún yáng jiào jǐ shēng, zǒu dào hébiān shàng yí tiào, tiào jìn chuán zhōng. Qún yáng kànjiàn lǎo yáng shàngchuán le, jiù dōu xuéxí tā de yàngzi, yí gè yí gè de tiào jìn chuán li qù. Děng yì qún yáng quánbù shàngchuán yǐhòu, tā yòu bǎ lǎo yáng qiān shàng\'àn lái, réngrán sòng huí yángjuàn. Měi cì zhuāng yáng, bìxū qǐng zhè zhī lǎo yáng bāngmáng.',
+          vi: 'Một người bạn chuyên buôn bán dê từng kể với tôi chuyện về loài dê. Anh ấy có một con dê già không bao giờ thịt, vì nó rất có ích. Những con dê anh mua ở nông thôn cần chất lên thuyền chở về Thượng Hải. Đàn dê thường không chịu bước lên thuyền, anh bèn dắt con dê già này ra, nó kêu lên mấy tiếng về phía cả đàn, đi tới bờ sông nhảy một cái vào trong thuyền. Đàn dê thấy dê già lên thuyền rồi thì đều bắt chước theo, từng con từng con nhảy vào trong thuyền. Đợi cả đàn lên thuyền hết rồi, anh lại dắt dê già lên bờ, vẫn đưa về lại chuồng dê. Mỗi lần chất dê lên thuyền đều bắt buộc phải nhờ đến con dê già này.'
+        },
+        {
+          num: 'Đoạn 6',
+          zh: '老羊因为有这个用处，活了很长时间。',
+          py: 'Lǎo yáng yīnwèi yǒu zhè ge yòngchu, huó le hěn cháng shíjiān.',
+          vi: 'Con dê già nhờ có công dụng này mà đã sống được rất lâu.'
+        }
+      ],
+      vocabList: [
+        { w: '经验', py: 'jīngyàn', vi: 'Kinh nghiệm', lvl: 'HSK 4', icon: '📘', exZh: '自己生活<span class="nw">经验</span>太少。', exPy: 'Zìjǐ shēnghuó jīngyàn tài shǎo.', exVi: 'Kinh nghiệm sống của bản thân còn quá ít.' },
+        { w: '果然', py: 'guǒrán', vi: 'Quả nhiên', lvl: 'HSK 4', icon: '✅', exZh: '后来注意观察，<span class="nw">果然</span>看见……', exPy: 'Hòulái zhùyì guānchá, guǒrán kànjiàn...', exVi: 'Về sau chú ý quan sát, quả nhiên thấy...' },
+        { w: '离开', py: 'líkāi', vi: 'Rời khỏi', lvl: 'HSK 4', icon: '🚶', exZh: '没有一只羊<span class="nw">离开</span>羊群。', exPy: 'Méiyǒu yì zhī yáng líkāi yángqún.', exVi: 'Không có con dê nào rời khỏi đàn.' },
+        { w: '特点', py: 'tèdiǎn', vi: 'Đặc điểm', lvl: 'HSK 4', icon: '🔍', exZh: '利用它们这种<span class="nw">特点</span>完成工作。', exPy: 'Lìyòng tāmen zhè zhǒng tèdiǎn wánchéng gōngzuò.', exVi: 'Lợi dụng đặc điểm này của chúng để hoàn thành công việc.' },
+        { w: '专门', py: 'zhuānmén', vi: 'Chuyên môn, chuyên về', lvl: 'HSK 4', icon: '🎯', exZh: '一位<span class="nw">专门</span>买卖羊的朋友。', exPy: 'Yí wèi zhuānmén mǎimài yáng de péngyou.', exVi: 'Một người bạn chuyên buôn bán dê.' },
+        { w: '仍然', py: 'réngrán', vi: 'Vẫn cứ, như cũ', lvl: 'HSK 4', icon: '🔁', exZh: '<span class="nw">仍然</span>送回羊圈。', exPy: 'Réngrán sòng huí yángjuàn.', exVi: 'Vẫn đưa trở về chuồng dê.' },
+        { w: '必须', py: 'bìxū', vi: 'Bắt buộc, nhất định phải', lvl: 'HSK 4', icon: '❗', exZh: '每次装羊，<span class="nw">必须</span>请它帮忙。', exPy: 'Měi cì zhuāng yáng, bìxū qǐng tā bāngmáng.', exVi: 'Mỗi lần chất dê lên thuyền đều bắt buộc phải nhờ nó giúp.' },
+        { w: '观察', py: 'guānchá', vi: 'Quan sát', lvl: 'HSK 5', icon: '👀', exZh: '后来注意<span class="nw">观察</span>，果然看见了。', exPy: 'Hòulái zhùyì guānchá, guǒrán kànjiàn le.', exVi: 'Về sau để ý quan sát, quả nhiên đã thấy.' },
+        { w: '利用', py: 'lìyòng', vi: 'Lợi dụng, tận dụng', lvl: 'HSK 5', icon: '⚙️', exZh: '放羊的人<span class="nw">利用</span>它们的习性。', exPy: 'Fàng yáng de rén lìyòng tāmen de xíxìng.', exVi: 'Người chăn dê tận dụng tập tính của chúng.' },
+        { w: '其余', py: 'qíyú', vi: 'Phần còn lại, số còn lại', lvl: 'HSK 5', icon: '🦆', exZh: '<span class="nw">其余</span>的都会跟着上岸。', exPy: 'Qíyú de dōu huì gēnzhe shàng\'àn.', exVi: 'Những con còn lại đều sẽ theo nhau lên bờ.' },
+        { w: '绳子', py: 'shéngzi', vi: 'Dây thừng', lvl: 'HSK 5', icon: '🪢', exZh: '不用<span class="nw">绳子</span>连在一起。', exPy: 'Bú yòng shéngzi lián zài yìqǐ.', exVi: 'Không cần dùng dây thừng nối lại với nhau.' },
+        { w: '牵', py: 'qiān', vi: 'Dắt, kéo theo', lvl: 'HSK 6+', icon: '🐐', exZh: '我画一个人<span class="nw">牵</span>两只羊。', exPy: 'Wǒ huà yí gè rén qiān liǎng zhī yáng.', exVi: 'Tôi vẽ một người dắt hai con dê.' },
+        { w: '赶', py: 'gǎn', vi: 'Lùa, đuổi (vịt/gia súc)', lvl: 'HSK 6+', icon: '🏃', exZh: '<span class="nw">赶</span>鸭的人把鸭放到河里。', exPy: 'Gǎn yā de rén bǎ yā fàng dào hé li.', exVi: 'Người chăn vịt thả vịt xuống sông.' },
+        { w: '港口', py: 'gǎngkǒu', vi: 'Bến cảng', lvl: 'HSK 6+', icon: '⚓', exZh: '不论是在<span class="nw">港口</span>，还是在河湾。', exPy: 'Búlùn shì zài gǎngkǒu, háishi zài héwān.', exVi: 'Bất luận là ở bến cảng hay khúc sông.' }
+      ],
+      grammarList: [
+        {
+          title: '1. 只要……，……就/都…… (chỉ cần..., thì... đều...)',
+          desc: 'Biểu thị điều kiện đủ: chỉ cần đáp ứng vế trước là vế sau tất yếu xảy ra.',
+          exZh: '赶鸭的人<span class="gp-key">只要</span>赶上一两只，其余的<span class="gp-key">都会</span>跟着上岸。',
+          exPy: 'Gǎn yā de rén zhǐyào gǎnshàng yì liǎng zhī, qíyú de dōu huì gēnzhe shàng\'àn.',
+          exVi: 'Người chăn vịt chỉ cần lùa một hai con lên, những con còn lại đều sẽ theo nhau lên bờ.'
+        },
+        {
+          title: '2. 不论 / 不管……，(还是……)，都…… (bất luận/bất kể... hay là..., đều...)',
+          desc: 'Biểu thị kết quả không thay đổi trong bất kỳ hoàn cảnh hay lựa chọn nào.',
+          exZh: '<span class="gp-key">不论</span>是在港口，<span class="gp-key">还是</span>在小小的河湾，没有一只鸭离开鸭群。',
+          exPy: 'Búlùn shì zài gǎngkǒu, háishi zài xiǎoxiǎo de héwān, méiyǒu yì zhī yā líkāi yāqún.',
+          exVi: 'Bất luận là ở bến cảng hay ở khúc sông nhỏ, không có con vịt nào rời khỏi đàn.'
+        },
+        {
+          title: '3. 把 + Tân ngữ + Động từ + Bổ ngữ (Câu chữ 把)',
+          desc: 'Dùng để nhấn mạnh sự tác động hoặc xử lý đối với một đối tượng cụ thể.',
+          exZh: '他<span class="gp-key">把</span>这只老羊牵出来。 / 他又<span class="gp-key">把</span>老羊牵上岸来。',
+          exPy: 'Tā bǎ zhè zhī lǎo yáng qiān chūlái. / Tā yòu bǎ lǎo yáng qiān shàng\'àn lái.',
+          exVi: 'Anh ấy dắt con dê già này ra. / Anh ấy lại dắt con dê già lên bờ.'
+        },
+        {
+          title: '4. 等 + (Sự việc) + 以后，…… (đợi sau khi... rồi thì...)',
+          desc: 'Biểu thị một hành động chỉ xảy ra sau khi sự việc trước hoàn tất.',
+          exZh: '<span class="gp-key">等</span>一群羊全部上船<span class="gp-key">以后</span>，他又把老羊牵上岸来。',
+          exPy: 'Děng yì qún yáng quánbù shàngchuán yǐhòu, tā yòu bǎ lǎo yáng qiān shàng\'àn lái.',
+          exVi: 'Đợi sau khi cả đàn dê lên thuyền hết rồi, anh ấy lại dắt con dê già lên bờ.'
+        }
+      ],
+      matchPairs: [
+        { id: '1', zh: '牵', icon: '🐐', vi: 'Dắt, kéo theo' },
+        { id: '2', zh: '绳子', icon: '🪢', vi: 'Dây thừng' },
+        { id: '3', zh: '观察', icon: '👀', vi: 'Quan sát' },
+        { id: '4', zh: '其余', icon: '🦆', vi: 'Phần còn lại' },
+        { id: '5', zh: '港口', icon: '⚓', vi: 'Bến cảng' },
+        { id: '6', zh: '利用', icon: '⚙️', vi: 'Lợi dụng, tận dụng' }
+      ],
+      quizQuestions: [
+        {
+          icon: '🪢',
+          qZh: '赶鸭的人不用 ___ 把几百只鸭连在一起。',
+          qPy: 'Gǎn yā de rén bú yòng ___ bǎ jǐ bǎi zhī yā lián zài yìqǐ.',
+          qVi: 'Người chăn vịt không cần dùng ___ buộc hàng trăm con vịt lại với nhau.',
+          opts: ['绳子 (shéngzi)', '港口 (gǎngkǒu)', '经验 (jīngyàn)', '特点 (tèdiǎn)'],
+          ans: 0
+        },
+        {
+          icon: '👀',
+          qZh: '后来注意 ___，果然看见后面的羊都会跟来。',
+          qPy: 'Hòulái zhùyì ___, guǒrán kànjiàn hòumiàn de yáng dōu huì gēn lái.',
+          qVi: 'Về sau để ý ___, quả nhiên thấy những con dê phía sau đều đi theo.',
+          opts: ['观察 (guānchá)', '离开 (líkāi)', '必须 (bìxū)', '仍然 (réngrán)'],
+          ans: 0
+        },
+        {
+          icon: '🦆',
+          qZh: '赶鸭的人只要赶上一两只，___ 的都会跟着上岸。',
+          qPy: 'Gǎn yā de rén zhǐyào gǎnshàng yì liǎng zhī, ___ de dōu huì gēnzhe shàng\'àn.',
+          qVi: 'Người chăn vịt chỉ cần lùa một hai con lên, những con ___ đều sẽ theo lên bờ.',
+          opts: ['专门 (zhuānmén)', '其余 (qíyú)', '果然 (guǒrán)', '用处 (yòngchu)'],
+          ans: 1
+        }
+      ],
+      exercisesHtml: `
+        <div class="card">
+          <h3 style="color:#dc2626; margin-bottom:10px;">一、根据文章内容选择填空，完成概要重述。(Chọn cụm từ điền vào chỗ trống)</h3>
+          <div class="py">Yī, gēnjù wénzhāng nèiróng xuǎnzé tiánkòng, wánchéng gàiyào chóngshù.</div>
+          <div style="background:#f8fafc; padding:12px; border-radius:10px; margin:12px 0; border:1px solid #e2e8f0;">
+            <div class="zh">A. 只要赶上一两只 &nbsp; B. 这种习性 &nbsp; C. 没有一只鸭肯离开鸭群，走自己的路 &nbsp; D. 画了两根绳子 &nbsp; E. 不必用绳子连在一起</div>
+            <div class="py">A. zhǐyào gǎnshàng yì liǎng zhī &nbsp; B. zhè zhǒng xíxìng &nbsp; C. méiyǒu yì zhī yā kěn líkāi yāqún, zǒu zìjǐ de lù &nbsp; D. huà le liǎng gēn shéngzi &nbsp; E. bú bì yòng shéngzi lián zài yìqǐ</div>
+            <div class="vi">A. chỉ cần lùa một hai con lên | B. tập tính này | C. không có con vịt nào chịu tách đàn đi đường riêng | D. vẽ hai sợi dây thừng | E. không cần dùng dây buộc lại với nhau</div>
+          </div>
+          <div class="zh">我以前没有生活经验，画羊的时候，我画一个人牵两只羊，( 1 )。有一位先生教我：“绳子只要画一根。牵了一只羊，后面的都会跟来。”<br>后来，看见鸭也如此。赶鸭的人把几百只鸭放到河里，( 2 )，群鸭自然地能互相追随，跟在一块儿。上岸的时候，赶鸭的人 ( 3 )，其余的都会跟着上岸。无论是在港口，还是在小小的河湾，( 4 )。放羊的和赶鸭的就利用它们 ( 5 )，完成他们的工作。那只老羊没有被杀，是因为想让群羊跟着它学。其实老羊本身没有这样坏，而是人利用了它。</div>
+          <div class="py" style="margin-top:6px;">Wǒ yǐqián méiyǒu shēnghuó jīngyàn, huà yáng de shíhou, wǒ huà yí gè rén qiān liǎng zhī yáng, ( 1 ). Yǒu yí wèi xiānsheng jiāo wǒ: “Shéngzi zhǐyào huà yì gēn. Qiān le yì zhī yáng, hòumiàn de dōu huì gēn lái.”<br>Hòulái, kànjiàn yā yě rúcǐ. Gǎn yā de rén bǎ jǐ bǎi zhī yā fàng dào hé li, ( 2 ), qún yā zìrán de néng hùxiāng zhuīsuí, gēn zài yíkuàir. Shàng\'àn de shíhou, gǎn yā de rén ( 3 ), qíyú de dōu huì gēnzhe shàng\'àn. Wúlùn shì zài gǎngkǒu, háishi zài xiǎoxiǎo de héwān, ( 4 ). Fàng yáng de hé gǎn yā de jiù lìyòng tāmen ( 5 ), wánchéng tāmen de gōngzuò. Nà zhī lǎo yáng méiyǒu bèi shā, shì yīnwèi xiǎng ràng qún yáng gēnzhe tā xué. Qíshí lǎo yáng běnshēn méiyǒu zhèyàng huài, érshì rén lìyòng le tā.</div>
+          <div class="vi" style="margin-top:6px;">Trước đây tôi không có kinh nghiệm sống, khi vẽ dê, tôi vẽ một người dắt hai con dê, ( 1 ). Có một vị tiên sinh dạy tôi: “Dây chỉ cần vẽ một sợi thôi. Dắt một con thì con sau sẽ theo.” Sau này thấy vịt cũng vậy. Người chăn vịt thả mấy trăm con xuống sông, ( 2 ), cả đàn tự nhiên đi theo nhau. Lúc lên bờ, người chăn vịt ( 3 ), những con còn lại đều theo lên bờ. Dù ở bến cảng hay khúc sông nhỏ, ( 4 ). Người chăn dê và chăn vịt lợi dụng ( 5 ) của chúng để hoàn thành công việc. Con dê già không bị giết là vì muốn cả đàn học theo nó. Thực ra bản thân nó không xấu như vậy, mà do con người đã lợi dụng nó.</div>
+          <button class="toggle-btn" style="margin-top:10px;" onclick="this.nextElementSibling.classList.toggle('show')">Hiện / Ẩn đáp án</button>
+          <div class="answer-box">
+            <div class="zh" style="color:#b45309; font-weight:700;">Đáp án: 1. D &nbsp;|&nbsp; 2. E &nbsp;|&nbsp; 3. A &nbsp;|&nbsp; 4. C &nbsp;|&nbsp; 5. B</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="color:#dc2626; margin-bottom:10px;">二、根据文章内容判断正误。(Đúng √ / Sai ×)</h3>
+          <div class="py" style="margin-bottom:10px;">Èr, gēnjù wénzhāng nèiróng pànduàn zhèngwù.</div>
+          ${[
+            ['1. “我”画一个人牵两只羊，画了一根绳子。', '“Wǒ” huà yí gè rén qiān liǎng zhī yáng, huà le yì gēn shéngzi.', '“Tôi” vẽ một người dắt hai con dê, vẽ một sợi dây thừng.', '× (Vẽ hai sợi dây thừng — 画了两根绳子)'],
+            ['2. 一位先生教“我”：绳子只要画两根。', 'Yí wèi xiānsheng jiāo “wǒ”: shéngzi zhǐyào huà liǎng gēn.', 'Một vị tiên sinh dạy “tôi”: dây thừng chỉ cần vẽ hai sợi.', '× (Chỉ cần vẽ một sợi — 只要画一根)'],
+            ['3. 前头牵了一只羊走，后面十几只就会跟着。', 'Qiántou qiān le yì zhī yáng zǒu, hòumiàn shí jǐ zhī jiù huì gēnzhe.', 'Phía trước dắt một con dê đi thì mười mấy con phía sau sẽ đi theo.', '√'],
+            ['4. 赶鸭的人只要赶上一两只，其余的都会跟着上岸。', 'Gǎn yā de rén zhǐyào gǎnshàng yì liǎng zhī, qíyú de dōu huì gēnzhe shàng\'àn.', 'Người chăn vịt chỉ cần lùa một hai con lên, những con còn lại đều theo lên bờ.', '√'],
+            ['5. 放羊的和赶鸭的就利用它们这种习性，完成他们自己的工作。', 'Fàng yáng de hé gǎn yā de jiù lìyòng tāmen zhè zhǒng xíxìng, wánchéng tāmen zìjǐ de gōngzuò.', 'Người chăn dê và chăn vịt lợi dụng tập tính này của chúng để hoàn thành công việc.', '√'],
+            ['6. 那只老羊因为老，保全了自己的性命。', 'Nà zhī lǎo yáng yīnwèi lǎo, bǎoquán le zìjǐ de xìngmìng.', 'Con dê già đó vì già nên giữ được mạng sống.', '× (Vì nó rất có ích — 因为它很有用处)']
+          ].map(item => `
+            <div style="padding:10px 0; border-bottom:1px dashed #e2e8f0;">
+              <div class="zh">${item[0]}</div>
+              <div class="py">${item[1]}</div>
+              <div class="vi">${item[2]}</div>
+              <div class="answer-box" style="margin-top:6px; padding:6px 10px;"><strong style="color:#b45309;">Đáp án: ${item[3]}</strong></div>
+            </div>
+          `).join('')}
+          <button class="toggle-btn" style="margin-top:10px;" onclick="this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))">Hiện / Ẩn đáp án phần 二</button>
+        </div>
+
+        <div class="card">
+          <h3 style="color:#dc2626; margin-bottom:10px;">三、根据文章内容选择正确答案。(Chọn đáp án đúng nhất)</h3>
+          <div class="py" style="margin-bottom:10px;">Sān, gēnjù wénzhāng nèiróng xuǎnzé zhèngquè dá\'àn.</div>
+          ${[
+            ['1. “放羊”和“赶鸭”中的“放”和“赶”的意思可以理解为：', '“Fàng yáng” hé “gǎn yā” zhōng de “fàng” hé “gǎn” de yìsi kěyǐ lǐjiě wéi:', 'Chữ “放” trong “放羊” và “赶” trong “赶鸭” có thể hiểu là:', 'A. 管理 (quản lý) | B. 保护 (bảo vệ) | C. 追跑 (đuổi chạy) | D. 买卖 (mua bán)', 'A. 管理'],
+            ['2. 作者开始画羊画得不对，是因为：', 'Zuòzhě kāishǐ huà yáng huà de bú duì, shì yīnwèi:', 'Ban đầu tác giả vẽ dê chưa đúng là vì:', 'A. 不会画 (không biết vẽ) | B. 没有知识 (không có kiến thức) | C. 不知道羊的特点 (không biết đặc điểm của dê) | D. 先生教错了 (tiên sinh dạy sai)', 'C. 不知道羊的特点'],
+            ['3. 鸭子会学习领头鸭子的样子，是因为：', 'Yāzi huì xuéxí lǐngtóu yāzi de yàngzi, shì yīnwèi:', 'Vịt học theo con vịt đầu đàn là vì:', 'A. 跟羊学的 (học theo dê) | B. 自然本性 (bản tính tự nhiên) | C. 跟人学的 (học theo người) | D. 人赶的 (người lùa)', 'B. 自然本性'],
+            ['4. 根据文章，最聪明的应该是：', 'Gēnjù wénzhāng, zuì cōngming de yīnggāi shì:', 'Theo bài đọc, đối tượng thông minh nhất là:', 'A. 动物 (động vật) | B. 人类 (con người) | C. 那位先生 (vị tiên sinh kia) | D. “我”的朋友 (bạn của “tôi”)', 'B. 人类']
+          ].map(item => `
+            <div style="padding:10px 0; border-bottom:1px dashed #e2e8f0;">
+              <div class="zh">${item[0]}</div>
+              <div class="py">${item[1]}</div>
+              <div class="vi">${item[2]}</div>
+              <div class="zh" style="margin-top:4px; color:#334155;">${item[3]}</div>
+              <div class="answer-box" style="margin-top:6px; padding:6px 10px;"><strong style="color:#b45309;">Đáp án: ${item[4]}</strong></div>
+            </div>
+          `).join('')}
+          <button class="toggle-btn" style="margin-top:10px;" onclick="this.parentElement.querySelectorAll('.answer-box').forEach(b=>b.classList.toggle('show'))">Hiện / Ẩn đáp án phần 三</button>
+        </div>
+      `
     }
   };
 
@@ -1048,10 +1309,16 @@
       <div class="vi">${data.titleVi}</div>
     `;
 
+    // Stop any active speech when switching lessons
+    stopSpeech();
+
     // Reading
-    document.getElementById('readingContent').innerHTML = data.paragraphs.map(p => `
-      <div class="card para-card">
-        <span class="para-num">${p.num}</span>
+    document.getElementById('readingContent').innerHTML = data.paragraphs.map((p, idx) => `
+      <div class="card para-card" id="para-${idx}">
+        <div class="para-header">
+          <span class="para-num">${p.num}</span>
+          <button class="tts-btn" id="tts-btn-${idx}" onclick="toggleSpeakParagraph(${idx})">🔊 Nghe đoạn này</button>
+        </div>
         <div class="zh">${p.zh}</div>
         <div class="py" style="margin-top:6px;">${p.py}</div>
         <div class="vi" style="margin-top:6px;">${p.vi}</div>
@@ -1189,6 +1456,7 @@
   // Tab switching
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      stopSpeech();
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
@@ -1274,6 +1542,159 @@
     `;
     document.getElementById('sidebar').classList.remove('open');
   }
+
+
+  // Text-to-Speech (Đọc tự động bằng giọng tiếng Trung zh-CN)
+  let isReadingAll = false;
+  let speakingIdx = null;
+  let readAllQueue = [];
+
+  function stripHtml(html) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || '';
+  }
+
+  function clearSpeechHighlight() {
+    document.querySelectorAll('.para-card.speaking').forEach(el => el.classList.remove('speaking'));
+    document.querySelectorAll('.tts-btn[id^="tts-btn-"]').forEach(btn => {
+      btn.classList.remove('playing');
+      btn.textContent = '🔊 Nghe đoạn này';
+    });
+    const btnAll = document.getElementById('btnReadAll');
+    const btnStop = document.getElementById('btnStopAll');
+    if (btnAll) {
+      btnAll.classList.remove('playing');
+      btnAll.textContent = '▶️ Đọc toàn bài';
+    }
+    if (btnStop) btnStop.style.display = 'none';
+  }
+
+  function stopSpeech() {
+    isReadingAll = false;
+    speakingIdx = null;
+    readAllQueue = [];
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    clearSpeechHighlight();
+  }
+
+  function pickChineseVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    return voices.find(v => v.lang === 'zh-CN')
+      || voices.find(v => v.lang.toLowerCase().startsWith('zh'))
+      || null;
+  }
+
+  function speakText(text, onEnd, onError) {
+    if (!('speechSynthesis' in window)) {
+      alert('Trình duyệt của bạn không hỗ trợ đọc tự động (Text-to-Speech). Vui lòng dùng Chrome hoặc Edge.');
+      if (onError) onError();
+      return;
+    }
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'zh-CN';
+    const speedEl = document.getElementById('ttsSpeed');
+    utter.rate = speedEl ? parseFloat(speedEl.value) : 0.9;
+    const voice = pickChineseVoice();
+    if (voice) utter.voice = voice;
+    utter.onend = () => { if (onEnd) onEnd(); };
+    utter.onerror = () => { if (onError) onError(); };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function toggleSpeakParagraph(idx) {
+    if (speakingIdx === idx && !isReadingAll) {
+      stopSpeech();
+      return;
+    }
+    stopSpeech();
+    const data = LESSONS[currentLessonId];
+    if (!data || !data.paragraphs[idx]) return;
+
+    speakingIdx = idx;
+    const card = document.getElementById('para-' + idx);
+    const btn = document.getElementById('tts-btn-' + idx);
+    if (card) card.classList.add('speaking');
+    if (btn) {
+      btn.classList.add('playing');
+      btn.textContent = '⏹ Dừng';
+    }
+    const cleanText = stripHtml(data.paragraphs[idx].zh);
+    speakText(
+      cleanText,
+      () => {
+        if (speakingIdx === idx && !isReadingAll) stopSpeech();
+      },
+      () => {
+        stopSpeech();
+      }
+    );
+  }
+
+  function readAllParagraphs() {
+    if (isReadingAll) {
+      stopSpeech();
+      return;
+    }
+    stopSpeech();
+    const data = LESSONS[currentLessonId];
+    if (!data || !data.paragraphs.length) return;
+
+    isReadingAll = true;
+    readAllQueue = data.paragraphs.map((_, i) => i);
+    const btnAll = document.getElementById('btnReadAll');
+    const btnStop = document.getElementById('btnStopAll');
+    if (btnAll) {
+      btnAll.classList.add('playing');
+      btnAll.textContent = '🔊 Đang đọc...';
+    }
+    if (btnStop) btnStop.style.display = 'inline-flex';
+
+    playNextInQueue();
+  }
+
+  function playNextInQueue() {
+    if (!isReadingAll || !readAllQueue.length) {
+      stopSpeech();
+      return;
+    }
+    const idx = readAllQueue.shift();
+    speakingIdx = idx;
+
+    document.querySelectorAll('.para-card.speaking').forEach(el => el.classList.remove('speaking'));
+    document.querySelectorAll('.tts-btn[id^="tts-btn-"]').forEach(btn => {
+      btn.classList.remove('playing');
+      btn.textContent = '🔊 Nghe đoạn này';
+    });
+
+    const card = document.getElementById('para-' + idx);
+    const btn = document.getElementById('tts-btn-' + idx);
+    if (card) {
+      card.classList.add('speaking');
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (btn) {
+      btn.classList.add('playing');
+      btn.textContent = '🔊 Đang đọc';
+    }
+
+    const cleanText = stripHtml(LESSONS[currentLessonId].paragraphs[idx].zh);
+    speakText(
+      cleanText,
+      () => {
+        if (isReadingAll) playNextInQueue();
+      },
+      () => {
+        stopSpeech();
+      }
+    );
+  }
+
+  // Stop speech when leaving page
+  window.addEventListener('beforeunload', stopSpeech);
 
   // Initial load
   loadLesson('b1-a1', document.querySelector('[data-lesson="b1-a1"]'));
